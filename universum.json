@@ -1,0 +1,5112 @@
+[
+{
+"s": "ADS.DE",
+"n": "Adidas",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "AIR.PA",
+"n": "Airbus",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "ALV.DE",
+"n": "Allianz",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "BAS.DE",
+"n": "BASF",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "BAYN.DE",
+"n": "Bayer",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "BEI.DE",
+"n": "Beiersdorf",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "BMW.DE",
+"n": "BMW",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "BNR.DE",
+"n": "Brenntag",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "CBK.DE",
+"n": "Commerzbank",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "CON.DE",
+"n": "Continental",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "DTG.DE",
+"n": "Daimler Truck",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "DBK.DE",
+"n": "Deutsche Bank",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "DB1.DE",
+"n": "Deutsche Börse",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "DHL.DE",
+"n": "Deutsche Post",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "DTE.DE",
+"n": "Deutsche Telekom",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "EOAN.DE",
+"n": "E.ON",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "FRE.DE",
+"n": "Fresenius",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "FME.DE",
+"n": "Fresenius Medical Care",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "G1A.DE",
+"n": "GEA Group",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "HNR1.DE",
+"n": "Hannover Re",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "HEI.DE",
+"n": "Heidelberg Materials",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "HEN3.DE",
+"n": "Henkel",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "IFX.DE",
+"n": "Infineon Technologies",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "MBG.DE",
+"n": "Mercedes-Benz Group",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "MRK.DE",
+"n": "Merck",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "MTX.DE",
+"n": "MTU Aero Engines",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "MUV2.DE",
+"n": "Munich Re",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "PAH3.DE",
+"n": "Porsche SE",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "QIA.DE",
+"n": "Qiagen",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "RHM.DE",
+"n": "Rheinmetall",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "RWE.DE",
+"n": "RWE",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "SAP.DE",
+"n": "SAP",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "G24.DE",
+"n": "Scout24",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "SIE.DE",
+"n": "Siemens",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "ENR.DE",
+"n": "Siemens Energy",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "SHL.DE",
+"n": "Siemens Healthineers",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "SY1.DE",
+"n": "Symrise",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "VOW3.DE",
+"n": "Volkswagen Group",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "VNA.DE",
+"n": "Vonovia",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "ZAL.DE",
+"n": "Zalando",
+"t": "aktie",
+"g": "DAX",
+"r": "Deutschland"
+},
+{
+"s": "AIXA.DE",
+"n": "Aixtron",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "AT1.DE",
+"n": "Aroundtown",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "NDA.DE",
+"n": "Aurubis",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "BC8.DE",
+"n": "Bechtle",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "BFSA.DE",
+"n": "Befesa",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "GBF.DE",
+"n": "Bilfinger",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "AFX.DE",
+"n": "Carl Zeiss Meditec",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "EVD.DE",
+"n": "CTS Eventim",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "DHER.DE",
+"n": "Delivery Hero",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "LHA.DE",
+"n": "Lufthansa",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "EVK.DE",
+"n": "Evonik",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "EVT.DE",
+"n": "Evotec",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "FRA.DE",
+"n": "Fraport",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "FNTN.DE",
+"n": "Freenet",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "FPE3.DE",
+"n": "Fuchs Petrolub",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "GXI.DE",
+"n": "Gerresheimer",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "HLE.DE",
+"n": "Hella",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "HFG.DE",
+"n": "HelloFresh",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "HAG.DE",
+"n": "Hensoldt",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "HOT.DE",
+"n": "Hochtief",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "BOSS.DE",
+"n": "Hugo Boss",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "JEN.DE",
+"n": "Jenoptik",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "JUN3.DE",
+"n": "Jungheinrich",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "SDF.DE",
+"n": "K+S",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "KGX.DE",
+"n": "KION Group",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "KBX.DE",
+"n": "Knorr-Bremse",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "KRN.DE",
+"n": "Krones",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "LXS.DE",
+"n": "Lanxess",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "LEG.DE",
+"n": "LEG Immobilien",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "NEM.DE",
+"n": "Nemetschek",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "NDX1.DE",
+"n": "Nordex",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "PUM.DE",
+"n": "Puma",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "RAA.DE",
+"n": "Rational",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "RDC.DE",
+"n": "Redcare Pharmacy",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "RRTL.DE",
+"n": "RTL Group",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "WAF.DE",
+"n": "Siltronic",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "STM.DE",
+"n": "Stabilus",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "SAX.DE",
+"n": "Ströer",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "TEG.DE",
+"n": "TAG Tegernsee Immobilien und Beteiligung",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "TLX.DE",
+"n": "Talanx",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "TMV.DE",
+"n": "TeamViewer",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "TKA.DE",
+"n": "ThyssenKrupp",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "8TRA.DE",
+"n": "Traton",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "TUI1.DE",
+"n": "TUI",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "UTDI.DE",
+"n": "United Internet",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "WCH.DE",
+"n": "Wacker Chemie",
+"t": "aktie",
+"g": "MDAX",
+"r": "Deutschland"
+},
+{
+"s": "ADYEN.AS",
+"n": "Adyen",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "AD.AS",
+"n": "Ahold Delhaize",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "AI.PA",
+"n": "Air Liquide",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ABI.BR",
+"n": "Anheuser-Busch InBev",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ARGX.BR",
+"n": "Argenx",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ASML.AS",
+"n": "ASML Holding",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "CS.PA",
+"n": "Axa",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "BBVA.MC",
+"n": "BBVA",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "SAN.MC",
+"n": "Banco Santander",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "BNP.PA",
+"n": "BNP Paribas",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "BN.PA",
+"n": "Danone",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ENEL.MI",
+"n": "Enel",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ENGI.PA",
+"n": "Engie",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ENI.MI",
+"n": "Eni",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "EL.PA",
+"n": "EssilorLuxottica",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "RACE.MI",
+"n": "Ferrari",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "RMS.PA",
+"n": "Hermès",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "IBE.MC",
+"n": "Iberdrola",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ITX.MC",
+"n": "Inditex",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "INGA.AS",
+"n": "ING Group",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "ISP.MI",
+"n": "Intesa Sanpaolo",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "OR.PA",
+"n": "L'Oréal",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "MC.PA",
+"n": "LVMH Moët Hennessy Louis Vuitton",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "NOKIA.HE",
+"n": "Nokia",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "NDA-FI.HE",
+"n": "Nordea",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "PRX.AS",
+"n": "Prosus",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "SAF.PA",
+"n": "Safran",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "SGO.PA",
+"n": "Saint-Gobain",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "SAN.PA",
+"n": "Sanofi",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "SU.PA",
+"n": "Schneider Electric",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "TTE.PA",
+"n": "TotalEnergies",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "DG.PA",
+"n": "Vinci SA",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "UCG.MI",
+"n": "UniCredit",
+"t": "aktie",
+"g": "Euro Stoxx 50",
+"r": "Europa"
+},
+{
+"s": "MMM",
+"n": "3M",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AOS",
+"n": "A. O. Smith",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ABT",
+"n": "Abbott Laboratories",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ABBV",
+"n": "AbbVie",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ACN",
+"n": "Accenture",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ADBE",
+"n": "Adobe Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMD",
+"n": "Advanced Micro Devices",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AFL",
+"n": "Aflac",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "A",
+"n": "Agilent Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APD",
+"n": "Air Products",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ABNB",
+"n": "Airbnb",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AKAM",
+"n": "Akamai Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ALB",
+"n": "Albemarle Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ARE",
+"n": "Alexandria Real Estate Equities",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ALGN",
+"n": "Align Technology",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ALLE",
+"n": "Allegion",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LNT",
+"n": "Alliant Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ALL",
+"n": "Allstate",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GOOGL",
+"n": "Alphabet Inc. (Class A)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GOOG",
+"n": "Alphabet Inc. (Class C)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MO",
+"n": "Altria",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMZN",
+"n": "Amazon",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMCR",
+"n": "Amcor",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AEE",
+"n": "Ameren",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AEP",
+"n": "American Electric Power",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AXP",
+"n": "American Express",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AIG",
+"n": "American International Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMT",
+"n": "American Tower",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AWK",
+"n": "American Water Works",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMP",
+"n": "Ameriprise Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AME",
+"n": "Ametek",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMGN",
+"n": "Amgen",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APH",
+"n": "Amphenol",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ADI",
+"n": "Analog Devices",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AON",
+"n": "Aon plc",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APA",
+"n": "APA Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APO",
+"n": "Apollo Global Management",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AAPL",
+"n": "Apple Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AMAT",
+"n": "Applied Materials",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APP",
+"n": "AppLovin",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "APTV",
+"n": "Aptiv",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ACGL",
+"n": "Arch Capital Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ADM",
+"n": "Archer Daniels Midland",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ARES",
+"n": "Ares Management",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ANET",
+"n": "Arista Networks",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AJG",
+"n": "Arthur J. Gallagher & Co.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AIZ",
+"n": "Assurant",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "T",
+"n": "AT&T",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ATO",
+"n": "Atmos Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ADSK",
+"n": "Autodesk",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ADP",
+"n": "Automatic Data Processing",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AZO",
+"n": "AutoZone",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AVY",
+"n": "Avery Dennison",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AXON",
+"n": "Axon Enterprise",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BKR",
+"n": "Baker Hughes",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BALL",
+"n": "Ball Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BAC",
+"n": "Bank of America",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BAX",
+"n": "Baxter International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BDX",
+"n": "Becton Dickinson",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BRK-B",
+"n": "Berkshire Hathaway",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BBY",
+"n": "Best Buy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TECH",
+"n": "Bio-Techne",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BIIB",
+"n": "Biogen",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BLK",
+"n": "BlackRock",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BX",
+"n": "Blackstone Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "XYZ",
+"n": "Block, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BE",
+"n": "Bloom Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BNY",
+"n": "BNY Mellon",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BA",
+"n": "Boeing",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BKNG",
+"n": "Booking Holdings",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BSX",
+"n": "Boston Scientific",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BMY",
+"n": "Bristol Myers Squibb",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "AVGO",
+"n": "Broadcom",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BR",
+"n": "Broadridge Financial Solutions",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BRO",
+"n": "Brown & Brown",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BF-B",
+"n": "Brown–Forman",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BG",
+"n": "Bunge Global",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BXP",
+"n": "BXP, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CHRW",
+"n": "C.H. Robinson",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CDNS",
+"n": "Cadence Design Systems",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CPT",
+"n": "Camden Property Trust",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COF",
+"n": "Capital One",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CAH",
+"n": "Cardinal Health",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CCL",
+"n": "Carnival Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CARR",
+"n": "Carrier Global",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CVNA",
+"n": "Carvana",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CASY",
+"n": "Casey's",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CAT",
+"n": "Caterpillar Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CBOE",
+"n": "Cboe Global Markets",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CBRE",
+"n": "CBRE Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CDW",
+"n": "CDW Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COR",
+"n": "Cencora",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CNC",
+"n": "Centene Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CNP",
+"n": "CenterPoint Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CF",
+"n": "CF Industries",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CRL",
+"n": "Charles River Laboratories",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SCHW",
+"n": "Charles Schwab Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CHTR",
+"n": "Charter Communications",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CVX",
+"n": "Chevron Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CMG",
+"n": "Chipotle Mexican Grill",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CB",
+"n": "Chubb Limited",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CHD",
+"n": "Church & Dwight",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CIEN",
+"n": "Ciena",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CI",
+"n": "Cigna",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CINF",
+"n": "Cincinnati Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CTAS",
+"n": "Cintas",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CSCO",
+"n": "Cisco",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "C",
+"n": "Citigroup",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CFG",
+"n": "Citizens Financial Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CLX",
+"n": "Clorox",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CME",
+"n": "CME Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CMS",
+"n": "CMS Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KO",
+"n": "Coca-Cola Company (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CTSH",
+"n": "Cognizant",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COHR",
+"n": "Coherent Corp.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COIN",
+"n": "Coinbase",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CL",
+"n": "Colgate-Palmolive",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CMCSA",
+"n": "Comcast",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FIX",
+"n": "Comfort Systems USA",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COP",
+"n": "ConocoPhillips",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ED",
+"n": "Consolidated Edison",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "STZ",
+"n": "Constellation Brands",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CEG",
+"n": "Constellation Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COO",
+"n": "Cooper Companies (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CPRT",
+"n": "Copart",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GLW",
+"n": "Corning Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CPAY",
+"n": "Corpay",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CSGP",
+"n": "CoStar Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "COST",
+"n": "Costco",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CRH",
+"n": "CRH plc",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CRWD",
+"n": "CrowdStrike",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CCI",
+"n": "Crown Castle",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CSX",
+"n": "CSX Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CMI",
+"n": "Cummins",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CVS",
+"n": "CVS Health",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DHR",
+"n": "Danaher Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DRI",
+"n": "Darden Restaurants",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DDOG",
+"n": "Datadog",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DVA",
+"n": "DaVita",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DECK",
+"n": "Deckers Brands",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DE",
+"n": "Deere & Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DELL",
+"n": "Dell Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DAL",
+"n": "Delta Air Lines",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DVN",
+"n": "Devon Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DXCM",
+"n": "Dexcom",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FANG",
+"n": "Diamondback Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DLR",
+"n": "Digital Realty",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DG",
+"n": "Dollar General",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DLTR",
+"n": "Dollar Tree",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "D",
+"n": "Dominion Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DPZ",
+"n": "Domino's",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DASH",
+"n": "DoorDash",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DOV",
+"n": "Dover Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DOW",
+"n": "Dow Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DHI",
+"n": "D. R. Horton",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DTE",
+"n": "DTE Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DUK",
+"n": "Duke Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DD",
+"n": "DuPont",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ETN",
+"n": "Eaton Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EBAY",
+"n": "eBay Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ECHO",
+"n": "EchoStar",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ECL",
+"n": "Ecolab",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EIX",
+"n": "Edison International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EW",
+"n": "Edwards Lifesciences",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ELV",
+"n": "Elevance Health",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EME",
+"n": "Emcor",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EMR",
+"n": "Emerson Electric",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ETR",
+"n": "Entergy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EOG",
+"n": "EOG Resources",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EQT",
+"n": "EQT Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EFX",
+"n": "Equifax",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EQIX",
+"n": "Equinix",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ERIE",
+"n": "Erie Indemnity",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ESS",
+"n": "Essex Property Trust",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EL",
+"n": "Estée Lauder Companies (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EG",
+"n": "Everest Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EVRG",
+"n": "Evergy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "P",
+"n": "Everpure",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ES",
+"n": "Eversource Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EXC",
+"n": "Exelon",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EXE",
+"n": "Expand Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EXPE",
+"n": "Expedia Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EXPD",
+"n": "Expeditors International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "EXR",
+"n": "Extra Space Storage",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "XOM",
+"n": "ExxonMobil",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FFIV",
+"n": "F5, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FDS",
+"n": "FactSet",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FICO",
+"n": "Fair Isaac",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FAST",
+"n": "Fastenal",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FRT",
+"n": "Federal Realty Investment Trust",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FDX",
+"n": "FedEx",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FDXF",
+"n": "FedEx Freight",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FERG",
+"n": "Ferguson Enterprises",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FIS",
+"n": "Fidelity National Information Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FITB",
+"n": "Fifth Third Bancorp",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FSLR",
+"n": "First Solar",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FE",
+"n": "FirstEnergy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FISV",
+"n": "Fiserv",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FLEX",
+"n": "Flex Ltd.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "F",
+"n": "Ford Motor Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FTNT",
+"n": "Fortinet",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FTV",
+"n": "Fortive",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FOXA",
+"n": "Fox Corporation (Class A)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FOX",
+"n": "Fox Corporation (Class B)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "BEN",
+"n": "Franklin Resources",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "FCX",
+"n": "Freeport-McMoRan",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GRMN",
+"n": "Garmin",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IT",
+"n": "Gartner",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GE",
+"n": "GE Aerospace",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GEHC",
+"n": "GE HealthCare",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GEV",
+"n": "GE Vernova",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GEN",
+"n": "Gen Digital",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GNRC",
+"n": "Generac",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GD",
+"n": "General Dynamics",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GIS",
+"n": "General Mills",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GM",
+"n": "General Motors",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GPC",
+"n": "Genuine Parts Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GILD",
+"n": "Gilead Sciences",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GPN",
+"n": "Global Payments",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GL",
+"n": "Globe Life",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GDDY",
+"n": "GoDaddy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GS",
+"n": "Goldman Sachs",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HAL",
+"n": "Halliburton",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HIG",
+"n": "Hartford (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HAS",
+"n": "Hasbro",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HCA",
+"n": "HCA Healthcare",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DOC",
+"n": "Healthpeak Properties",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HSIC",
+"n": "Henry Schein",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HSY",
+"n": "Hershey Company (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HPE",
+"n": "Hewlett Packard Enterprise",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HLT",
+"n": "Hilton Worldwide",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HD",
+"n": "Home Depot (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HONA",
+"n": "Honeywell Aerospace",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HON",
+"n": "Honeywell Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HRL",
+"n": "Hormel Foods",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HST",
+"n": "Host Hotels & Resorts",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HWM",
+"n": "Howmet Aerospace",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HPQ",
+"n": "HP Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HUBB",
+"n": "Hubbell Incorporated",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HUM",
+"n": "Humana",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HBAN",
+"n": "Huntington Bancshares",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HII",
+"n": "Huntington Ingalls Industries",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IBM",
+"n": "IBM",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IEX",
+"n": "IDEX Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IDXX",
+"n": "Idexx Laboratories",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ITW",
+"n": "Illinois Tool Works",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ILMN",
+"n": "Illumina, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "INCY",
+"n": "Incyte",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IR",
+"n": "Ingersoll Rand",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PODD",
+"n": "Insulet Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "INTC",
+"n": "Intel",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IBKR",
+"n": "Interactive Brokers",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ICE",
+"n": "Intercontinental Exchange",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IFF",
+"n": "International Flavors & Fragrances",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IP",
+"n": "International Paper",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "INTU",
+"n": "Intuit",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ISRG",
+"n": "Intuitive Surgical",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IVZ",
+"n": "Invesco",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "INVH",
+"n": "Invitation Homes",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IQV",
+"n": "IQVIA",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "IRM",
+"n": "Iron Mountain",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JBHT",
+"n": "J.B. Hunt",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JBL",
+"n": "Jabil",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JKHY",
+"n": "Jack Henry & Associates",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "J",
+"n": "Jacobs Solutions",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JNJ",
+"n": "Johnson & Johnson",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JCI",
+"n": "Johnson Controls",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "JPM",
+"n": "JPMorgan Chase",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KDP",
+"n": "Keurig Dr Pepper",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KEY",
+"n": "KeyCorp",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KEYS",
+"n": "Keysight Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KMB",
+"n": "Kimberly-Clark",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KIM",
+"n": "Kimco Realty",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KMI",
+"n": "Kinder Morgan",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KKR",
+"n": "KKR & Co.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KLAC",
+"n": "KLA Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KHC",
+"n": "Kraft Heinz",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "KR",
+"n": "Kroger",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LHX",
+"n": "L3Harris",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LH",
+"n": "Labcorp",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LRCX",
+"n": "Lam Research",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LVS",
+"n": "Las Vegas Sands",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LDOS",
+"n": "Leidos",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LEN",
+"n": "Lennar",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LII",
+"n": "Lennox International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LLY",
+"n": "Lilly (Eli)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LIN",
+"n": "Linde plc",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LYV",
+"n": "Live Nation Entertainment",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LMT",
+"n": "Lockheed Martin",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "L",
+"n": "Loews Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LOW",
+"n": "Lowe's",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LULU",
+"n": "Lululemon Athletica",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LITE",
+"n": "Lumentum",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LYB",
+"n": "LyondellBasell",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MTB",
+"n": "M&T Bank",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MPC",
+"n": "Marathon Petroleum",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MAR",
+"n": "Marriott International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MRSH",
+"n": "Marsh McLennan",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MLM",
+"n": "Martin Marietta Materials",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MRVL",
+"n": "Marvell Technology",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MAS",
+"n": "Masco",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MA",
+"n": "Mastercard",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MKC",
+"n": "McCormick & Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MCD",
+"n": "McDonald's",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MCK",
+"n": "McKesson",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MDT",
+"n": "Medtronic",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MRK",
+"n": "Merck & Co.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "META",
+"n": "Meta Platforms",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MET",
+"n": "MetLife",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MTD",
+"n": "Mettler Toledo",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MGM",
+"n": "MGM Resorts",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MCHP",
+"n": "Microchip Technology",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MU",
+"n": "Micron Technology",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MSFT",
+"n": "Microsoft",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MAA",
+"n": "Mid-America Apartment Communities",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MRNA",
+"n": "Moderna",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MDLZ",
+"n": "Mondelez International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MPWR",
+"n": "Monolithic Power Systems",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MNST",
+"n": "Monster Beverage",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MCO",
+"n": "Moody's Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MS",
+"n": "Morgan Stanley",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MOS",
+"n": "Mosaic Company (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MSI",
+"n": "Motorola Solutions",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "MSCI",
+"n": "MSCI",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NDAQ",
+"n": "Nasdaq, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NTAP",
+"n": "NetApp",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NFLX",
+"n": "Netflix",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NEM",
+"n": "Newmont",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NWSA",
+"n": "News Corp (Class A)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NWS",
+"n": "News Corp (Class B)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NEE",
+"n": "NextEra Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NKE",
+"n": "Nike, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NI",
+"n": "NiSource",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NDSN",
+"n": "Nordson Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NSC",
+"n": "Norfolk Southern",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NTRS",
+"n": "Northern Trust",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NOC",
+"n": "Northrop Grumman",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NCLH",
+"n": "Norwegian Cruise Line Holdings",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NRG",
+"n": "NRG Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NUE",
+"n": "Nucor",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NVDA",
+"n": "Nvidia",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NVR",
+"n": "NVR, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NXPI",
+"n": "NXP Semiconductors",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ORLY",
+"n": "O'Reilly Automotive",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "OXY",
+"n": "Occidental Petroleum",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "OKTA",
+"n": "Okta, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ODFL",
+"n": "Old Dominion",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "OMC",
+"n": "Omnicom Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ON",
+"n": "ON Semiconductor",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "OKE",
+"n": "Oneok",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ORCL",
+"n": "Oracle Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "OTIS",
+"n": "Otis Worldwide",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PCAR",
+"n": "Paccar",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PKG",
+"n": "Packaging Corporation of America",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PLTR",
+"n": "Palantir Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PANW",
+"n": "Palo Alto Networks",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PH",
+"n": "Parker Hannifin",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PAYX",
+"n": "Paychex",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PYPL",
+"n": "PayPal",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PNR",
+"n": "Pentair",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PEP",
+"n": "PepsiCo",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PFE",
+"n": "Pfizer",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PCG",
+"n": "PG&E Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PM",
+"n": "Philip Morris International",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PSX",
+"n": "Phillips 66",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PNW",
+"n": "Pinnacle West Capital",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PNC",
+"n": "PNC Financial Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PPG",
+"n": "PPG Industries",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PPL",
+"n": "PPL Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PFG",
+"n": "Principal Financial Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PG",
+"n": "Procter & Gamble",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PGR",
+"n": "Progressive Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PLD",
+"n": "Prologis",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PRU",
+"n": "Prudential Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PTC",
+"n": "PTC Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PEG",
+"n": "Public Service Enterprise Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PSA",
+"n": "Public Storage",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PHM",
+"n": "PulteGroup",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "Q",
+"n": "Qnity Electronics",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "QCOM",
+"n": "Qualcomm",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "PWR",
+"n": "Quanta Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DGX",
+"n": "Quest Diagnostics",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RL",
+"n": "Ralph Lauren Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RJF",
+"n": "Raymond James Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RDDT",
+"n": "Reddit",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "O",
+"n": "Realty Income",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "REG",
+"n": "Regency Centers",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "REGN",
+"n": "Regeneron Pharmaceuticals",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RF",
+"n": "Regions Financial Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RSG",
+"n": "Republic Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RMD",
+"n": "ResMed",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RVTY",
+"n": "Revvity",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "HOOD",
+"n": "Robinhood Markets",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ROK",
+"n": "Rockwell Automation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ROL",
+"n": "Rollins, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ROP",
+"n": "Roper Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ROST",
+"n": "Ross Stores",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RCL",
+"n": "Royal Caribbean Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "RTX",
+"n": "RTX Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SPGI",
+"n": "S&P Global",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "CRM",
+"n": "Salesforce",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SNDK",
+"n": "Sandisk",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SBAC",
+"n": "SBA Communications",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SLB",
+"n": "Schlumberger",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "STX",
+"n": "Seagate Technology",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SRE",
+"n": "Sempra",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "NOW",
+"n": "ServiceNow",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SHW",
+"n": "Sherwin-Williams",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SPG",
+"n": "Simon Property Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SKYD",
+"n": "Skydance",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SWKS",
+"n": "Skyworks Solutions",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SJM",
+"n": "J.M. Smucker Company (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SW",
+"n": "Smurfit Westrock",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SNA",
+"n": "Snap-on",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SOLV",
+"n": "Solventum",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SO",
+"n": "Southern Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "LUV",
+"n": "Southwest Airlines",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SWK",
+"n": "Stanley Black & Decker",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SBUX",
+"n": "Starbucks",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "STT",
+"n": "State Street Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "STLD",
+"n": "Steel Dynamics",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "STE",
+"n": "Steris",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SYK",
+"n": "Stryker Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SMCI",
+"n": "Supermicro",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SYF",
+"n": "Synchrony Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SNPS",
+"n": "Synopsys",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "SYY",
+"n": "Sysco",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TMUS",
+"n": "T-Mobile US",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TROW",
+"n": "T. Rowe Price",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TTWO",
+"n": "Take-Two Interactive",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TPR",
+"n": "Tapestry, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TRGP",
+"n": "Targa Resources",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TGT",
+"n": "Target Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TEL",
+"n": "TE Connectivity",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TDY",
+"n": "Teledyne Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TER",
+"n": "Teradyne",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TSLA",
+"n": "Tesla, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TXN",
+"n": "Texas Instruments",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TPL",
+"n": "Texas Pacific Land Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TXT",
+"n": "Textron",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TMO",
+"n": "Thermo Fisher Scientific",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TJX",
+"n": "TJX Companies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TKO",
+"n": "TKO Group Holdings",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TSCO",
+"n": "Tractor Supply",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TT",
+"n": "Trane Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TDG",
+"n": "TransDigm Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TRV",
+"n": "Travelers Companies (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TRMB",
+"n": "Trimble Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TFC",
+"n": "Truist Financial",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TWLO",
+"n": "Twilio",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TYL",
+"n": "Tyler Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "TSN",
+"n": "Tyson Foods",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "USB",
+"n": "U.S. Bancorp",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UBER",
+"n": "Uber",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UDR",
+"n": "UDR, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ULTA",
+"n": "Ulta Beauty",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UNP",
+"n": "Union Pacific Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UAL",
+"n": "United Airlines Holdings",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UPS",
+"n": "United Parcel Service",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "URI",
+"n": "United Rentals",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UNH",
+"n": "UnitedHealth Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "UHS",
+"n": "Universal Health Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VLO",
+"n": "Valero Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VEEV",
+"n": "Veeva Systems",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VTR",
+"n": "Ventas",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VLTO",
+"n": "Veralto",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VRSN",
+"n": "Verisign",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VRSK",
+"n": "Verisk Analytics",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VZ",
+"n": "Verizon",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VRTX",
+"n": "Vertex Pharmaceuticals",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VRT",
+"n": "Vertiv",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VTRS",
+"n": "Viatris",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VICI",
+"n": "Vici Properties",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "V",
+"n": "Visa Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VST",
+"n": "Vistra Corp.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VMRK",
+"n": "Vivmark Residential",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VMC",
+"n": "Vulcan Materials Company",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "VYLR",
+"n": "Vylor",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WRB",
+"n": "W. R. Berkley Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "GWW",
+"n": "W. W. Grainger",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WAB",
+"n": "Wabtec",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WMT",
+"n": "Walmart",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "DIS",
+"n": "Walt Disney Company (The)",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WM",
+"n": "Waste Management",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WAT",
+"n": "Waters Corporation",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WEC",
+"n": "WEC Energy Group",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WFC",
+"n": "Wells Fargo",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WELL",
+"n": "Welltower",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WST",
+"n": "West Pharmaceutical Services",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WDC",
+"n": "Western Digital",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WY",
+"n": "Weyerhaeuser",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WSM",
+"n": "Williams-Sonoma, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WMB",
+"n": "Williams Companies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WTW",
+"n": "Willis Towers Watson",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WDAY",
+"n": "Workday, Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "WYNN",
+"n": "Wynn Resorts",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "XEL",
+"n": "Xcel Energy",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "XYL",
+"n": "Xylem Inc.",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "YUM",
+"n": "Yum! Brands",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ZBRA",
+"n": "Zebra Technologies",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ZBH",
+"n": "Zimmer Biomet",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ZTS",
+"n": "Zoetis",
+"t": "aktie",
+"g": "S&P 500",
+"r": "USA"
+},
+{
+"s": "ASML",
+"n": "ASML (USA)",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "ARM",
+"n": "Arm Holdings",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "PDD",
+"n": "PDD Holdings (Temu)",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "MELI",
+"n": "MercadoLibre",
+"t": "aktie",
+"g": "Weitere",
+"r": "Amerika"
+},
+{
+"s": "SHOP",
+"n": "Shopify",
+"t": "aktie",
+"g": "Weitere",
+"r": "Amerika"
+},
+{
+"s": "SPOT",
+"n": "Spotify",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "TSM",
+"n": "TSMC",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "BABA",
+"n": "Alibaba",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "TM",
+"n": "Toyota",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "SONY",
+"n": "Sony",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "NVO",
+"n": "Novo Nordisk",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "NESN.SW",
+"n": "Nestlé",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "NOVN.SW",
+"n": "Novartis",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "AZN.L",
+"n": "AstraZeneca",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "SHEL.L",
+"n": "Shell",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "HSBA.L",
+"n": "HSBC",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "ULVR.L",
+"n": "Unilever",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "RR.L",
+"n": "Rolls-Royce",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "BP.L",
+"n": "BP",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "1211.HK",
+"n": "BYD",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "0700.HK",
+"n": "Tencent",
+"t": "aktie",
+"g": "Weitere",
+"r": "Asien"
+},
+{
+"s": "MSTR",
+"n": "Strategy (MicroStrategy)",
+"t": "aktie",
+"g": "Weitere",
+"r": "USA"
+},
+{
+"s": "R3NK.DE",
+"n": "Renk",
+"t": "aktie",
+"g": "Weitere",
+"r": "Deutschland"
+},
+{
+"s": "SRT3.DE",
+"n": "Sartorius",
+"t": "aktie",
+"g": "Weitere",
+"r": "Deutschland"
+},
+{
+"s": "1COV.DE",
+"n": "Covestro",
+"t": "aktie",
+"g": "Weitere",
+"r": "Deutschland"
+},
+{
+"s": "SAAB-B.ST",
+"n": "Saab",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "LDO.MI",
+"n": "Leonardo",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "BA.L",
+"n": "BAE Systems",
+"t": "aktie",
+"g": "Weitere",
+"r": "Europa"
+},
+{
+"s": "EUNL.DE",
+"n": "iShares Core MSCI World",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "VWCE.DE",
+"n": "Vanguard FTSE All-World (thes.)",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "VGWL.DE",
+"n": "Vanguard FTSE All-World (aussch.)",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IUSQ.DE",
+"n": "iShares MSCI ACWI",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "XDWD.DE",
+"n": "Xtrackers MSCI World",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "SPPW.DE",
+"n": "SPDR MSCI World",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IQQW.DE",
+"n": "iShares MSCI World (aussch.)",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "VGVF.DE",
+"n": "Vanguard FTSE Developed World",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "SPYI.DE",
+"n": "SPDR MSCI ACWI IMI",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IUSN.DE",
+"n": "iShares MSCI World Small Cap",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "ZPRS.DE",
+"n": "SPDR MSCI World Small Cap",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IS3Q.DE",
+"n": "iShares MSCI World Quality",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IS3R.DE",
+"n": "iShares MSCI World Momentum",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "IS3S.DE",
+"n": "iShares MSCI World Value",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "XDEM.DE",
+"n": "Xtrackers MSCI World Momentum",
+"t": "etf",
+"g": "Welt",
+"r": ""
+},
+{
+"s": "XDEW.DE",
+"n": "Xtrackers S&P 500 Equal Weight",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "SXR8.DE",
+"n": "iShares Core S&P 500",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "VUAA.DE",
+"n": "Vanguard S&P 500 (thes.)",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "VUSA.DE",
+"n": "Vanguard S&P 500 (aussch.)",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "D5BM.DE",
+"n": "Xtrackers S&P 500 Swap",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "SXRV.DE",
+"n": "iShares Nasdaq 100",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "EQQQ.DE",
+"n": "Invesco Nasdaq-100",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "XNAS.DE",
+"n": "Xtrackers Nasdaq 100",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "QDVE.DE",
+"n": "iShares S&P 500 Information Technology",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
+"s": "EXS1.DE",
+"n": "iShares Core DAX",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "DBXD.DE",
+"n": "Xtrackers DAX",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "EXS3.DE",
+"n": "iShares MDAX",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "SXRT.DE",
+"n": "iShares Core Euro Stoxx 50",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "EXSA.DE",
+"n": "iShares Stoxx Europe 600",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "IQQY.DE",
+"n": "iShares Core MSCI Europe",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "VGEU.DE",
+"n": "Vanguard FTSE Developed Europe",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "SXR7.DE",
+"n": "iShares Core MSCI EMU",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "EXV1.DE",
+"n": "iShares Stoxx Europe 600 Banks",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "IS3N.DE",
+"n": "iShares Core MSCI EM IMI",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "EUNM.DE",
+"n": "iShares MSCI EM",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "VFEM.DE",
+"n": "Vanguard FTSE Emerging Markets",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "XMME.DE",
+"n": "Xtrackers MSCI Emerging Markets",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "QDV5.DE",
+"n": "iShares MSCI India",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "FLXI.DE",
+"n": "Franklin FTSE India",
+"t": "etf",
+"g": "Schwellenländer",
+"r": ""
+},
+{
+"s": "SXR1.DE",
+"n": "iShares Core MSCI Pacific ex Japan",
+"t": "etf",
+"g": "Asien",
+"r": ""
+},
+{
+"s": "IBCJ.DE",
+"n": "iShares MSCI Poland",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
+"s": "VGWD.DE",
+"n": "Vanguard FTSE All-World High Dividend",
+"t": "etf",
+"g": "Dividende",
+"r": ""
+},
+{
+"s": "ZPRG.DE",
+"n": "SPDR Global Dividend Aristocrats",
+"t": "etf",
+"g": "Dividende",
+"r": ""
+},
+{
+"s": "SPYD.DE",
+"n": "SPDR US Dividend Aristocrats",
+"t": "etf",
+"g": "Dividende",
+"r": ""
+},
+{
+"s": "ISPA.DE",
+"n": "iShares Stoxx Global Select Dividend 100",
+"t": "etf",
+"g": "Dividende",
+"r": ""
+},
+{
+"s": "XDWT.DE",
+"n": "Xtrackers MSCI World IT",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "XDWH.DE",
+"n": "Xtrackers MSCI World Health Care",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "XAIX.DE",
+"n": "Xtrackers AI & Big Data",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "VVSM.DE",
+"n": "VanEck Semiconductor",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "2B76.DE",
+"n": "iShares Automation & Robotics",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "2B78.DE",
+"n": "iShares Healthcare Innovation",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "IQQH.DE",
+"n": "iShares Global Clean Energy",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "DFEN.DE",
+"n": "VanEck Defense",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "ASWC.DE",
+"n": "HANetf Future of Defence",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "IS0E.DE",
+"n": "iShares Gold Producers",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "EXH1.DE",
+"n": "iShares Stoxx Europe 600 Oil & Gas",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "IQQ6.DE",
+"n": "iShares Developed Markets Property Yield",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "URNU.DE",
+"n": "Global X Uranium",
+"t": "etf",
+"g": "Themen",
+"r": ""
+},
+{
+"s": "EUN5.DE",
+"n": "iShares Core Euro Corporate Bond",
+"t": "etf",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "EUNH.DE",
+"n": "iShares Core Euro Government Bond",
+"t": "etf",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "VGEA.DE",
+"n": "Vanguard EUR Eurozone Government Bond",
+"t": "etf",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "XGLE.DE",
+"n": "Xtrackers Eurozone Government Bond",
+"t": "etf",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "XEON.DE",
+"n": "Xtrackers EUR Overnight Rate (Geldmarkt)",
+"t": "etf",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "4GLD.DE",
+"n": "Xetra-Gold",
+"t": "etf",
+"g": "Rohstoffe",
+"r": ""
+},
+{
+"s": "PPFB.DE",
+"n": "iShares Physical Gold",
+"t": "etf",
+"g": "Rohstoffe",
+"r": ""
+},
+{
+"s": "XAD5.DE",
+"n": "Xtrackers Physical Gold ETC",
+"t": "etf",
+"g": "Rohstoffe",
+"r": ""
+},
+{
+"s": "BTCE.DE",
+"n": "Bitwise Physical Bitcoin ETC",
+"t": "etf",
+"g": "Krypto",
+"r": ""
+},
+{
+"s": "VBTC.DE",
+"n": "VanEck Bitcoin",
+"t": "etf",
+"g": "Krypto",
+"r": ""
+},
+{
+"s": "ZETH.DE",
+"n": "Bitwise Physical Ethereum ETC",
+"t": "etf",
+"g": "Krypto",
+"r": ""
+},
+{
+"s": "JREG.DE",
+"n": "JPMorgan Global Research Enhanced Index Equity (aktiv)",
+"t": "fonds",
+"g": "Aktiv-ETF",
+"r": ""
+},
+{
+"s": "JEGA.DE",
+"n": "JPMorgan Global Equity Premium Income (aktiv)",
+"t": "fonds",
+"g": "Aktiv-ETF",
+"r": ""
+},
+{
+"s": "0P0000W76V.F",
+"n": "Fundsmith Equity R EUR Acc",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001957C.F",
+"n": "DWS Top Dividende TFC",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000XHAU.F",
+"n": "DWS Concept Kaldemorgen EUR IC",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000P0E.F",
+"n": "UniGlobal -net-",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000V01.F",
+"n": "Templeton Growth (Euro) I(acc)EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001BBVX.F",
+"n": "Fidelity European Growth I-Acc-EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000P8Q6.F",
+"n": "Deka-DividendenStrategie CF A (A)",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001AMV3.F",
+"n": "Acatis Value Event Fonds D",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00015OFP.F",
+"n": "Fidelity Global Technology A-Acc-EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000IWCX.F",
+"n": "UniFavorit: Aktien I",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+}
+]

@@ -1,0 +1,184 @@
+"""Holt Kurse für alle Werte aus universum.json, prüft die Watchlist auf starke Bewegungen
+und schreibt die Daten für die Webseite nach site/daten/.
+
+Läuft automatisch bei GitHub (alle 15 Minuten an Börsentagen). Lokal testen:
+    .venv/bin/python holen.py            (ohne Handy-Alarm)
+Umgebungsvariable ALARM_KANAL = ntfy-Kanal für Handy-Alarme (nur bei GitHub gesetzt).
+"""
+import datetime as dt, json, math, os, time, urllib.parse, urllib.request
+from pathlib import Path
+import pandas as pd, yfinance as yf
+
+HIER = Path(__file__).parent
+ZIEL = HIER / "site" / "daten"; ZIEL.mkdir(parents=True, exist_ok=True)
+WATCH = HIER / "zustand" / "watchlist.json"
+ALARME = HIER / "zustand" / "alarme.json"
+KANAL = os.environ.get("ALARM_KANAL", "").strip()
+SEITE = "https://nick084412.github.io/maerkte/"
+
+INDIZES = [("^GDAXI", "DAX"), ("^MDAXI", "MDAX"), ("^STOXX50E", "Euro Stoxx 50"), ("^GSPC", "S&P 500"),
+           ("^NDX", "Nasdaq 100"), ("^N225", "Nikkei 225"), ("EURUSD=X", "Euro in Dollar"),
+           ("GC=F", "Gold"), ("BZ=F", "Öl (Brent)"), ("BTC-EUR", "Bitcoin")]
+
+def waehrung(s):
+    if s.startswith("^") or s.endswith("=X"): return ""
+    if s.endswith("-EUR"): return "EUR"
+    if s.endswith((".DE", ".F", ".PA", ".AS", ".MI", ".MC", ".BR", ".HE", ".IR", ".LS", ".VI")): return "EUR"
+    return {".L": "GBp", ".SW": "CHF", ".ST": "SEK", ".CO": "DKK", ".HK": "HKD"}.get("." + s.rsplit(".", 1)[-1], "USD") if "." in s else "USD"
+
+def runden(x):
+    if x is None or not math.isfinite(x): return None
+    return float(f"{x:.5g}")
+
+def pct(a, b):
+    return None if not a or not b else round((a / b - 1) * 100, 2)
+
+def laden(p, leer):
+    try: return json.loads(p.read_text(encoding="utf-8"))
+    except Exception: return leer
+
+def kurse_holen(syms):
+    teile = []
+    for i in range(0, len(syms), 200):
+        for versuch in range(3):
+            try:
+                d = yf.download(syms[i:i + 200], period="13mo", interval="1d", progress=False, threads=True, auto_adjust=False)["Close"]
+                teile.append(d); break
+            except Exception as e:
+                print("Fehler, neuer Versuch:", e); time.sleep(5)
+    return pd.concat(teile, axis=1, sort=True)
+
+def zurueck(serie, tage):
+    """Kurs am letzten Handelstag vor (letztes Datum - tage)."""
+    grenze = serie.index[-1] - pd.Timedelta(days=tage)
+    alt = serie[serie.index <= grenze]
+    return float(alt.iloc[-1]) if len(alt) else None
+
+def main():
+    uni = json.loads((HIER / "universum.json").read_text(encoding="utf-8"))
+    syms = [w["s"] for w in uni] + [s for s, _ in INDIZES]
+    close = kurse_holen(syms)
+    close.index = pd.to_datetime(close.index).tz_localize(None)
+    jahr = close.index[-1].year
+    werte, verlauf = {}, {}
+    tage = close.index[close.index >= close.index[-1] - pd.Timedelta(days=372)]
+    for s in syms:
+        if s not in close: continue
+        r = close[s].dropna()
+        if len(r) < 2: continue
+        p = float(r.iloc[-1])
+        vj = r[r.index.year < jahr]
+        werte[s] = {
+            "p": runden(p), "c": waehrung(s), "dt": r.index[-1].strftime("%Y-%m-%d"),
+            "d": pct(p, float(r.iloc[-2])), "w": pct(p, zurueck(r, 7)), "m": pct(p, zurueck(r, 30)),
+            "y": pct(p, float(vj.iloc[-1]) if len(vj) else None), "j": pct(p, zurueck(r, 365)),
+            "sp": [runden(x) for x in r.iloc[-23:].tolist()],
+        }
+        v = r.reindex(tage)
+        verlauf[s] = [runden(x) if pd.notna(x) else None for x in v.tolist()]
+
+    # Movers des Tages (nur Werte mit aktuellem Kurs)
+    neueste = max(w["dt"] for w in werte.values())
+    frisch = lambda s: (dt.date.fromisoformat(neueste) - dt.date.fromisoformat(werte[s]["dt"])).days <= 4
+    typ = {w["s"]: w["t"] for w in uni}
+    def top(arten, n=8):
+        k = [s for s in werte if typ.get(s) in arten and werte[s]["d"] is not None and frisch(s)]
+        k.sort(key=lambda s: werte[s]["d"])
+        return {"auf": k[::-1][:n], "ab": k[:n]}
+    movers = {"aktie": top({"aktie"}), "fonds": top({"etf", "fonds"})}
+
+    # Watchlist und Alarme
+    watch = watchlist_abholen()
+    alarme = laden(ALARME, {})
+    heute = dt.date.today().isoformat()
+    alarme = {k: v for k, v in alarme.items() if k >= (dt.date.today() - dt.timedelta(days=7)).isoformat()}
+    tag = alarme.setdefault(heute, {})
+    ereignisse = []
+    for e in watch.get("liste", []):
+        s, grenze = e.get("s"), float(e.get("g") or 5)
+        w = werte.get(s)
+        if not w or w["d"] is None or w["dt"] != heute: continue
+        stufe = int(abs(w["d"]) // grenze)
+        if stufe >= 1 and stufe > tag.get(s, 0):
+            tag[s] = stufe
+            name = next((u["n"] for u in uni if u["s"] == s), s)
+            ereignisse.append({"s": s, "n": name, "d": w["d"], "p": w["p"], "c": w["c"]})
+    for e in ereignisse:
+        handy_alarm(e)
+    if ereignisse or not ALARME.exists():
+        ALARME.parent.mkdir(exist_ok=True)
+        ALARME.write_text(json.dumps(alarme, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # Schlagzeilen zu den Bewegungen (Quellen, sofort verfügbar)
+    news = {}
+    kandidaten = []
+    for g in movers.values():
+        kandidaten += g["auf"][:5] + g["ab"][:5]
+    kandidaten += [e["s"] for e in watch.get("liste", []) if e.get("s") in werte and werte[e["s"]]["d"] is not None
+                   and abs(werte[e["s"]]["d"]) >= float(e.get("g") or 5)]
+    for s in dict.fromkeys(kandidaten):
+        news[s] = schlagzeilen(s)
+
+    stand = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+    indizes = [{"s": s, "n": n, **{k: werte[s][k] for k in ("p", "d", "c")}} for s, n in INDIZES if s in werte]
+    for s, _ in INDIZES: werte.pop(s, None); verlauf.pop(s, None)
+    schreiben("kurse.json", {"stand": stand, "neueste": neueste, "werte": werte, "movers": movers, "indizes": indizes, "news": news})
+    schreiben("verlauf.json", {"tage": [d.strftime("%Y-%m-%d") for d in tage], "v": verlauf})
+    schreiben("universum.json", uni)
+    erk = laden(HIER / "erklaerungen.json", [])
+    schreiben("erklaerungen.json", erk)
+    schreiben("watchlist.json", watch)
+    print(f"Fertig: {len(werte)} Werte, Stand {neueste}, {len(ereignisse)} Alarme")
+
+def schreiben(name, daten):
+    (ZIEL / name).write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+def schlagzeilen(s, n=5):
+    try:
+        roh = yf.Ticker(s).news or []
+    except Exception:
+        return []
+    aus = []
+    for x in roh[:n]:
+        c = x.get("content", x)
+        url = ((c.get("canonicalUrl") or {}).get("url") or (c.get("clickThroughUrl") or {}).get("url") or c.get("link") or "")
+        if not url.startswith("https://"): continue
+        aus.append({"t": c.get("title", ""), "u": url, "q": (c.get("provider") or {}).get("displayName") or c.get("publisher", ""),
+                    "z": c.get("pubDate") or ""})
+    return aus
+
+def watchlist_abholen():
+    """Die Seite legt die Watchlist im ntfy-Postfach <KANAL>-liste ab. Neueste Fassung übernehmen und im Repo sichern."""
+    gespeichert = laden(WATCH, {"liste": [], "stand": ""})
+    if not KANAL: return gespeichert
+    try:
+        url = f"https://ntfy.sh/{urllib.parse.quote(KANAL)}-liste/json?poll=1&since=all"
+        zeilen = urllib.request.urlopen(url, timeout=20).read().decode().splitlines()
+        nachr = [json.loads(z) for z in zeilen if z.strip()]
+        nachr = [m for m in nachr if m.get("event") == "message"]
+        if nachr:
+            neu = json.loads(nachr[-1]["message"])
+            roh = neu.get("l") if isinstance(neu.get("l"), list) else None
+            if roh is not None and str(neu.get("t", "")) > gespeichert.get("stand", ""):
+                neu = {"stand": str(neu["t"])[:30], "liste": [{"s": str(e[0])[:20], "g": float(e[1] or 5)} for e in roh[:200] if e and e[0]]}
+                WATCH.parent.mkdir(exist_ok=True)
+                WATCH.write_text(json.dumps(neu, ensure_ascii=False, indent=1), encoding="utf-8")
+                return neu
+    except Exception as e:
+        print("Watchlist-Postfach nicht lesbar:", e)
+    return gespeichert
+
+def handy_alarm(e):
+    if not KANAL: print("Alarm (nur lokal):", e); return
+    richt = "steigt" if e["d"] > 0 else "fällt"
+    body = json.dumps({"topic": KANAL, "title": f"{e['n']} {richt} " + f"{e['d']:+.1f} %".replace(".", ","),
+                       "message": "Aktueller Kurs " + f"{e['p']:.2f}".replace(".", ",") + f" {e['c']}. Tippen für Details und Erklärung.",
+                       "click": SEITE + "#wert-" + urllib.parse.quote(e["s"]), "priority": 4,
+                       "tags": ["chart_with_upwards_trend" if e["d"] > 0 else "chart_with_downwards_trend"]}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh", data=body, headers={"Content-Type": "application/json"}), timeout=20)
+    except Exception as x:
+        print("Alarm nicht gesendet:", x)
+
+if __name__ == "__main__":
+    main()

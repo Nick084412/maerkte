@@ -1,0 +1,52 @@
+# Holt alle 15 Minuten an Börsentagen die Kurse, prüft die Watchlist (Handy-Alarm über ntfy)
+# und veröffentlicht die Seite. Läuft auch, wenn Claude neue Erklärungen hochlädt.
+name: Kurse
+on:
+  schedule:
+    - cron: '*/15 6-22 * * 1-5'
+    - cron: '0 9 * * 6'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kurse
+  cancel-in-progress: false
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Kurse holen und Watchlist prüfen
+        env:
+          ALARM_KANAL: ${{ secrets.ALARM_KANAL }}
+        run: python holen.py
+      - name: Watchlist und Alarm-Stand sichern
+        run: |
+          git config user.name "maerkte-bot"
+          git config user.email "maerkte-bot@users.noreply.github.com"
+          git add zustand/
+          if ! git diff --cached --quiet; then
+            git commit -m "Watchlist/Alarme aktualisiert [skip ci]"
+            git pull --rebase -q && git push -q || echo "Push übersprungen"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

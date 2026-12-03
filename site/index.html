@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Märkte · ETFs, Fonds und Aktien</title>
+<meta name="theme-color" content="#040a18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-in">
+    <a class="marke" href="#start">Märkte</a>
+    <nav class="nav" aria-label="Bereiche">
+      <a href="#start" data-v="start">Überblick</a>
+      <a href="#alle" data-v="alle">Alle Werte</a>
+      <a href="#watchlist" data-v="watchlist">Watchlist <span id="wl-zahl" class="zahl"></span></a>
+      <a href="#erklaerungen" data-v="erklaerungen">Erklärungen</a>
+      <a href="#wissen" data-v="wissen">Wissen</a>
+    </nav>
+    <button class="suche-knopf" id="suche-auf" aria-label="Suchen">Suchen <kbd>/</kbd></button>
+  </div>
+  <div class="band" aria-label="Indizes"><div class="band-in" id="band"></div></div>
+</header>
+
+<main>
+  <section id="v-start" class="view">
+    <div class="titel-zeile">
+      <h1>Was sich heute bewegt</h1>
+      <p class="stand" id="stand">Kurse werden geladen …</p>
+    </div>
+    <div class="zeitraum seg" id="zeitraum" role="group" aria-label="Zeitraum">
+      <button data-k="d" class="an">Heute</button><button data-k="w">Woche</button><button data-k="m">Monat</button><button data-k="y">Seit 1. Januar</button>
+    </div>
+    <div class="boards">
+      <article class="board" data-art="fonds">
+        <header><h2>ETFs &amp; aktive Fonds</h2>
+          <div class="seg klein" role="group"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
+        <ol class="movers"></ol>
+      </article>
+      <article class="board" data-art="aktie">
+        <header><h2>Aktien</h2>
+          <div class="seg klein" role="group"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
+        <ol class="movers"></ol>
+      </article>
+    </div>
+    <section class="warum">
+      <div class="titel-zeile"><h2>Warum bewegt sich das?</h2><a href="#erklaerungen">Alle Erklärungen →</a></div>
+      <div id="warum-start" class="karten"></div>
+    </section>
+  </section>
+
+  <section id="v-alle" class="view" hidden>
+    <div class="titel-zeile"><h1>Alle Werte</h1><p class="stand" id="alle-zahl"></p></div>
+    <div class="filter">
+      <input id="q" type="search" placeholder="Name, Kürzel oder Thema, z. B. „MSCI World“, „Rüstung“, „SAP“" autocomplete="off">
+      <div class="seg" id="typ" role="group" aria-label="Art"><button data-t="" class="an">Alle</button><button data-t="etf">ETFs</button><button data-t="fonds">Aktive Fonds</button><button data-t="aktie">Aktien</button></div>
+      <select id="gruppe" aria-label="Gruppe"><option value="">Alle Gruppen</option></select>
+    </div>
+    <div class="scroll"><table class="tab" id="tab-alle"></table></div>
+    <button class="mehr" id="mehr" hidden>Weitere anzeigen</button>
+  </section>
+
+  <section id="v-watchlist" class="view" hidden>
+    <div class="titel-zeile"><h1>Deine Watchlist</h1><p class="stand">Alarm, sobald ein Wert an einem Tag stärker als deine Grenze steigt oder fällt.</p></div>
+    <div id="wl-leer" class="leer" hidden>Noch nichts auf der Watchlist. Tippe bei einem Wert auf den Stern ☆, z. B. unter <a href="#alle">Alle Werte</a>.</div>
+    <div class="scroll"><table class="tab" id="tab-wl"></table></div>
+    <div class="alarm-box">
+      <div>
+        <h2>Handy-Alarm</h2>
+        <p>Die Seite prüft alle 15 Minuten. Starke Bewegungen kommen als Nachricht über die App <b>ntfy</b> aufs Handy, auch wenn die Seite zu ist.</p>
+        <ol class="schritte"><li>App „ntfy“ installieren und den Alarm-Kanal abonnieren („+“ tippen, Kanalnamen eintragen).</li><li>Denselben Kanalnamen hier eintragen. Ab dann gleicht die Seite deine Watchlist automatisch ab.</li></ol>
+      </div>
+      <form id="kanal-form" class="kanal">
+        <label for="kanal">Alarm-Kanal</label>
+        <div class="reihe"><input id="kanal" autocomplete="off" spellcheck="false" placeholder="z. B. maerkte-alarm-…"><button>Speichern</button></div>
+        <p class="hinweis" id="kanal-status"></p>
+        <button type="button" class="leise" id="browser-alarm">Auch im Browser benachrichtigen</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="v-erklaerungen" class="view" hidden>
+    <div class="titel-zeile"><h1>Starke Bewegungen, verständlich erklärt</h1><p class="stand">Claude liest werktags um 12, 17:30 und 22:30 Uhr die Nachrichten zu den größten Bewegungen und deiner Watchlist und fasst sie zusammen. Jede Erklärung nennt ihre Quellen.</p></div>
+    <div id="warum-alle" class="karten"></div>
+  </section>
+
+  <section id="v-wissen" class="view" hidden>
+    <div class="titel-zeile"><h1>ETFs und Fonds verstehen</h1><p class="stand">Das Wichtigste in einfachen Worten.</p></div>
+    <div class="wissen">
+      <details open><summary>Was ist ein ETF?</summary><p>Ein ETF (Exchange Traded Fund) ist ein Fonds, der an der Börse gehandelt wird und einen Index nachbildet, zum Beispiel den MSCI World mit rund 1.300 Firmen aus Industrieländern. Es gibt keinen Fondsmanager, der Aktien auswählt: Der ETF kauft einfach, was im Index steckt. Deshalb ist er günstig und breit gestreut.</p></details>
+      <details><summary>Aktiv gemanagter Fonds: was ist anders?</summary><p>Beim aktiven Fonds entscheidet ein Fondsmanager, welche Werte gekauft werden, mit dem Ziel, besser als der Markt abzuschneiden. Das kostet mehr (oft 1,5 bis 2 % im Jahr statt 0,1 bis 0,3 %), und über lange Zeiträume schaffen es nur wenige aktive Fonds, ihren Vergleichsindex nach Kosten zu schlagen. Dafür können sie flexibler reagieren, etwa in Krisen Geld in Anleihen umschichten. Aktive Fonds haben meist nur einen Preis pro Tag, ETFs werden laufend gehandelt.</p></details>
+      <details><summary>Laufende Kosten (TER)</summary><p>Die Total Expense Ratio gibt an, wie viel Prozent des Anlagebetrags pro Jahr für die Verwaltung abgezogen werden. Bei 10.000 € und 0,2 % sind das 20 € im Jahr. Sie wird nicht extra abgebucht, sondern steckt bereits im Kurs.</p></details>
+      <details><summary>Thesaurierend oder ausschüttend?</summary><p>Ausschüttende ETFs zahlen Dividenden aufs Konto aus. Thesaurierende legen sie automatisch wieder an, das Geld arbeitet weiter (Zinseszins). Für den Vermögensaufbau sind thesaurierende ETFs bequemer; wer ein regelmäßiges Zusatzeinkommen möchte, nimmt ausschüttende.</p></details>
+      <details><summary>Physisch oder synthetisch (Swap)?</summary><p>Ein physischer ETF kauft die Aktien des Index tatsächlich. Ein synthetischer ETF bildet die Wertentwicklung über einen Tauschvertrag (Swap) mit einer Bank nach. Beide sind Sondervermögen und bei einer Pleite des Anbieters geschützt; beim Swap gibt es ein kleines, gesetzlich begrenztes Risiko gegenüber der Bank.</p></details>
+      <details><summary>Warum schwankt ein Kurs plötzlich stark?</summary><p>Typische Auslöser sind Quartalszahlen und Prognosen, Zinsentscheidungen der Notenbanken, Übernahmen, politische Ereignisse, Rohstoffpreise oder Wechselkurse. Bei ETFs bewegt sich alles gemeinsam, was im Index steckt; bei Themen-ETFs (z. B. Rüstung, Halbleiter, Bitcoin) sind die Ausschläge deshalb größer als bei einem breiten Welt-ETF. Für langfristige Anleger sind einzelne Tage meist kein Grund zum Handeln.</p></details>
+      <details><summary>Wie lese ich die Zahlen auf dieser Seite?</summary><p>„Heute“ vergleicht den aktuellen Kurs mit dem Schlusskurs des letzten Handelstags. „Woche“, „Monat“ und „1 Jahr“ vergleichen mit dem Kurs vor 7, 30 und 365 Tagen, „Seit 1. Januar“ mit dem letzten Kurs des Vorjahrs. Kurse von ETFs und deutschen Aktien stammen von Xetra in Euro, US-Aktien in Dollar. Aktive Fonds haben nur einen Preis pro Tag, oft mit einem Tag Verzögerung. Alle Kurse können bis zu 15 Minuten verzögert sein.</p></details>
+    </div>
+    <p class="fuss">Keine Anlageberatung. Kursdaten über Yahoo Finance, ohne Gewähr.</p>
+  </section>
+</main>
+
+<div class="detail" id="detail" hidden>
+  <div class="detail-hg" data-zu></div>
+  <aside class="detail-in" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <button class="zu" data-zu aria-label="Schließen">✕</button>
+    <div id="d-inhalt"></div>
+  </aside>
+</div>
+
+<div class="suche" id="suche" hidden>
+  <div class="detail-hg" data-szu></div>
+  <div class="suche-in"><input id="sq" type="search" placeholder="Wert suchen …" autocomplete="off"><ul id="sl"></ul></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<footer class="fuss">Kurse über Yahoo Finance, bis zu 15 Minuten verzögert. Erklärungen von Claude auf Basis der verlinkten Quellen. Keine Anlageberatung.</footer>
+<script src="app.js"></script>
+</body>
+</html>

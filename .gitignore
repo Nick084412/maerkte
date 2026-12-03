@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+site/daten/
+.claude/
+.DS_Store
+alarm_kanal.txt
