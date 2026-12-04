@@ -18,7 +18,7 @@ const heuteISO = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 const datumDE = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d}.${+m}.${y}` };
 
 /* ---------- Zustand ---------- */
-let UNI = {}, LISTE = [], K = null, ERK = [], VERL = null;
+let UNI = {}, LISTE = [], K = null, ERK = [], VERL = null, STB = {};
 let zr = 'd', richtung = { fonds: 'auf', aktie: 'auf' };
 let alle = { q: '', t: '', g: '', sort: 'd', ab: true, n: 50 };
 let watch = store.get('watch', { liste: [], stand: '' });
@@ -28,12 +28,15 @@ async function json(url) { const r = await fetch(url + '?t=' + Date.now()); if (
 
 async function laden(erstes) {
   try {
-    const [u, k, e, w] = await Promise.all([erstes ? json('daten/universum.json') : null, json('daten/kurse.json'),
-      json('daten/erklaerungen.json').catch(() => []), json('daten/watchlist.json').catch(() => null)]);
+    const [u, k, e, w, sb] = await Promise.all([erstes ? json('daten/universum.json') : null, json('daten/kurse.json'),
+      json('daten/erklaerungen.json').catch(() => []), json('daten/watchlist.json').catch(() => null),
+      erstes ? json('daten/steckbrief.json').catch(() => ({})) : null]);
+    if (sb) STB = sb;
     if (u) { LISTE = u; UNI = Object.fromEntries(u.map(x => [x.s, x])); gruppenFuellen() }
     K = k; ERK = (e || []).sort((a, b) => (b.datum + (b.zeit || '')).localeCompare(a.datum + (a.zeit || '')));
     if (kanal && w && (w.stand || '') > (watch.stand || '')) { watch = { liste: w.liste, stand: w.stand }; store.set('watch', watch) }
     alles(); pruefeAlarme();
+    if (!VERL && ERK.length) verlaufLaden().then(() => alles());
   } catch (x) { $('#stand').textContent = 'Kurse konnten nicht geladen werden. Bitte später neu laden.' }
 }
 
@@ -78,11 +81,32 @@ function start() {
   $('#warum-start').innerHTML = neu.length ? neu.map(karte).join('') : leerErk();
 }
 const leerErk = () => `<div class="leer">Noch keine Erklärungen. Das nächste Morgen-Update kommt werktags um 7 Uhr. Bis dahin findest du beim Anklicken eines Werts die passenden Schlagzeilen mit Quellen.</div>`;
-function karte(e) {
+async function verlaufLaden() { if (!VERL) { try { VERL = await json('daten/verlauf.json') } catch { } } }
+/* Kleiner Kursverlauf (3 Monate) mit Markierung am Tag der Erklärung */
+function miniVerlauf(s, tag) {
+  if (!VERL?.v[s]) return '<div class="mini leer-mini">Kursverlauf wird geladen …</div>';
+  let v = VERL.v[s].map((x, i) => [VERL.tage[i], x]).filter(x => x[1] != null).slice(-66);
+  if (v.length < 2) return '';
+  const W0 = 300, H0 = 70, ys = v.map(x => x[1]), mn = Math.min(...ys), mx = Math.max(...ys), r = (mx - mn) || 1;
+  const X = i => i / (v.length - 1) * W0, Y = y => H0 - 4 - (y - mn) / r * (H0 - 8);
+  const p = v.map((x, i) => `${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
+  let mi = v.findIndex(x => x[0] >= tag); if (mi < 0) mi = v.length - 1;
+  const ch = ((ys[ys.length - 1] / ys[0]) - 1) * 100, col = ch >= 0 ? 'var(--up)' : 'var(--down)';
+  return `<div class="mini"><svg viewBox="0 0 ${W0} ${H0}" preserveAspectRatio="none" aria-label="Kursverlauf drei Monate">
+    <polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    <line x1="${X(mi)}" x2="${X(mi)}" y1="0" y2="${H0}" stroke="var(--gold)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
+    <div class="mini-leg"><span>3 Monate: <b class="${kl(ch)}">${pc(ch)}</b></span><span class="gold">┆ Tag der Bewegung</span></div></div>`;
+}
+const newsListe = (s, n) => (K?.news?.[s] || []).filter(x => safeUrl(x.u)).slice(0, n)
+  .map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${esc(x.q)}${x.z ? ' · ' + datumDE(x.z) : ''}</span></li>`).join('');
+function karte(e, ohneExtras) {
   const u = UNI[e.s] || { n: e.n || e.s };
   const q = (e.quellen || []).filter(x => safeUrl(x.u)).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.q)}</a>${x.q ? ` <span>· ${esc(x.q)}</span>` : ''}</li>`).join('');
+  const sz = ohneExtras === true ? '' : newsListe(e.s, 3);
   return `<article class="karte"><div class="kopfz"><span class="wer" data-s="${esc(e.s)}">${esc(u.n)} · ${datumDE(e.datum)}${e.zeit ? ', ' + esc(e.zeit) + ' Uhr' : ''}</span><span class="pill ${kl(e.d)}">${pc(e.d)}</span></div>
-    <h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p>${q ? `<ul class="quellen">${q}</ul>` : ''}</article>`;
+    <h3>${esc(e.titel)}</h3>${ohneExtras === true ? '' : miniVerlauf(e.s, e.datum)}<p>${esc(e.text)}</p>
+    ${q ? `<div class="kl">Quellen der Erklärung</div><ul class="quellen">${q}</ul>` : ''}
+    ${sz ? `<div class="kl">Aktuelle Schlagzeilen</div><ul class="news klein">${sz}</ul>` : ''}</article>`;
 }
 
 /* ---------- Tabellen ---------- */
@@ -174,12 +198,13 @@ async function detail(s) {
   $('#d-inhalt').innerHTML = `<p class="d-art">${esc(TYP[u.t])} · ${esc(u.g)}${u.r ? ' · ' + esc(u.r) : ''} · ${esc(s)}</p>
     <h1 id="d-name">${esc(u.n)}</h1>
     <div class="d-preis"><b>${preis(w.p, w.c)}</b><span class="pill ${kl(w.d)}">${pc(w.d)} heute</span><span class="stand">Stand ${datumDE(w.dt)}</span></div>
+    ${steckbrief(s, u)}
     <div class="perf">${['d', 'w', 'm', 'y', 'j'].map(k => `<div><span>${ZR[k]}</span><b class="${kl(w[k])}">${pc(w[k])}</b></div>`).join('')}</div>
     <div class="seg klein" id="d-zr"><button data-t="22">1 M</button><button data-t="66">3 M</button><button data-t="130">6 M</button><button data-t="0" class="an">1 Jahr</button></div>
     <div class="fig"><svg id="d-fig" role="img" aria-label="Kursverlauf"></svg></div>
     <div class="d-akt"><button class="knopf${istWatch(s) ? ' aus' : ''}" data-stern="${esc(s)}">${istWatch(s) ? '★ Auf der Watchlist' : '☆ Zur Watchlist'}</button></div>
     <section class="d-sek"><h3>Warum bewegt sich ${esc(u.t === 'aktie' ? 'die Aktie' : 'der Wert')}?</h3>
-      ${erk.length ? `<div class="karten">${erk.slice(0, 3).map(karte).join('')}</div>` : '<p class="stand">Für diesen Wert gibt es noch keine Erklärung. Claude erklärt automatisch die größten Bewegungen und alle Alarme deiner Watchlist.</p>'}</section>
+      ${erk.length ? `<div class="karten">${erk.slice(0, 3).map(x => karte(x, true)).join('')}</div>` : '<p class="stand">Für diesen Wert gibt es noch keine Erklärung. Claude erklärt automatisch die größten Bewegungen und alle Alarme deiner Watchlist.</p>'}</section>
     ${news.length ? `<section class="d-sek"><h3>Aktuelle Schlagzeilen</h3><ul class="news">${news.map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><span>${esc(n.q)}${n.z ? ' · ' + datumDE(n.z) : ''}</span></li>`).join('')}</ul></section>` : ''}
     <section class="d-sek"><h3>Mehr dazu</h3><div class="links">
       <a href="https://news.google.com/search?q=${q}&hl=de&gl=DE&ceid=DE:de" target="_blank" rel="noopener">Nachrichten (Google News)</a>
@@ -188,8 +213,26 @@ async function detail(s) {
     </div></section>`;
   if (location.hash !== '#wert-' + s) history.replaceState(null, '', '#wert-' + s);
   zeichne(s, 0);
-  if (!VERL) { try { VERL = await json('daten/verlauf.json') } catch { } }
+  await verlaufLaden();
   zeichne(s, 0);
+}
+const zahlDE = x => x >= 1e12 ? nf(x / 1e12, 1) + ' Billionen' : x >= 1e9 ? nf(x / 1e9, 1) + ' Mrd.' : x >= 1e6 ? nf(x / 1e6, 0) + ' Mio.' : nf(x, 0);
+function steckbrief(s, u) {
+  const b = STB[s] || {}, w = W(s) || {}, f = [];
+  if (b.se) f.push(['Branche', b.se]);
+  if (b.la) f.push(['Sitz', (b.ci ? b.ci + ', ' : '') + b.la]);
+  if (b.ma) f.push(['Mitarbeiter', nf(b.ma, 0)]);
+  if (b.mc) f.push(['Börsenwert', zahlDE(b.mc) + ' ' + (CUR[w.c === 'GBp' ? 'GBP' : w.c] || w.c || '')]);
+  if (b.ter) f.push(['Laufende Kosten', nf(b.ter, 2) + ' % pro Jahr']);
+  if (b.vol) f.push(['Fondsvolumen', zahlDE(b.vol)]);
+  if (b.fa) f.push(['Anbieter', b.fa.replace(/ - ETF$/, '')]);
+  const web = safeUrl(b.web);
+  if (!b.b && !f.length) return '';
+  const titel = u.t === 'aktie' ? `Das macht ${u.n.replace(/\s*\(Class [A-Z]\)|, Inc\.| Inc\.| Corporation| plc/g, '')}` : 'Das steckt drin';
+  return `<section class="d-sek steck"><h3>${esc(titel)}</h3>${b.b ? `<p class="steck-text">${esc(b.b)}</p>` : ''}
+    ${f.length ? `<dl class="fakten">${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${u.t !== 'aktie' && (b.ter || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
+    ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens ↗</a>` : ''}</section>`;
 }
 let figRO;
 function zeichne(s, n) {

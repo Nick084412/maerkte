@@ -42,11 +42,38 @@ def kurse_holen(syms):
     for i in range(0, len(syms), 200):
         for versuch in range(3):
             try:
-                d = yf.download(syms[i:i + 200], period="13mo", interval="1d", progress=False, threads=True, auto_adjust=False)["Close"]
+                d = yf.download(syms[i:i + 200], period="13mo", interval="1d", progress=False, threads=True, auto_adjust=False, ignore_tz=True)["Close"]
                 teile.append(d); break
             except Exception as e:
                 print("Fehler, neuer Versuch:", e); time.sleep(5)
-    return pd.concat(teile, axis=1, sort=True)
+    close = pd.concat(teile, axis=1, sort=True)
+    close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+    return luecken_fuellen(close)
+
+def luecken_fuellen(close):
+    """Yahoo liefert für manche Xetra-Werte den letzten Tagesschluss nicht (fehlende Tageskerze).
+    Für Werte, deren letzter Kurs älter ist als der neueste Handelstag, den Tag aus 30-Minuten-Kursen ergänzen."""
+    letzter = close.index[-1]
+    hinten = [s for s in close.columns if close[s].last_valid_index() is not None
+              and close[s].last_valid_index() < letzter and (letzter - close[s].last_valid_index()).days <= 7]
+    if not hinten: return close
+    print(len(hinten), "Werte mit Lücke, ergänze aus 30-Minuten-Kursen")
+    for i in range(0, len(hinten), 100):
+        try:
+            d = yf.download(hinten[i:i + 100], period="5d", interval="30m", progress=False, threads=True, auto_adjust=False, ignore_tz=True)["Close"]
+        except Exception as e:
+            print("Ergänzung fehlgeschlagen:", e); continue
+        if isinstance(d, pd.Series): d = d.to_frame(hinten[i])
+        d.index = pd.to_datetime(d.index).tz_localize(None)
+        tag = d.groupby(d.index.normalize()).last()
+        for s in tag.columns:
+            if s not in close: continue
+            seit = close[s].last_valid_index()
+            for t, v in tag[s].dropna().items():
+                if t > seit:
+                    if t not in close.index: close.loc[t] = float("nan")
+                    close.loc[t, s] = v
+    return close.sort_index()
 
 def zurueck(serie, tage):
     """Kurs am letzten Handelstag vor (letztes Datum - tage)."""
@@ -58,7 +85,6 @@ def main():
     uni = json.loads((HIER / "universum.json").read_text(encoding="utf-8"))
     syms = [w["s"] for w in uni] + [s for s, _ in INDIZES]
     close = kurse_holen(syms)
-    close.index = pd.to_datetime(close.index).tz_localize(None)
     jahr = close.index[-1].year
     werte, verlauf = {}, {}
     tage = close.index[close.index >= close.index[-1] - pd.Timedelta(days=372)]
@@ -116,6 +142,9 @@ def main():
         kandidaten += g["auf"][:5] + g["ab"][:5]
     kandidaten += [e["s"] for e in watch.get("liste", []) if e.get("s") in werte and werte[e["s"]]["d"] is not None
                    and abs(werte[e["s"]]["d"]) >= float(e.get("g") or 5)]
+    erk = laden(HIER / "erklaerungen.json", [])
+    grenze14 = (dt.date.today() - dt.timedelta(days=14)).isoformat()
+    kandidaten += [e.get("s") for e in erk if e.get("s") in werte and str(e.get("datum", "")) >= grenze14]
     for s in dict.fromkeys(kandidaten):
         news[s] = schlagzeilen(s)
 
@@ -125,10 +154,43 @@ def main():
     schreiben("kurse.json", {"stand": stand, "neueste": neueste, "werte": werte, "movers": movers, "indizes": indizes, "news": news})
     schreiben("verlauf.json", {"tage": [d.strftime("%Y-%m-%d") for d in tage], "v": verlauf})
     schreiben("universum.json", uni)
-    erk = laden(HIER / "erklaerungen.json", [])
     schreiben("erklaerungen.json", erk)
+    schreiben("steckbrief.json", steckbriefe(uni))
     schreiben("watchlist.json", watch)
     print(f"Fertig: {len(werte)} Werte, Stand {neueste}, {len(ereignisse)} Alarme")
+
+SEKTOR = {"Technology": "Technologie", "Healthcare": "Gesundheit", "Financial Services": "Finanzen",
+          "Consumer Cyclical": "Konsum (zyklisch)", "Consumer Defensive": "Konsum (Grundbedarf)", "Industrials": "Industrie",
+          "Energy": "Energie", "Utilities": "Versorger", "Real Estate": "Immobilien", "Basic Materials": "Rohstoffe & Chemie",
+          "Communication Services": "Kommunikation & Medien"}
+LAND = {"United States": "USA", "Germany": "Deutschland", "France": "Frankreich", "Netherlands": "Niederlande",
+        "Italy": "Italien", "Spain": "Spanien", "Belgium": "Belgien", "Finland": "Finnland", "Switzerland": "Schweiz",
+        "United Kingdom": "Großbritannien", "Ireland": "Irland", "Luxembourg": "Luxemburg", "Sweden": "Schweden",
+        "Denmark": "Dänemark", "Japan": "Japan", "China": "China", "Taiwan": "Taiwan", "Canada": "Kanada",
+        "Uruguay": "Uruguay", "Argentina": "Argentinien", "Hong Kong": "Hongkong", "Bermuda": "Bermuda", "Jersey": "Jersey",
+        "Singapore": "Singapur", "Israel": "Israel", "Austria": "Österreich"}
+
+def steckbriefe(uni):
+    prof = laden(HIER / "profile.json", {})
+    beschr = laden(HIER / "beschreibungen.json", {})
+    aus = {}
+    for w in uni:
+        s, p = w["s"], prof.get(w["s"], {})
+        e = {"b": beschr.get(s, "")}
+        if p.get("sector"): e["se"] = SEKTOR.get(p["sector"], p["sector"])
+        if p.get("industry"): e["in"] = p["industry"]
+        if p.get("country"): e["la"] = LAND.get(p["country"], p["country"])
+        if p.get("city"): e["ci"] = p["city"]
+        if p.get("fullTimeEmployees"): e["ma"] = p["fullTimeEmployees"]
+        if str(p.get("website", "")).startswith("https://"): e["web"] = p["website"]
+        if p.get("marketCap"): e["mc"] = p["marketCap"]
+        if p.get("totalAssets"): e["vol"] = p["totalAssets"]
+        # netExpenseRatio steht schon in Prozent, annualReportExpenseRatio als Anteil (0,0158 = 1,58 %)
+        ter = p.get("netExpenseRatio") or (p["annualReportExpenseRatio"] * 100 if p.get("annualReportExpenseRatio") else None)
+        if ter and 0 < ter < 5: e["ter"] = round(ter, 2)
+        if p.get("fundFamily"): e["fa"] = p["fundFamily"]
+        aus[s] = e
+    return aus
 
 def schreiben(name, daten):
     (ZIEL / name).write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
