@@ -77,7 +77,7 @@ function start() {
   const neu = ERK.slice(0, 6);
   $('#warum-start').innerHTML = neu.length ? neu.map(karte).join('') : leerErk();
 }
-const leerErk = () => `<div class="leer">Noch keine Erklärungen. Die nächste Runde kommt werktags um 12:30, 17:30 oder 22:30 Uhr. Bis dahin findest du beim Anklicken eines Werts die passenden Schlagzeilen mit Quellen.</div>`;
+const leerErk = () => `<div class="leer">Noch keine Erklärungen. Das nächste Morgen-Update kommt werktags um 7 Uhr. Bis dahin findest du beim Anklicken eines Werts die passenden Schlagzeilen mit Quellen.</div>`;
 function karte(e) {
   const u = UNI[e.s] || { n: e.n || e.s };
   const q = (e.quellen || []).filter(x => safeUrl(x.u)).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.q)}</a>${x.q ? ` <span>· ${esc(x.q)}</span>` : ''}</li>`).join('');
