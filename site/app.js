@@ -318,12 +318,13 @@ function sucheTreffer() {
 function ansicht() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('wert-')) { detail(h.slice(5)); return }
-  const v = ['start', 'alle', 'screener', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
+  const v = ['start', 'alle', 'unterbewertet', 'screener', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
   store.set('view', v);
   $$('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
   $$('.nav a').forEach(a => a.classList.toggle('an', a.dataset.v === v));
   if (!$('#detail').hidden) { $('#detail').hidden = true; document.body.style.overflow = '' }
   if (v === 'screener') window.MK.screener?.();
+  if (v === 'unterbewertet') window.MK.unterbewertet?.();
 }
 function alles() {
   if (!K) return;

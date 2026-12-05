@@ -16,6 +16,7 @@
     <nav class="nav" aria-label="Bereiche">
       <a href="#start" data-v="start">Überblick</a>
       <a href="#alle" data-v="alle">Alle Werte</a>
+      <a href="#unterbewertet" data-v="unterbewertet">Unterbewertet</a>
       <a href="#screener" data-v="screener">Screener</a>
       <a href="#watchlist" data-v="watchlist">Watchlist <span id="wl-zahl" class="zahl"></span></a>
       <a href="#erklaerungen" data-v="erklaerungen">Erklärungen</a>
@@ -62,6 +63,23 @@
     </div>
     <div class="scroll"><table class="tab" id="tab-alle"></table></div>
     <button class="mehr" id="mehr" hidden>Weitere anzeigen</button>
+  </section>
+
+  <section id="v-unterbewertet" class="view" hidden>
+    <div class="titel-zeile"><h1>Unterbewertete Aktien</h1><p class="stand" id="ub-stand">Kennzahlen werden geladen …</p></div>
+    <p class="sc-intro">Aktien, bei denen heute mehrere Hinweise auf eine günstige Bewertung zusammenkommen. Jede Aktie hier erfüllt alle vier Regeln:</p>
+    <ol class="ub-regeln">
+      <li><b>Günstig zur Branche:</b> Das für nächstes Jahr erwartete KGV liegt mindestens 15 % unter dem Schnitt der eigenen Branche.</li>
+      <li><b>Luft nach oben:</b> Das durchschnittliche Kursziel der Analysten liegt mindestens 15 % über dem Kurs.</li>
+      <li><b>Analysten überzeugt:</b> Mindestens 5 Analysten, im Schnitt „Kaufen“.</li>
+      <li><b>Macht Gewinn:</b> keine Firma mit Verlusten.</li>
+    </ol>
+    <p class="sc-intro klein">Die Reihenfolge ergibt sich aus der Stärke der Signale: Wie viel günstiger als die Branche, wie hoch das Kursziel, wie einig die Analysten. Pluspunkte gibt es für ein PEG unter 1, einen Kurs unter Buchwert und über 3 % Dividende.</p>
+    <div class="seg" id="ub-region" role="group" aria-label="Region"><button data-r="" class="an">Alle</button><button data-r="Deutschland">Deutschland</button><button data-r="Europa">Europa</button><button data-r="USA">USA</button></div>
+    <p class="stand" id="ub-zahl" style="margin:14px 0"></p>
+    <div id="ub-liste" class="karten"></div>
+    <button class="mehr" id="ub-mehr" hidden>Weitere anzeigen</button>
+    <p class="fuss">Unterbewertet heißt hier: günstiger als vergleichbare Firmen und mit positiver Analystenmeinung. Das ist ein Hinweis, kein Kaufsignal. Oft gibt es Gründe für einen niedrigen Kurs, deshalb lohnt der Blick auf Schlagzeilen und Beschreibung im Detail. Keine Anlageberatung.</p>
   </section>
 
   <section id="v-screener" class="view" hidden>

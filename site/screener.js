@@ -83,10 +83,10 @@ function recBalken(rec, klein) {
   return `<div class="rb${klein ? ' klein' : ''}" role="img" aria-label="${kauf} Kaufen, ${halt} Halten, ${verk} Verkaufen">${t(kauf, 'k')}${t(halt, 'h')}${t(verk, 'v')}</div>
     <div class="rb-leg"><span class="k">${kauf} Kaufen</span><span class="h">${halt} Halten</span><span class="v">${verk} Verkaufen</span></div>`;
 }
-function karteSc(r) {
+function karteSc(r, platz) {
   const k = r.k, u = r.u;
   return `<article class="karte sc-karte" data-s="${esc(r.s)}" tabindex="0">
-    <div class="kopfz"><span class="wer" data-s="${esc(r.s)}">${esc(u.n)}</span>${r.pot != null ? `<span class="pill ${kl(r.pot)}" title="Abstand zum durchschnittlichen Kursziel">Ziel ${pc(r.pot)}</span>` : ''}</div>
+    <div class="kopfz"><span class="wer" data-s="${esc(r.s)}">${platz ? `<span class="platz">${platz}</span>` : ''}${esc(u.n)}</span>${r.pot != null ? `<span class="pill ${kl(r.pot)}" title="Abstand zum durchschnittlichen Kursziel">Ziel ${pc(r.pot)}</span>` : ''}</div>
     <div class="sub">${esc(r.se || '')} · ${esc(u.g)}</div>
     <dl class="sc-z">
       <div><dt>Kurs</dt><dd>${preis(r.kurs, r.cur)}</dd></div>
@@ -95,9 +95,47 @@ function karteSc(r) {
       <div><dt>Dividende</dt><dd>${k.div ? nf(k.div, 1) + ' %' : '–'}</dd></div>
     </dl>
     ${k.rec ? `<div class="sc-urteil"><span class="kl">Analysten${k.na ? ` (${k.na})` : ''}: <b class="${urteilKl(k.rm)}">${urteilName(k.rm)}</b></span>${recBalken(k.rec, true)}</div>` : ''}
+    ${platz ? `<p class="ub-warum">${esc(warum(r))}</p>` : ''}
     ${r.sig.length ? `<ul class="chips">${r.sig.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   </article>`;
 }
+
+/* ---------- Reiter „Unterbewertet“: feste Regeln, Rangliste nach Punkten ---------- */
+const UB_REGELN = r => r.rel != null && r.rel <= 0.85 && r.pot != null && r.pot >= 15 && r.k.rm != null && r.k.rm <= 2.5
+  && (r.k.na || 0) >= 5 && r.k.marge > 0;
+function punkte(r) {
+  const k = r.k;
+  return Math.min(1 - r.rel, 0.6) * 100 + Math.min(r.pot, 60) + (2.5 - k.rm) * 20
+    + (k.peg && k.peg <= 1 ? 10 : 0) + (k.kbv && k.kbv < 1 ? 5 : 0) + (k.div >= 3 ? 5 : 0) + Math.min(k.na, 30) / 3;
+}
+function warum(r) {
+  const k = r.k, t = [];
+  t.push(`Erwartetes KGV ${nf(k.kgve, 1)} statt ${nf(r.med, 1)} im Schnitt der Branche ${r.se} (${nf((1 - r.rel) * 100, 0)} % günstiger).`);
+  if (k.rec) { const a = k.rec[0] + k.rec[1], s = k.rec.reduce((x, y) => x + y, 0); t.push(`${a} von ${s} Analysten raten zum Kauf, das Kursziel liegt im Schnitt ${nf(r.pot, 0)} % über dem Kurs.`) }
+  else t.push(`Das durchschnittliche Kursziel liegt ${nf(r.pot, 0)} % über dem Kurs.`);
+  if (k.peg && k.peg <= 1) t.push('Auch im Verhältnis zum erwarteten Wachstum günstig.');
+  if (k.wachs != null && k.wachs < 0) t.push(`Aber: Der Umsatz ist zuletzt um ${nf(-k.wachs, 0)} % gesunken.`);
+  if (k.schuld > 200 && !['Finanzen', 'Versorger', 'Immobilien'].includes(r.se)) t.push('Aber: hohe Verschuldung.');
+  return t.join(' ');
+}
+let ubRegion = '', ubN = 30;
+async function unterbewertet() {
+  const box = $('#ub-liste'); if (!box) return;
+  if (!KZ) { box.innerHTML = '<div class="leer">Kennzahlen werden geladen …</div>'; await kzLaden(); if (!KZ) { box.innerHTML = '<div class="leer">Die Kennzahlen konnten nicht geladen werden. Bitte später neu laden.</div>'; return } }
+  $('#ub-stand').textContent = `Stand ${window.MK.datumDE(KZ.stand)} · täglich neu berechnet`;
+  $$('#ub-region button').forEach(b => b.classList.toggle('an', b.dataset.r === ubRegion));
+  const liste = Object.keys(KZ.werte).map(info).filter(r => r && UB_REGELN(r) && (!ubRegion || r.u.r === ubRegion))
+    .map(r => (r.pkt = punkte(r), r)).sort((a, b) => b.pkt - a.pkt);
+  $('#ub-zahl').textContent = `${liste.length} Aktien erfüllen alle Regeln${ubRegion ? ' (' + ubRegion + ')' : ''}, sortiert nach Stärke der Signale`;
+  box.innerHTML = liste.length ? liste.slice(0, ubN).map((r, i) => karteSc(r, i + 1)).join('') : '<div class="leer">Heute erfüllt keine Aktie aus dieser Region alle Regeln.</div>';
+  $('#ub-mehr').hidden = liste.length <= ubN;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#ub-region button'); if (b) { ubRegion = b.dataset.r; ubN = 30; return unterbewertet() }
+  if (e.target.closest('#ub-mehr')) { ubN += 30; return unterbewertet() }
+});
+window.MK.unterbewertet = unterbewertet;
+if (location.hash === '#unterbewertet') unterbewertet();
 
 function felder() {
   const opt = (v, l, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`;
