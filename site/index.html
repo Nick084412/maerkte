@@ -16,6 +16,7 @@
     <nav class="nav" aria-label="Bereiche">
       <a href="#start" data-v="start">Überblick</a>
       <a href="#alle" data-v="alle">Alle Werte</a>
+      <a href="#screener" data-v="screener">Screener</a>
       <a href="#watchlist" data-v="watchlist">Watchlist <span id="wl-zahl" class="zahl"></span></a>
       <a href="#erklaerungen" data-v="erklaerungen">Erklärungen</a>
       <a href="#wissen" data-v="wissen">Wissen</a>
@@ -61,6 +62,24 @@
     </div>
     <div class="scroll"><table class="tab" id="tab-alle"></table></div>
     <button class="mehr" id="mehr" hidden>Weitere anzeigen</button>
+  </section>
+
+  <section id="v-screener" class="view" hidden>
+    <div class="titel-zeile"><h1>Aktien-Screener</h1><p class="stand" id="sc-stand">Kennzahlen werden geladen …</p></div>
+    <p class="sc-intro">Findet Aktien, die im Vergleich zu ihrer Branche günstig bewertet sind oder bei denen Analysten deutlich höhere Kurse erwarten. Wähle eine Suche oder stelle eigene Filter ein. Ein Klick auf eine Aktie zeigt alle Kennzahlen, die Kursziele und was die Firma macht.</p>
+    <div class="seg" id="sc-preset" role="group" aria-label="Suche">
+      <button data-p="analysten" class="an">Analysten-Favoriten</button><button data-p="guenstig">Günstig zur Branche</button><button data-p="garp">Wachstum zum fairen Preis</button><button data-p="dividende">Dividende</button><button data-p="alle">Alle</button>
+    </div>
+    <p class="sc-erkl" id="sc-erkl"></p>
+    <details class="sc-filter"><summary>Filter anpassen</summary><div class="sc-felder" id="sc-felder"></div></details>
+    <div class="sc-kopf"><span id="sc-zahl" class="stand"></span><label class="stand">Sortieren nach <select id="sc-sort"></select></label></div>
+    <div id="sc-liste" class="karten"></div>
+    <button class="mehr" id="sc-mehr" hidden>Weitere anzeigen</button>
+    <div class="wissen sc-wissen">
+      <details><summary>Was bedeuten die Zahlen?</summary><p><b>Kursziel:</b> Der Kurs, den Analysten von Banken in 12 Monaten erwarten. „Ziel +25 %“ heißt: Der Durchschnitt aller Kursziele liegt 25 % über dem heutigen Kurs.<br><b>Analysten-Urteil:</b> Wie viele Analysten zu Kaufen, Halten oder Verkaufen raten.<br><b>KGV (Kurs-Gewinn-Verhältnis):</b> Wie viele Jahresgewinne die Aktie kostet. „Erwartet“ nutzt den Gewinn, den Analysten fürs nächste Jahr schätzen. Wir vergleichen es mit dem Schnitt der eigenen Branche, weil zum Beispiel Software-Firmen immer teurer sind als Autobauer.<br><b>PEG:</b> KGV geteilt durch das erwartete Gewinnwachstum. Um 1 gilt als fair.<br><b>Kurs unter Buchwert:</b> Die Aktie kostet weniger als das Eigenkapital der Firma.</p></details>
+      <details><summary>Wie verlässlich ist das?</summary><p>Eine niedrige Bewertung ist ein Hinweis, kein Kaufsignal. Oft ist eine Aktie günstig, weil die Firma Probleme hat (sinkende Gewinne, Klagen, Schulden). Analysten liegen mit ihren Kurszielen häufig daneben und passen sie meist erst an, nachdem sich der Kurs bewegt hat. Am aussagekräftigsten ist es, wenn mehrere Signale zusammenkommen und du verstehst, warum die Aktie günstig ist. Lies dazu die Schlagzeilen und die Beschreibung im Detail.</p></details>
+    </div>
+    <p class="fuss">Keine Anlageberatung. Kennzahlen und Analystenschätzungen über Yahoo Finance, einmal täglich aktualisiert, ohne Gewähr.</p>
   </section>
 
   <section id="v-watchlist" class="view" hidden>
@@ -118,5 +137,6 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <footer class="fuss">Kurse über Yahoo Finance, bis zu 15 Minuten verzögert. Erklärungen von Claude auf Basis der verlinkten Quellen. Keine Anlageberatung.</footer>
 <script src="app.js"></script>
+<script src="screener.js"></script>
 </body>
 </html>

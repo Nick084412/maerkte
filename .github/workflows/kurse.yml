@@ -56,7 +56,7 @@ jobs:
         env:
           ALARM_KANAL: ${{ secrets.ALARM_KANAL }}
         run: python holen.py
-      # Lange Kursreihen (5–20 Jahre, Max): einmal am Tag neu, sonst aus dem Zwischenspeicher
+      # Lange Kursreihen (5–20 Jahre, Max) und Screener-Kennzahlen: einmal am Tag neu, sonst aus dem Zwischenspeicher
       - name: Datum
         if: steps.zeit.outputs.los == 'ja'
         id: tag
@@ -65,11 +65,13 @@ jobs:
         if: steps.zeit.outputs.los == 'ja'
         id: hist
         with:
-          path: site/daten/hist
-          key: hist16-${{ steps.tag.outputs.tag }}
-      - name: Lange Kursreihen holen
+          path: |
+            site/daten/hist
+            site/daten/kennzahlen.json
+          key: tagesdaten-${{ steps.tag.outputs.tag }}
+      - name: Lange Kursreihen und Kennzahlen holen
         if: steps.zeit.outputs.los == 'ja' && steps.hist.outputs.cache-hit != 'true'
-        run: python historie.py
+        run: python historie.py && python kennzahlen.py
       - name: Watchlist und Alarm-Stand sichern
         if: steps.zeit.outputs.los == 'ja'
         run: |

@@ -203,6 +203,7 @@ async function detail(s) {
     <div class="seg klein" id="d-zr"><button data-t="22">1 M</button><button data-t="66">3 M</button><button data-t="130">6 M</button><button data-t="0" class="an">1 Jahr</button><button data-t="-5">5 J</button><button data-t="-10">10 J</button><button data-t="-15">15 J</button><button data-t="-20">20 J</button><button data-t="-99">Max</button></div>
     <div class="fig"><svg id="d-fig" role="img" aria-label="Kursverlauf"></svg></div>
     <div class="d-akt"><button class="knopf${istWatch(s) ? ' aus' : ''}" data-stern="${esc(s)}">${istWatch(s) ? '★ Auf der Watchlist' : '☆ Zur Watchlist'}</button></div>
+    ${u.t === 'aktie' ? '<div id="d-bew"></div>' : ''}
     <section class="d-sek"><h3>Warum bewegt sich ${esc(u.t === 'aktie' ? 'die Aktie' : 'der Wert')}?</h3>
       ${erk.length ? `<div class="karten">${erk.slice(0, 3).map(x => karte(x, true)).join('')}</div>` : '<p class="stand">Für diesen Wert gibt es noch keine Erklärung. Claude erklärt automatisch die größten Bewegungen und alle Alarme deiner Watchlist.</p>'}</section>
     ${news.length ? `<section class="d-sek"><h3>Aktuelle Schlagzeilen</h3><ul class="news">${news.map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><span>${esc(n.q)}${n.z ? ' · ' + datumDE(n.z) : ''}</span></li>`).join('')}</ul></section>` : ''}
@@ -213,6 +214,7 @@ async function detail(s) {
     </div></section>`;
   if (location.hash !== '#wert-' + s) history.replaceState(null, '', '#wert-' + s);
   zeichne(s, 0);
+  if (u.t === 'aktie') window.MK.bewertung?.(s);
   histLaden(s).then(h => {
     const jahre = h ? (Date.now() - new Date(h.t[0])) / 3.156e10 : 0;
     $$('#d-zr button').forEach(b => { const t = +b.dataset.t; if (t < 0) b.hidden = t === -99 ? jahre < 1.5 : jahre < -t - 0.5 });
@@ -316,11 +318,12 @@ function sucheTreffer() {
 function ansicht() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('wert-')) { detail(h.slice(5)); return }
-  const v = ['start', 'alle', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
+  const v = ['start', 'alle', 'screener', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
   store.set('view', v);
   $$('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
   $$('.nav a').forEach(a => a.classList.toggle('an', a.dataset.v === v));
   if (!$('#detail').hidden) { $('#detail').hidden = true; document.body.style.overflow = '' }
+  if (v === 'screener') window.MK.screener?.();
 }
 function alles() {
   if (!K) return;
@@ -378,6 +381,7 @@ $('#browser-alarm').onclick = async () => {
   try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Browser-Benachrichtigungen sind an, solange die Seite offen ist.' : 'Benachrichtigungen wurden nicht erlaubt.') }
   catch { toast('Dieser Browser unterstützt keine Benachrichtigungen.') }
 };
+window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, detail, json, datumDE };
 window.addEventListener('hashchange', ansicht);
 ansicht();
 laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });

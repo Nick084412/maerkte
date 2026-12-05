@@ -191,3 +191,52 @@ select{cursor:pointer}
 .news.klein{gap:8px;font-size:14px}
 .karte .quellen{margin-top:0}
 #d-zr{flex-wrap:wrap;max-width:100%}#d-zr button[hidden]{display:none}
+
+/* ---------- Screener ---------- */
+.sc-intro{color:var(--ink2);max-width:760px;margin:0 0 16px}
+.sc-erkl{color:var(--ink2);font-size:15px;max-width:760px;margin:12px 0 14px;padding-left:12px;border-left:2px solid var(--gold)}
+.sc-filter{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.sc-filter summary{cursor:pointer;color:var(--gold2);font-weight:500}
+.sc-felder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:12px 16px;margin-top:14px;align-items:end}
+.sc-felder label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink3)}
+.sc-felder input,.sc-felder select,.sc-kopf select{background:var(--bg3);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;min-height:40px;width:100%}
+.sc-felder .ein{display:flex;align-items:center;gap:6px}.sc-felder .ein i{font-style:normal;color:var(--ink3);font-size:13px;min-width:12px}
+.sc-felder label.haken{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink2);min-height:40px}
+.sc-felder label.haken input{width:18px;min-height:18px;accent-color:var(--gold)}
+.sc-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.sc-kopf label{display:flex;align-items:center;gap:8px}.sc-kopf select{width:auto;min-height:36px;padding:6px 10px}
+.sc-karte{cursor:pointer;gap:8px;transition:border-color .15s}
+.sc-karte:hover,.sc-karte:focus-visible{border-color:var(--gold)}
+.sc-karte .wer{font-family:Newsreader,serif;font-size:20px;color:var(--ink);line-height:1.2}
+.sc-karte .sub{color:var(--ink3);font-size:13px;margin-top:-4px}
+.sc-z{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:4px 0}
+.sc-z div{min-width:0}.sc-z dt{font-size:12px;color:var(--ink3)}.sc-z dd{margin:0;font-variant-numeric:tabular-nums;font-weight:500}
+.sc-z small{color:var(--ink3);font-weight:400;font-size:12px}
+.sc-urteil .kl{display:block;margin:0 0 6px;font-size:13px;color:var(--ink2)}
+.sc-urteil b.up{color:var(--up)}.sc-urteil b.down{color:var(--down)}.sc-urteil b.null{color:var(--ink2)}
+.sc-urteil.gross .kl{font-size:15px}
+.rb{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--bg3)}
+.rb.klein{height:7px}
+.rb-k{background:var(--up)}.rb-h{background:var(--line2)}.rb-v{background:var(--down)}
+.rb-leg{display:flex;gap:12px;font-size:12px;color:var(--ink3);margin-top:5px;flex-wrap:wrap}
+.rb-leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.rb-leg .k::before{background:var(--up)}.rb-leg .h::before{background:var(--line2)}.rb-leg .v::before{background:var(--down)}
+.chips{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:12.5px;padding:3px 9px;border-radius:20px;background:var(--goldsoft);color:var(--gold2);border:1px solid #d4ad5a40}
+.sc-wissen{margin-top:28px}
+/* Kursziel-Spanne im Detail */
+.kz{margin:18px 0 6px}
+.kz-bahn{position:relative;height:34px;margin:0 4px}
+.kz-bahn::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:var(--bg3)}
+.kz-band{position:absolute;top:18px;height:8px;border-radius:4px;background:var(--goldsoft);border:1px solid #d4ad5a66}
+.kz-m{position:absolute;top:14px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px}
+.kz-m.ziel{background:var(--gold)}.kz-m.jetzt{background:var(--ink);width:12px;height:12px;border-radius:50%;margin-left:-6px;top:16px;box-shadow:0 0 0 3px var(--bg2)}
+.kz-m i{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.kz-m.jetzt i{bottom:16px}
+.kz-leg{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink3);margin-top:6px}
+.kz-leg span:nth-child(2){text-align:center}.kz-leg span:last-child{text-align:right}
+.kz-leg b{color:var(--ink);font-weight:500;font-size:14px}
+.kz-leg .up{color:var(--up)}.kz-leg .down{color:var(--down)}
+.bew .chips{margin:12px 0}
+.bew-f div{cursor:help}
+.bew-f p{margin:4px 0 0;font-size:12px;color:var(--ink3);line-height:1.35}
