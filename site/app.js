@@ -98,7 +98,7 @@ function miniVerlauf(s, tag) {
   return `<div class="mini"><svg viewBox="0 0 ${W0} ${H0}" preserveAspectRatio="none" aria-label="Kursverlauf drei Monate">
     <polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
     <line x1="${X(mi)}" x2="${X(mi)}" y1="0" y2="${H0}" stroke="var(--ink3)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
-    <div class="mini-leg"><span>3 Monate: <b class="${kl(ch)}">${pc(ch)}</b></span><span class="gold">┆ Tag der Bewegung</span></div></div>`;
+    <div class="mini-leg"><span>3 Monate: <b class="${kl(ch)}">${pc(ch)}</b></span><span class="gold"><i class="strich"></i>Tag der Bewegung</span></div></div>`;
 }
 const newsListe = (s, n) => (K?.news?.[s] || []).filter(x => safeUrl(x.u)).slice(0, n)
   .map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${esc(x.q)}${x.z ? ' · ' + datumDE(x.z) : ''}</span></li>`).join('');

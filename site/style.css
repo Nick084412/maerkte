@@ -411,3 +411,5 @@ button.link{background:none;border:0;padding:0;color:var(--sonne2);text-decorati
 /* Kurz-Bewertung bricht sauber um statt unter den Kurs zu laufen */
 .bw{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
 .bw .pkt{display:none}
+.mini-leg .strich{display:inline-block;width:0;height:11px;border-left:1.5px dashed var(--ink3);margin-right:6px;vertical-align:-1px}
+.hm-rest button{color:#0a1f45}.hm-rest button.hell{color:#fff}
