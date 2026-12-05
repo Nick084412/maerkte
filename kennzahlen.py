@@ -30,6 +30,12 @@ def holen(s):
                 x = i.get(k)
                 if isinstance(x, (int, float)) and x == x: e[n] = rund(x * f)
             e["cur"] = i.get("currency")
+            # Termine: nächste Quartalszahlen, Ex-Dividenden-Tag, Zahltag (Sekunden seit 1970 -> Datum)
+            for k, n in (("earningsTimestamp", "zt"), ("exDividendDate", "ex"), ("dividendDate", "dz")):
+                x = i.get(k)
+                if isinstance(x, (int, float)) and x > 0: e[n] = time.strftime("%Y-%m-%d", time.gmtime(x))
+            x = i.get("dividendRate")
+            if isinstance(x, (int, float)) and x > 0: e["dr"] = rund(x)
             try:
                 r = t.recommendations
                 if r is not None and len(r):

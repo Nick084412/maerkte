@@ -170,7 +170,7 @@ function kurzBew(s) {
   if (!KZ) return '';
   const r = info(s); if (!r) return '';
   const k = r.k, t = [], tip = [];
-  if (k.rm != null && (k.na || 0) >= 3) { t.push(`<b class="${urteilKl(k.rm)}">${urteilName(k.rm)}</b>`); tip.push(`${k.na} Analysten: ${urteilName(k.rm)}`) }
+  if (k.rm != null && (k.na || 0) >= 3) { t.push(`<span class="an">Analysten: <b>${urteilName(k.rm)}</b></span>`); tip.push(`${k.na} Analysten: ${urteilName(k.rm)}`) }
   if (r.pot != null) { t.push(`<span>Ziel <span class="${kl(r.pot)}">${pc(r.pot)}</span></span>`); tip.push(`Durchschnittliches Kursziel ${pc(r.pot)} vom Kurs`) }
   if (r.rel != null) {
     const [w, c] = r.rel <= 0.85 ? ['günstig', 'g'] : r.rel >= 1.25 ? ['teuer', 't'] : ['fair', 'f'];
@@ -179,6 +179,8 @@ function kurzBew(s) {
   return t.length ? `<span class="bw" title="${esc(tip.join(' · '))}">${t.join('<span class="pkt">·</span>')}</span>` : '';
 }
 window.MK.kurzBew = kurzBew;
+window.MK.kz = () => KZ;
+window.MK.kzLaden = kzLaden;
 window.MK.pot = s => KZ ? info(s)?.pot ?? null : null;
 kzLaden().then(() => window.MK.alles?.());
 window.MK.unterbewertet = unterbewertet;

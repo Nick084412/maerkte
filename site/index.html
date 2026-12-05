@@ -4,52 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Märkte · ETFs, Fonds und Aktien</title>
-<meta name="theme-color" content="#040a18">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="description" content="Was sich an den Börsen bewegt und warum: Marktwetter, Branchen-Karte, über 700 ETFs, Fonds und Aktien, Vergleich, Sparplan-Rechner und Watchlist mit Alarm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a1f45%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <header class="kopf">
   <div class="kopf-in">
-    <a class="marke" href="#start">Märkte</a>
+    <a class="marke" href="#start" aria-label="Märkte, zur Wetterlage"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6.5" fill="var(--sonne)"/><path d="M14 2.5v3M14 22.5v3M2.5 14h3M22.5 14h3M5.9 5.9l2.1 2.1M20 20l2.1 2.1M5.9 22.1L8 20M20 8l2.1-2.1" stroke="var(--sonne)" stroke-width="2" stroke-linecap="round"/></svg>Märkte</a>
     <nav class="nav" aria-label="Bereiche">
-      <a href="#start" data-v="start">Überblick</a>
+      <a href="#start" data-v="start">Wetterlage</a>
       <a href="#alle" data-v="alle">Alle Werte</a>
       <a href="#unterbewertet" data-v="unterbewertet">Unterbewertet</a>
       <a href="#screener" data-v="screener">Screener</a>
+      <a href="#vergleich" data-v="vergleich">Vergleich</a>
+      <a href="#sparplan" data-v="sparplan">Sparplan</a>
       <a href="#watchlist" data-v="watchlist">Watchlist <span id="wl-zahl" class="zahl"></span></a>
       <a href="#erklaerungen" data-v="erklaerungen">Erklärungen</a>
       <a href="#wissen" data-v="wissen">Wissen</a>
     </nav>
-    <button class="suche-knopf" id="suche-auf" aria-label="Suchen">Suchen <kbd>/</kbd></button>
+    <button class="suche-knopf" id="suche-auf" aria-label="Wert suchen"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span>Wert suchen</span> <kbd>/</kbd></button>
   </div>
   <div class="band" aria-label="Indizes"><div class="band-in" id="band"></div></div>
 </header>
 
 <main>
   <section id="v-start" class="view">
-    <div class="titel-zeile">
-      <h1>Was sich heute bewegt</h1>
-      <p class="stand" id="stand">Kurse werden geladen …</p>
+    <div class="lage" id="lage" aria-live="polite">
+      <div class="lage-symbol" id="lage-symbol"></div>
+      <div class="lage-text">
+        <h1 id="lage-titel">Wetterlage</h1>
+        <p class="lage-satz" id="lage-satz">Die Kurse werden geladen …</p>
+        <p class="stand" id="stand">Kurse werden geladen …</p>
+      </div>
+      <dl class="lage-zahlen" id="lage-zahlen"></dl>
     </div>
-    <div class="zeitraum seg" id="zeitraum" role="group" aria-label="Zeitraum">
-      <button data-k="d" class="an">Heute</button><button data-k="w">Woche</button><button data-k="m">Monat</button><button data-k="y">Seit 1. Januar</button>
-    </div>
-    <div class="boards">
-      <article class="board" data-art="fonds">
-        <header><h2>ETFs &amp; aktive Fonds</h2>
-          <div class="seg klein" role="group"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
-        <ol class="movers"></ol>
-      </article>
-      <article class="board" data-art="aktie">
-        <header><h2>Aktien</h2>
-          <div class="seg klein" role="group"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
-        <ol class="movers"></ol>
-      </article>
+    <div class="start-grid">
+      <section class="wetterkarte" aria-labelledby="hm-titel">
+        <header class="wk-kopf">
+          <h2 id="hm-titel">Temperaturkarte</h2>
+          <div class="wk-steuer"><div class="zeitraum seg klein" id="zeitraum" role="group" aria-label="Zeitraum">
+          <button data-k="d" class="an">Heute</button><button data-k="w">Woche</button><button data-k="m">Monat</button><button data-k="y"><span class="d-an">Seit 1. Januar</span><span class="m-an">Seit 1.1.</span></button>
+        </div>
+          <div class="seg klein" id="hm-art" role="group" aria-label="Karte nach"><button data-a="se" class="an">Branchen</button><button data-a="la">Länder</button></div></div>
+        </header>
+        <p class="wk-erkl">Warm: im Schnitt gestiegen. Kalt: gefallen. Größere Felder haben mehr Aktien. Tippe ein Feld an, um die Werte darin zu sehen.</p>
+        <div class="hm" id="hm" role="list"></div>
+        <ul class="hm-rest" id="hm-rest" aria-label="Kleine Gruppen"></ul>
+        <div class="skala" aria-hidden="true"><span>kalt</span><i></i><span>warm</span></div>
+        <div class="hm-detail" id="hm-detail" hidden></div>
+      </section>
+      <div class="boards">
+        <article class="board" data-art="aktie">
+          <header><h2>Aktien</h2>
+            <div class="seg klein" role="group" aria-label="Aktien zeigen"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
+          <ol class="movers"></ol>
+        </article>
+        <article class="board" data-art="fonds">
+          <header><h2>ETFs &amp; Fonds</h2>
+            <div class="seg klein" role="group" aria-label="ETFs zeigen"><button data-r="auf" class="an">Gewinner</button><button data-r="ab">Verlierer</button></div></header>
+          <ol class="movers"></ol>
+        </article>
+      </div>
     </div>
     <section class="warum">
-      <div class="titel-zeile"><h2>Warum bewegt sich das?</h2><a href="#erklaerungen">Alle Erklärungen →</a></div>
+      <div class="titel-zeile"><h2>Warum bewegt sich das?</h2><a href="#erklaerungen">Alle Erklärungen</a></div>
       <div id="warum-start" class="karten"></div>
     </section>
   </section>
@@ -110,10 +132,40 @@
     <p class="fuss">Keine Anlageberatung. Kennzahlen und Analystenschätzungen über Yahoo Finance, einmal täglich aktualisiert, ohne Gewähr.</p>
   </section>
 
+  <section id="v-vergleich" class="view" hidden>
+    <div class="titel-zeile"><h1>Werte vergleichen</h1><p class="stand">Bis zu vier Werte in einem Bild. Alle starten bei 100, so siehst du direkt, welcher sich besser entwickelt hat.</p></div>
+    <div class="vg-wahl">
+      <ul class="vg-chips" id="vg-chips"></ul>
+      <div class="vg-add"><input id="vg-q" type="search" placeholder="Wert hinzufügen, z. B. „SAP“ oder „MSCI World“" autocomplete="off" aria-label="Wert zum Vergleich hinzufügen"><ul id="vg-sl" class="vorschlag"></ul></div>
+    </div>
+    <div class="seg klein" id="vg-zr" role="group" aria-label="Zeitraum"><button data-j="1" >1 Jahr</button><button data-j="3" class="an">3 Jahre</button><button data-j="5">5 Jahre</button><button data-j="10">10 Jahre</button><button data-j="99">Max</button></div>
+    <div class="vg-fig"><svg id="vg-fig" role="img" aria-label="Vergleich der Kursverläufe"></svg></div>
+    <div class="scroll"><table class="tab vg-tab" id="vg-tab"></table></div>
+    <details class="vg-wissen wissen"><summary>Was bedeuten Schwankung und größter Rückgang?</summary><p><b>Schwankung:</b> Wie stark der Kurs typischerweise innerhalb eines Jahres nach oben und unten ausschlägt. Ein breiter Welt-ETF liegt meist bei 12 bis 18 %, einzelne Aktien oft bei 25 bis 40 %.<br><b>Größter Rückgang:</b> Der stärkste Verlust vom bisherigen Hoch bis zum Tiefpunkt im gewählten Zeitraum. Er zeigt, was man als Anleger zwischendurch aushalten musste.</p></details>
+    <p class="fuss">Kursentwicklung ohne Dividenden bei ausschüttenden Werten, jeweils in der Handelswährung. Keine Anlageberatung.</p>
+  </section>
+
+  <section id="v-sparplan" class="view" hidden>
+    <div class="titel-zeile"><h1>Sparplan-Rechner</h1><p class="stand">Was wäre aus einem monatlichen Betrag geworden? Gerechnet mit den echten Kursen der Vergangenheit.</p></div>
+    <form class="sp-form" id="sp-form">
+      <label class="sp-wert">Wert<div class="vg-add"><input id="sp-q" type="search" autocomplete="off" placeholder="z. B. MSCI World"><ul id="sp-sl" class="vorschlag"></ul></div></label>
+      <label>Monatlich<span class="ein"><input id="sp-rate" type="number" min="1" max="100000" step="1" value="100" inputmode="numeric"><i>€</i></span></label>
+      <label>Einmalig zu Beginn<span class="ein"><input id="sp-einmal" type="number" min="0" max="10000000" step="100" value="0" inputmode="numeric"><i>€</i></span></label>
+      <label>Start<select id="sp-start"></select></label>
+    </form>
+    <div class="sp-erg" id="sp-erg"></div>
+    <div class="vg-fig sp-fig"><svg id="sp-fig" role="img" aria-label="Entwicklung des Sparplans"></svg></div>
+    <p class="fuss">Vereinfachte Rechnung: Kauf jeweils zum ersten Kurs des Monats, ohne Kosten, Steuern und Dividenden bei ausschüttenden Werten. Bei Werten in Dollar ist in Dollar gerechnet, Wechselkurse bleiben außen vor. Vergangene Entwicklung ist keine Garantie für die Zukunft. Keine Anlageberatung.</p>
+  </section>
+
   <section id="v-watchlist" class="view" hidden>
     <div class="titel-zeile"><h1>Deine Watchlist</h1><p class="stand">Alarm, sobald ein Wert an einem Tag stärker als deine Grenze steigt oder fällt.</p></div>
-    <div id="wl-leer" class="leer" hidden>Noch nichts auf der Watchlist. Tippe bei einem Wert auf den Stern ☆, z. B. unter <a href="#alle">Alle Werte</a>.</div>
+    <div id="wl-leer" class="leer" hidden>Noch nichts auf der Watchlist. Tippe bei einem Wert auf den Stern, z. B. unter <a href="#alle">Alle Werte</a>.</div>
     <div class="scroll"><table class="tab" id="tab-wl"></table></div>
+    <section class="termine" aria-labelledby="tm-titel">
+      <div class="titel-zeile"><h2 id="tm-titel">Termine &amp; Dividenden</h2><p class="stand" id="tm-stand"></p></div>
+      <ol class="tm-liste" id="tm-liste"></ol>
+    </section>
     <div class="alarm-box">
       <div>
         <h2>Handy-Alarm</h2>
@@ -152,7 +204,7 @@
 <div class="detail" id="detail" hidden>
   <div class="detail-hg" data-zu></div>
   <aside class="detail-in" role="dialog" aria-modal="true" aria-labelledby="d-name">
-    <button class="zu" data-zu aria-label="Schließen">✕</button>
+    <button class="zu" data-zu aria-label="Schließen"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
     <div id="d-inhalt"></div>
   </aside>
 </div>
@@ -164,7 +216,8 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <footer class="fuss">Kurse über Yahoo Finance, bis zu 15 Minuten verzögert. Erklärungen von Claude auf Basis der verlinkten Quellen. Keine Anlageberatung.</footer>
-<script src="app.js?v=8"></script>
-<script src="screener.js?v=8"></script>
+<script src="app.js?v=18"></script>
+<script src="screener.js?v=18"></script>
+<script src="werkzeuge.js?v=18"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('maerkte:' + k)) ?? d } catch { return d } },
   set(k, v) { try { localStorage.setItem('maerkte:' + k, JSON.stringify(v)) } catch { } }
 };
+const STERN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.7-4 3.7 1 5.4L10 14.4 5.2 17l1-5.4-4-3.7 5.4-.7z"/></svg>';
 const heuteISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
 const datumDE = iso => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${+d}.${+m}.${y}` };
 
@@ -78,6 +79,7 @@ function start() {
     $$('.seg button', b).forEach(x => x.classList.toggle('an', x.dataset.r === richtung[art]));
   }
   $$('#zeitraum button').forEach(x => x.classList.toggle('an', x.dataset.k === zr));
+  window.MK.wetter?.(zr);
   const neu = ERK.slice(0, 6);
   $('#warum-start').innerHTML = neu.length ? neu.map(karte).join('') : leerErk();
 }
@@ -95,7 +97,7 @@ function miniVerlauf(s, tag) {
   const ch = ((ys[ys.length - 1] / ys[0]) - 1) * 100, col = ch >= 0 ? 'var(--up)' : 'var(--down)';
   return `<div class="mini"><svg viewBox="0 0 ${W0} ${H0}" preserveAspectRatio="none" aria-label="Kursverlauf drei Monate">
     <polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-    <line x1="${X(mi)}" x2="${X(mi)}" y1="0" y2="${H0}" stroke="var(--gold)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
+    <line x1="${X(mi)}" x2="${X(mi)}" y1="0" y2="${H0}" stroke="var(--ink3)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
     <div class="mini-leg"><span>3 Monate: <b class="${kl(ch)}">${pc(ch)}</b></span><span class="gold">┆ Tag der Bewegung</span></div></div>`;
 }
 const newsListe = (s, n) => (K?.news?.[s] || []).filter(x => safeUrl(x.u)).slice(0, n)
@@ -104,8 +106,8 @@ function karte(e, ohneExtras) {
   const u = UNI[e.s] || { n: e.n || e.s };
   const q = (e.quellen || []).filter(x => safeUrl(x.u)).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.q)}</a>${x.q ? ` <span>· ${esc(x.q)}</span>` : ''}</li>`).join('');
   const sz = ohneExtras === true ? '' : newsListe(e.s, 3);
-  return `<article class="karte"><div class="kopfz"><span class="wer" data-s="${esc(e.s)}">${esc(u.n)} · ${datumDE(e.datum)}${e.zeit ? ', ' + esc(e.zeit) + ' Uhr' : ''}</span><span class="pill ${kl(e.d)}">${pc(e.d)}</span></div>
-    <h3>${esc(e.titel)}</h3>${ohneExtras === true ? '' : miniVerlauf(e.s, e.datum)}<p>${esc(e.text)}</p>
+  return `<article class="karte"><div class="kopfz"><h3>${esc(e.titel)}</h3><span class="pill ${kl(e.d)}">${pc(e.d)}</span></div>
+    <span class="wer" data-s="${esc(e.s)}">${esc(u.n)} · ${datumDE(e.datum)}${e.zeit ? ', ' + esc(e.zeit) + ' Uhr' : ''}</span>${ohneExtras === true ? '' : miniVerlauf(e.s, e.datum)}<p>${esc(e.text)}</p>
     ${q ? `<div class="kl">Quellen der Erklärung</div><ul class="quellen">${q}</ul>` : ''}
     ${sz ? `<div class="kl">Aktuelle Schlagzeilen</div><ul class="news klein">${sz}</ul>` : ''}</article>`;
 }
@@ -117,7 +119,7 @@ function kopf(sortierbar) {
 }
 function zeile(u, extra = '') {
   const w = W(u.s) || {}, f = k => `<td class="n ${kl(w[k])}${k === 'w' || k === 'y' || k === 'j' ? ' opt' : ''}">${pc(w[k])}</td>`;
-  return `<tr class="z" data-s="${esc(u.s)}"><td><button class="stern${istWatch(u.s) ? ' an' : ''}" data-stern="${esc(u.s)}" aria-label="Watchlist">${istWatch(u.s) ? '★' : '☆'}</button></td>
+  return `<tr class="z" data-s="${esc(u.s)}"><td><button class="stern${istWatch(u.s) ? ' an' : ''}" data-stern="${esc(u.s)}" aria-label="${istWatch(u.s) ? 'Von der Watchlist nehmen' : 'Auf die Watchlist'}" aria-pressed="${istWatch(u.s)}">${STERN}</button></td>
     <td class="l nmz"><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)} · ${esc(u.s)}</span>${bw(u.s)}</td>
     <td class="n">${preis(w.p, w.c)}</td>${f('d')}${f('w')}${f('m').replace('class="n ', 'class="n opt2 ')}${f('y')}${f('j')}<td class="n opt ${kl(window.MK?.pot?.(u.s))}" title="Abstand zum durchschnittlichen Kursziel der Analysten">${u.t === 'aktie' ? pc(window.MK?.pot?.(u.s)) : ''}</td>${extra}</tr>`;
 }
@@ -152,6 +154,7 @@ function tabWatch() {
   $('#wl-leer').hidden = !!l.length;
   $('#tab-wl').innerHTML = l.length ? kopf(false).replace('</tr></thead>', '<th>Alarm ab ±</th></tr></thead>') + '<tbody>' +
     l.map(e => zeile(UNI[e.s], `<td class="n"><input class="grenze" type="number" min="0.5" max="50" step="0.5" value="${esc(e.g)}" data-g="${esc(e.s)}" aria-label="Alarm-Grenze in Prozent"> %</td>`)).join('') + '</tbody>' : '';
+  window.MK.termine?.();
   $('#kanal').value = kanal;
   $('#kanal-status').textContent = kanal ? `Abgleich aktiv${watch.stand ? ', zuletzt ' + new Date(watch.stand).toLocaleString('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr' : ''}.` : 'Noch kein Kanal: Alarme kommen nur, solange die Seite offen ist.';
 }
@@ -197,14 +200,17 @@ async function detail(s) {
   const news = (K.news?.[s] || []).filter(n => safeUrl(n.u));
   const erk = erkFuer(s);
   const q = encodeURIComponent(u.n.replace(/\(.*?\)/g, '').trim());
-  $('#d-inhalt').innerHTML = `<p class="d-art">${esc(TYP[u.t])} · ${esc(u.g)}${u.r ? ' · ' + esc(u.r) : ''} · ${esc(s)}</p>
-    <h1 id="d-name">${esc(u.n)}</h1>
+  $('#d-inhalt').innerHTML = `<h1 id="d-name">${esc(u.n)}</h1>
+    <p class="d-art">${esc(TYP[u.t])} · ${esc(u.g)}${u.r ? ' · ' + esc(u.r) : ''} · ${esc(s)}</p>
     <div class="d-preis"><b>${preis(w.p, w.c)}</b><span class="pill ${kl(w.d)}">${pc(w.d)} heute</span><span class="stand">Stand ${datumDE(w.dt)}</span></div>
     ${steckbrief(s, u)}
     <div class="perf">${['d', 'w', 'm', 'y', 'j'].map(k => `<div><span>${ZR[k]}</span><b class="${kl(w[k])}">${pc(w[k])}</b></div>`).join('')}</div>
     <div class="seg klein" id="d-zr"><button data-t="22">1 M</button><button data-t="66">3 M</button><button data-t="130">6 M</button><button data-t="0" class="an">1 Jahr</button><button data-t="-5">5 J</button><button data-t="-10">10 J</button><button data-t="-15">15 J</button><button data-t="-20">20 J</button><button data-t="-99">Max</button></div>
     <div class="fig"><svg id="d-fig" role="img" aria-label="Kursverlauf"></svg></div>
-    <div class="d-akt"><button class="knopf${istWatch(s) ? ' aus' : ''}" data-stern="${esc(s)}">${istWatch(s) ? '★ Auf der Watchlist' : '☆ Zur Watchlist'}</button></div>
+    <div class="d-akt"><button class="knopf${istWatch(s) ? ' aus an' : ''}" data-stern="${esc(s)}">${STERN}${istWatch(s) ? 'Auf der Watchlist' : 'Zur Watchlist'}</button>
+      <a class="knopf aus" href="#vergleich" data-vergleich="${esc(s)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15l5-6 4 3 7-8"/><path d="M2 17h16"/></svg>Vergleichen</a>
+      <a class="knopf aus" href="#sparplan" data-sparplan="${esc(s)}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2"/><path d="M2.5 9h15M6 13h3"/></svg>Sparplan rechnen</a></div>
+    ${window.MK.termineDetail?.(s) || ''}
     ${u.t === 'aktie' ? '<div id="d-bew"></div>' : ''}
     <section class="d-sek"><h3>Warum bewegt sich ${esc(u.t === 'aktie' ? 'die Aktie' : 'der Wert')}?</h3>
       ${erk.length ? `<div class="karten">${erk.slice(0, 3).map(x => karte(x, true)).join('')}</div>` : '<p class="stand">Für diesen Wert gibt es noch keine Erklärung. Claude erklärt automatisch die größten Bewegungen und alle Alarme deiner Watchlist.</p>'}</section>
@@ -240,7 +246,7 @@ function steckbrief(s, u) {
   return `<section class="d-sek steck"><h3>${esc(titel)}</h3>${b.b ? `<p class="steck-text">${esc(b.b)}</p>` : ''}
     ${f.length ? `<dl class="fakten">${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${u.t !== 'aktie' && (b.ter || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
-    ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens ↗</a>` : ''}</section>`;
+    ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens</a>` : ''}</section>`;
 }
 /* Lange Kursreihen (6 Jahre Wochen-, davor Monatskurse) in 16 Bündeln, Nummer wie bundle() in historie.py */
 const HIST = {};
@@ -320,13 +326,16 @@ function sucheTreffer() {
 function ansicht() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('wert-')) { detail(h.slice(5)); return }
-  const v = ['start', 'alle', 'unterbewertet', 'screener', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
+  const v = ['start', 'alle', 'unterbewertet', 'screener', 'vergleich', 'sparplan', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
   store.set('view', v);
   $$('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
   $$('.nav a').forEach(a => a.classList.toggle('an', a.dataset.v === v));
   if (!$('#detail').hidden) { $('#detail').hidden = true; document.body.style.overflow = '' }
   if (v === 'screener') window.MK.screener?.();
   if (v === 'unterbewertet') window.MK.unterbewertet?.();
+  if (v === 'vergleich') window.MK.vergleich?.();
+  if (v === 'sparplan') window.MK.sparplan?.();
+  window.scrollTo({ top: 0 });
 }
 function alles() {
   if (!K) return;
@@ -342,6 +351,8 @@ function toast(t, s) {
 
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click', e => {
+  const vg = e.target.closest('[data-vergleich],[data-sparplan]');
+  if (vg) { window.MK.vorwahl = vg.dataset.vergleich ? { vergleich: vg.dataset.vergleich } : { sparplan: vg.dataset.sparplan }; detailZu(); return }
   const st = e.target.closest('[data-stern]');
   if (st) { e.stopPropagation(); const s = st.dataset.stern; umschalten(s); if (!$('#detail').hidden) detail(s); return }
   if (e.target.closest('[data-zu]')) return detailZu();
@@ -384,7 +395,7 @@ $('#browser-alarm').onclick = async () => {
   try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Browser-Benachrichtigungen sind an, solange die Seite offen ist.' : 'Benachrichtigungen wurden nicht erlaubt.') }
   catch { toast('Dieser Browser unterstützt keine Benachrichtigungen.') }
 };
-window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, detail, json, datumDE, alles };
+window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, LISTE: () => LISTE, VERL: () => VERL, verlaufLaden, histLaden, frisch, istWatch, watchListe: () => watch.liste, TYP, CUR, detail, json, datumDE, heuteISO, alles, toast };
 window.addEventListener('hashchange', ansicht);
 ansicht();
 window.MK.bereit = laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });

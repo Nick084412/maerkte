@@ -68,7 +68,7 @@ jobs:
           path: |
             site/daten/hist
             site/daten/kennzahlen.json
-          key: tagesdaten-${{ steps.tag.outputs.tag }}
+          key: tagesdaten-v2-${{ steps.tag.outputs.tag }}
       - name: Lange Kursreihen und Kennzahlen holen
         if: steps.zeit.outputs.los == 'ja' && steps.hist.outputs.cache-hit != 'true'
         run: python historie.py && python kennzahlen.py

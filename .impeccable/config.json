@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-05T17:15:33.422Z",
+        "reason": "Claude: domain-appropriate motion - live index ticker on a market page, pauses on hover, stops under prefers-reduced-motion"
+      }
+    ]
+  }
+}
