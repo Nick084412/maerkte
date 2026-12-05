@@ -56,6 +56,20 @@ jobs:
         env:
           ALARM_KANAL: ${{ secrets.ALARM_KANAL }}
         run: python holen.py
+      # Lange Kursreihen (5–20 Jahre, Max): einmal am Tag neu, sonst aus dem Zwischenspeicher
+      - name: Datum
+        if: steps.zeit.outputs.los == 'ja'
+        id: tag
+        run: echo "tag=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.zeit.outputs.los == 'ja'
+        id: hist
+        with:
+          path: site/daten/hist
+          key: hist-${{ steps.tag.outputs.tag }}
+      - name: Lange Kursreihen holen
+        if: steps.zeit.outputs.los == 'ja' && steps.hist.outputs.cache-hit != 'true'
+        run: python historie.py
       - name: Watchlist und Alarm-Stand sichern
         if: steps.zeit.outputs.los == 'ja'
         run: |
