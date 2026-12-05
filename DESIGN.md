@@ -1,311 +1,352 @@
 ---
 name: Märkte
-description: Die Börse als Wetterlage. Eine erklärende Marktseite auf nachtblauem Kartengrund.
+description: Die Börse als Wetterlage. An explanatory market site on a night-sky ground, read like a weather map.
 colors:
-  night-chart: "#0b2a5b"
-  chart-panel: "#113669"
-  chart-deep: "#09224a"
-  chart-raised: "#184179"
-  isobar: "#234a84"
-  isobar-strong: "#3460a6"
-  frost-ink: "#eef3fa"
-  mist-ink: "#bccbe3"
-  haze-ink: "#90a8cc"
-  sun: "#ffd23f"
-  sun-pale: "#ffe07a"
-  sun-soft: "#ffd23f1f"
-  on-sun-ink: "#0a1f45"
-  warm-front: "#ffa04a"
-  warm-front-soft: "#ffa04a24"
-  cold-front: "#6cbcff"
-  cold-front-soft: "#6cbcff24"
-  temp-cold-3: "#2f74cf"
-  temp-cold-2: "#5b9ae4"
-  temp-cold-1: "#a9cdf3"
-  temp-neutral: "#dfe6ef"
-  temp-warm-1: "#fcd4a6"
-  temp-warm-2: "#f9a35a"
-  temp-warm-3: "#ee7420"
+  night-ground: "#07111f"
+  night-surface: "#0b1828"
+  night-well: "#050c17"
+  night-raised: "#122238"
+  rule: "#16253a"
+  rule-strong: "#24374f"
+  hairline: "#ffffff0f"
+  ink: "#f2efe8"
+  ink-muted: "#b9c2ce"
+  ink-faint: "#8593a6"
+  sonne: "#f3c34f"
+  sonne-pale: "#f7d47f"
+  sonne-soft: "#f3c34f1a"
+  up: "#efa463"
+  down: "#82b6e6"
+  temp-cold-3: "#7fb3e6"
+  temp-cold-2: "#3d78b8"
+  temp-cold-1: "#27507e"
+  temp-zero: "#1f2d42"
+  temp-warm-1: "#94561c"
+  temp-warm-2: "#c26a24"
+  temp-warm-3: "#ee9440"
+  series-violet: "#c9a7ff"
+  series-teal: "#5fc4a8"
 typography:
-  display:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "clamp(40px, 4.6vw, 64px)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.01em"
+  weather-word:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(56px, 6.4vw, 96px)"
+    fontWeight: 300
+    lineHeight: 0.9
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "clamp(34px, 4.6vw, 56px)"
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "-0.005em"
-  title:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "26px"
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "0.01em"
-  card-title:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "23px"
-    fontWeight: 700
-    lineHeight: 1.12
-  lead:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "clamp(19px, 1.9vw, 25px)"
-    fontWeight: 600
-    lineHeight: 1.15
-  figure:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "30px"
-    fontWeight: 700
-    lineHeight: 1.05
-    fontFeature: "tnum"
-  body:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(42px, 5vw, 68px)"
     fontWeight: 400
-    lineHeight: 1.55
-  body-small:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
-    fontSize: "14px"
+    lineHeight: 1.04
+    letterSpacing: "-0.012em"
+  title:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(26px, 2.4vw, 32px)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.008em"
+  story-title:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "26px"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "-0.012em"
+  drawer-price:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(38px, 6vw, 52px)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.015em"
+    fontFeature: "lnum, tnum"
+  brand:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "29px"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.015em"
+  lead:
+    fontFamily: "IBM Plex Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(17px, 1.5vw, 20px)"
     fontWeight: 400
     lineHeight: 1.45
+  body:
+    fontFamily: "IBM Plex Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 400
+    lineHeight: 1.6
   label:
-    fontFamily: "Barlow, Helvetica Neue, Arial, sans-serif"
-    fontSize: "13px"
+    fontFamily: "IBM Plex Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "11px"
+    fontWeight: 500
+    letterSpacing: "0.1em"
+  figure-lead:
+    fontFamily: "IBM Plex Sans Condensed, IBM Plex Sans, Arial Narrow, sans-serif"
+    fontSize: "clamp(44px, 6vw, 72px)"
     fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "0.05em"
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+    fontFeature: "tnum"
+  figure-large:
+    fontFamily: "IBM Plex Sans Condensed, IBM Plex Sans, Arial Narrow, sans-serif"
+    fontSize: "clamp(30px, 3vw, 40px)"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.01em"
+    fontFeature: "tnum"
+  figure-tile:
+    fontFamily: "IBM Plex Sans Condensed, IBM Plex Sans, Arial Narrow, sans-serif"
+    fontSize: "clamp(24px, 2.4vw, 34px)"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.01em"
+    fontFeature: "tnum"
+  figure:
+    fontFamily: "IBM Plex Sans Condensed, IBM Plex Sans, Arial Narrow, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    fontFeature: "tnum"
 rounded:
-  row: "6px"
-  field-sm: "8px"
-  tile: "10px"
-  box: "12px"
-  panel: "14px"
+  tile: "6px"
+  check: "5px"
+  field: "10px"
+  map: "12px"
+  surface: "18px"
   pill: "999px"
 spacing:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  lg: "22px"
+  hair-row: "12px"
+  gap: "22px"
+  story-row: "26px"
   section: "48px"
   gutter: "max(3.5vw, 16px)"
   container: "1320px"
 components:
   button-primary:
-    backgroundColor: "{colors.sun}"
-    textColor: "{colors.on-sun-ink}"
+    backgroundColor: "{colors.sonne}"
+    textColor: "{colors.night-ground}"
     rounded: "{rounded.pill}"
     padding: "10px 18px"
     height: "44px"
-  button-outline:
-    backgroundColor: "{colors.chart-panel}"
-    textColor: "{colors.frost-ink}"
+  button-secondary:
+    backgroundColor: "#ffffff06"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "10px 18px"
     height: "44px"
-  segment:
-    backgroundColor: "{colors.chart-deep}"
-    textColor: "{colors.mist-ink}"
+  seg-option:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-faint}"
     rounded: "{rounded.pill}"
-    padding: "8px 16px"
-    height: "40px"
-  segment-active:
-    backgroundColor: "{colors.frost-ink}"
-    textColor: "{colors.on-sun-ink}"
+    padding: "6px 15px"
+    height: "36px"
+  seg-option-active:
+    backgroundColor: "{colors.night-raised}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
   nav-link:
-    textColor: "{colors.mist-ink}"
-    rounded: "{rounded.pill}"
-    padding: "8px 13px"
+    textColor: "{colors.ink-faint}"
+    padding: "10px 10px"
   nav-link-active:
-    backgroundColor: "{colors.sun}"
-    textColor: "{colors.on-sun-ink}"
-    rounded: "{rounded.pill}"
-  input:
-    backgroundColor: "{colors.chart-deep}"
-    textColor: "{colors.frost-ink}"
-    rounded: "{rounded.tile}"
+    textColor: "{colors.ink}"
+  input-field:
+    backgroundColor: "#ffffff06"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
     padding: "10px 12px"
     height: "44px"
-  panel:
-    backgroundColor: "{colors.chart-panel}"
-    textColor: "{colors.frost-ink}"
-    rounded: "{rounded.panel}"
-    padding: "18px"
-  pill-up:
-    backgroundColor: "{colors.warm-front-soft}"
-    textColor: "{colors.warm-front}"
+  surface-panel:
+    backgroundColor: "{colors.night-surface}"
+    rounded: "{rounded.surface}"
+    padding: "22px 22px 18px"
+  heat-tile:
+    textColor: "{colors.night-ground}"
+    typography: "{typography.figure-tile}"
+    rounded: "{rounded.tile}"
+    padding: "12px 14px"
+  heat-tile-light-text:
+    textColor: "{colors.ink}"
+  search-trigger:
+    backgroundColor: "#ffffff08"
+    textColor: "{colors.ink-faint}"
     rounded: "{rounded.pill}"
-    padding: "2px 9px"
-  pill-down:
-    backgroundColor: "{colors.cold-front-soft}"
-    textColor: "{colors.cold-front}"
-    rounded: "{rounded.pill}"
-    padding: "2px 9px"
-  chip:
-    backgroundColor: "{colors.sun-soft}"
-    textColor: "{colors.sun-pale}"
-    rounded: "{rounded.pill}"
-    padding: "3px 10px"
+    height: "40px"
 ---
 
 # Design System: Märkte
 
 ## Overview
 
-**Creative North Star: "The Evening Weather Map"**
+**Creative North Star: "The Night Weather Map"**
 
-Märkte reads the market the way a television weather segment reads the sky. The whole surface is a night-blue map ground; price movement is shown as temperature, not as a ticker of green and red numbers. Rising groups glow warm (amber to burnt orange), falling groups cool to ice blue, and the one sun yellow marks the day's weather and whatever the visitor has selected. Type behaves like a broadcast graphic: condensed, bold, often uppercase, with every figure set in tabular numerals so columns of percentages line up like a forecast board.
+Märkte reads the market the way a late-evening forecast reads the sky. The ground is a near-black night blue; on it sit one large word for the day's condition (Heiter, Wechselhaft, Stürmisch) set in a light editorial serif, and a temperature map where every sector or country is a tile warmed toward orange or cooled toward ice blue by its average move. Thin isobar lines and closed rings marked H and T sit over the map like pressure systems. Everything else, the rankings, explanations, dates and calculators, recedes into hairline-ruled lists so the weather stays the first read.
 
-Density is moderate. The first screen is a working tool (weather sentence, temperature map, ranking boards), deeper views are tables, cards and calculators on the same flat panels. Depth comes from stepping between four shades of night blue and from fine isobar-blue hairlines, never from decorative gradients or heavy shadows. Motion is small and meteorological: a slowly turning sun, a drifting cloud, falling rain, a ticker band, and panels that slide in; all of it stops under reduced motion.
+The voice is a calm newspaper at night, not a trading terminal. Newsreader carries the moments a person should pause on (the weather word, page titles, story headlines, a company name and its price); IBM Plex Sans carries reading and operation; every number is IBM Plex Sans Condensed 600 with tabular figures so columns of percentages line up without effort. Colour is spent on meaning: warm and cold for direction, sun yellow for the weather and for whatever the visitor has chosen. Density is medium: generous at the top of each view, compact in tables and lists.
+
+This system replaced a first Barlow and #0b2a5b chart-blue version that read as cheaper than its predecessor (05.12.2026). The night ground, serif headlines and hairline lists are the correction; do not drift back toward bright panel blue, condensed all-caps headings or pill-filled navigation.
 
 **Key Characteristics:**
-- Night-blue map ground with four tonal steps and isobar-blue hairlines.
-- Warm means up, cold means down; a seven-step temperature scale carries the heatmap.
-- Sun yellow is the single accent for weather, selection and the primary action.
-- Barlow Condensed for headings and figures, Barlow for reading; numbers always tabular.
-- Pill-shaped controls, flat colour fields, soft-cornered panels.
+- Night-sky ground with a faint radial sky glow, flat hairline-bordered surfaces on top.
+- One serif weather word per day as the hero; the temperature map as the signature.
+- A seven-step temperature scale symmetric around a dark neutral zero, mapped with a power curve.
+- All figures condensed, tabular, weight 600; plus and minus always carry a sign, never colour alone.
+- Editorial lists separated by 1px hairlines instead of card grids.
+- Sun yellow as a scarce signal: weather, selection, primary action.
 
 ## Colors
 
-A night-sky map with a warm/cold weather scale and a single sun.
+A night palette of blue-blacks and warm off-white ink, with a symmetric warm/cold temperature scale and a single sun-yellow signal.
 
 ### Primary
-- **Sun** (`sun`): the day's weather symbol, the active navigation pill, the selected heatmap tile outline, focus rings, primary buttons and the highlighted result in the savings calculator. It is the only saturated accent that is not a temperature.
-- **Pale Sun** (`sun-pale`): sun-toned text on dark ground (secondary actions, links styled as buttons, signal chips, filter summaries), where full sun would read too loud.
-- **Sun Haze** (`sun-soft`): translucent sun wash behind signal chips, earnings-date tags and the analyst target band.
-- **Ink on Sun** (`on-sun-ink`): the dark text colour on every sun or light temperature surface (active pills, primary buttons, warm heat tiles, selection).
+- **Sonne** (sonne): the weather icon strokes, the active-nav underline, the selected heat-tile ring, checked checkboxes, the focus outline, text selection, the sorted table column, the set watchlist star, the primary button, and the Sparplan "Wert des Depots" line (the visitor's own result). **Sonne Pale** (sonne-pale) is its lighter text form; **Sonne Soft** (sonne-soft) its 10% wash.
 
 ### Secondary
-- **Warm Front** (`warm-front`) and its wash (`warm-front-soft`): rising values in pills, tables, sparklines, charts and "Kaufen" segments of the analyst bar.
-- **Cold Front** (`cold-front`) and its wash (`cold-front-soft`): falling values in the same places, plus rain in the weather symbol.
+- **Warm Front** (up): text colour for every positive change, sparklines and price charts that ended higher, dividend dates in the agenda.
+- **Cold Front** (down): text colour for every negative change and for charts that ended lower.
 
-### Tertiary
-- **Temperature Scale** (`temp-cold-3` through `temp-warm-3`): the seven stops of the heatmap, interpolated continuously by the group's average move and scaled to the chosen period. The neutral stop (`temp-neutral`) doubles as "Halten" in the analyst bar. Tiles beyond roughly 72% of the scale switch to white text.
+### Tertiary: the temperature scale
+Seven stops, coldest to warmest: **Ice Blue** (temp-cold-3), **Cold Blue** (temp-cold-2), **Cool Slate** (temp-cold-1), **Calm Zero** (temp-zero), **Ember** (temp-warm-1), **Rust** (temp-warm-2), **Heat Orange** (temp-warm-3). The scale is symmetric: lightness rises away from zero in both directions, so a calm day reads dark and a strong day in either direction reads bright. Tile colour is computed per tile, never picked by hand:
+1. The group's average move is normalised against a period factor (`v / (1.6 × factor)`, clamped to −1…+1).
+2. A power curve with exponent 0.55 (`sign(t) · |t|^0.55`) lifts small moves off the dull centre.
+3. The result is linearly interpolated in sRGB between the two neighbouring stops.
+4. Text colour is chosen per tile by WCAG contrast: whichever of Ink and Night Ground has the higher contrast ratio against the interpolated colour wins. Isobar rings and the H/T letter on a tile follow the same choice.
+
+The legend bar under the map shows all seven stops left to right between "kalt" and "warm".
+
+### Comparison series
+The Vergleich chart assigns series in fixed order: 1 Ink, 2 Ice Blue (temp-cold-3), 3 **Violet** (series-violet), 4 **Teal** (series-teal). The same colour marks the chip dot, the line, the end dot and the table swatch of that series. Series never use Warm Front or Cold Front, so a series line is never mistaken for a direction.
 
 ### Neutral
-- **Night Chart** (`night-chart`): page ground, sticky header (at 94% opacity with blur), detail drawer.
-- **Chart Panel** (`chart-panel`): every card, board, map container, fact box and form panel.
-- **Chart Deep** (`chart-deep`): recessed wells: inputs, segmented-control tracks, the heatmap bed, empty states, date tiles.
-- **Chart Raised** (`chart-raised`): the one surface above a panel, used for toasts.
-- **Isobar** (`isobar`) and **Isobar Strong** (`isobar-strong`): hairline borders, table rules, input strokes, link underlines; the strong step for interactive outlines.
-- **Frost Ink** (`frost-ink`): primary text and the active segment fill.
-- **Mist Ink** (`mist-ink`): body copy inside cards, inactive navigation and segment labels.
-- **Haze Ink** (`haze-ink`): metadata, table headers, units, timestamps and the source/disclaimer footer.
+- **Night Ground** (night-ground): page and drawer background; dark text on light tiles and on the yellow button.
+- **Night Surface** (night-surface): panels (temperature map frame, ranking boards, Sparplan form, Vergleich chart), select option lists.
+- **Night Well** (night-well): the recessed field behind the heat tiles.
+- **Night Raised** (night-raised): the active segment of a switch.
+- **Rule** / **Rule Strong** (rule, rule-strong): chart gridlines; Rule Strong for field borders, table-head underlines and the top rule of a list.
+- **Hairline** (hairline): the 6% white line that separates list rows, frames panels and divides the header.
+- **Ink** / **Ink Muted** / **Ink Faint** (ink, ink-muted, ink-faint): primary text and figures; secondary prose and the weather sentence; captions, labels, inactive nav, axis text and footnotes.
 
 ### Named Rules
-**The Weather Not Traffic-Light Rule.** Gains are warm orange and losses are ice blue. Green and red never encode direction, and every change also carries its sign (+/−), so colour is never the only signal.
+**The Scarce Sun Rule.** Sun yellow marks the weather, the visitor's current choice and the one primary action in view. If yellow appears on something that is neither weather, selected, nor the main button, it is wrong.
 
-**The One Sun Rule.** Sun yellow marks the weather, the current selection, focus and the single primary action in a view. It is never a decorative fill, a heading colour or a temperature.
+**The Sign-First Rule.** Direction is carried by the sign (+ / −, typographic minus) and only reinforced by Warm Front or Cold Front. Never show a change in colour without its sign.
+
+**The Computed Temperature Rule.** Heat tiles take their fill from the interpolated scale and their text colour from the contrast test. No hand-picked tile colours, no fixed "white text on every tile".
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with Barlow, Arial Narrow)
-**Body Font:** Barlow (with Helvetica Neue, Arial)
+**Display Font:** Newsreader (with Georgia, Times New Roman), self-hosted, weights 300/400/500, optical sizing on.
+**Body Font:** IBM Plex Sans (with Helvetica Neue, Arial), self-hosted.
+**Label/Mono Font:** IBM Plex Sans Condensed 500/600 (with IBM Plex Sans, Arial Narrow), tabular numerals, for figures only.
 
-**Character:** A broadcast-graphics pairing: the condensed cut gives headings and large numbers the compact authority of an on-screen weather board, while regular Barlow keeps explanatory sentences friendly and readable for laypeople.
+**Character:** A literary serif for the things worth pausing on, a neutral humanist sans for everything you read or press, and a narrow engineered sans that makes every number line up. The serif is never bold and never upper case.
 
 ### Hierarchy
-- **Display** (700, clamp(40px, 4.6vw, 64px), 0.92, uppercase): the weather headline on the start view only ("Heiter", "Wechselhaft").
-- **Headline** (700, clamp(34px, 4.6vw, 56px), 1.04, uppercase): the title of each view (Alle Werte, Screener, Sparplan). The instrument name in the detail drawer uses the same face without uppercase.
-- **Title** (700, 26px, uppercase): section headings such as "Temperaturkarte" and "Warum bewegt sich das?"; boards use 22px.
-- **Card Title** (700, 22–23px, 1.12, sentence case): explanation cards, screener cards, knowledge questions.
-- **Lead** (Barlow Condensed 600, clamp(19px, 1.9vw, 25px), max 36ch): the one weather sentence under the display headline.
-- **Figure** (Barlow Condensed 700, 24–44px, tabular): key numbers: weather ratios, detail price, savings results, heat tile percentages.
-- **Body** (400, 16px, 1.55, max ~72ch): explanations and running text; 14px for notes and secondary lines.
-- **Label** (600, 12–13px, uppercase, 0.05–0.06em): table headers, list column headings, small section labels inside cards and the detail drawer.
+- **Weather word** (Newsreader 300, clamp(56px, 6.4vw, 96px), 0.9): the single word for the day's condition. One per page.
+- **Headline** (Newsreader 400, clamp(42px, 5vw, 68px), 1.04): page titles ("Sparplan-Rechner", "Starke Bewegungen, verständlich erklärt") and the drawer's company name (clamp(38px, 5vw, 56px)).
+- **Title** (Newsreader 400, clamp(26px, 2.4vw, 32px)): section heads; 28px on panel heads ("Temperaturkarte", "Aktien") and drawer sections, 30px for the opened map group.
+- **Story title** (Newsreader 400, 26px, 1.1): each Erklärung headline; the first story in a list grows to clamp(30px, 3.2vw, 42px) with 17px Ink body. Wissen questions (24px) and screener card names (26px) use the same voice.
+- **Drawer price** (Newsreader 400, clamp(38px, 6vw, 52px), lining tabular): the one large figure set in the serif, as the drawer's name-plate.
+- **Lead** (Plex Sans 400, clamp(17px, 1.5vw, 20px), 1.45, max 36ch, Ink Muted): the weather sentence and comparable one-sentence explanations.
+- **Body** (Plex Sans 400, 15.5px, 1.6): prose capped at 66ch in stories, 60–80ch in explanatory paragraphs.
+- **Label** (Plex Sans 500, 10.5–11px, 0.1em tracking, upper case, Ink Faint): table column heads, the column heads under an opened map group, index names in the ticker, group labels inside a story's side column. Labels name data; they never sit above a headline.
+- **Figures** (Plex Sans Condensed 600, tabular): Sparplan result clamp(44px, 6vw, 72px); weather figures clamp(30px, 3vw, 40px); tile values clamp(24px, 2.4vw, 34px) stepping down to 20/19/15/13px as tiles shrink; list changes 15px; prices, dates, ranks and fact values near body size.
 
 ### Named Rules
-**The Forecast Board Rule.** Every number that can sit next to another number uses tabular figures and does not wrap. Percentages, prices and counts must line up in columns.
+**The Condensed Figure Rule.** Every number on the site, from a 13px tile value to the 72px Sparplan result, is IBM Plex Sans Condensed 600 with tabular figures. The drawer price is the single exception and is still lining and tabular.
 
-**The Condensed Is For Headings And Figures Rule.** Barlow Condensed sets headings, figures and the weather sentence; it never sets running explanatory text.
+**The Quiet Serif Rule.** Newsreader runs at 300 or 400, sentence case, slightly negative tracking. Bold or upper-case serif headings belong to the replaced world.
 
 ## Layout
 
-A single centred column with a 1320px maximum and fluid side gutters of max(3.5vw, 16px). The start view is a two-column grid at roughly 1.55 : 1 (temperature map left, ranking boards right) that collapses to one column below 1060px. Content views stack: title row (heading left, count or link right, wrapping), control row, then a table, a card grid or a form panel.
+A single centred column (max 1320px, side gutter max(3.5vw, 16px)) under a sticky header. The header holds the serif brand with a line-drawn sun, an underline nav of nine destinations and a search trigger with a "/" hint, followed by a full-width index ticker that scrolls continuously (70s loop, paused on hover, static under reduced motion).
 
-Card grids use auto-fill columns with a 340px minimum (explanations), 170px (fact boxes) or 145–190px (filter fields). Gaps step through 6, 10, 12, 16, 18 and 22px; sections are separated by 40–48px. The header is sticky with the index ticker beneath it; below 760px the navigation drops to its own horizontally scrolling row and the search button collapses to an icon. Tables hide optional columns below 700px and the ranking sparkline disappears below 480px. Touch targets are at least 40px, primary controls 44px.
+The start view opens with the weather row: icon, weather word with its sentence and timestamp, and three figures (share in plus, average, warmest group) set figure-above-caption. Below, a two-column grid (1.55fr / 1fr, 22px gap) puts the temperature map left and the Aktien and ETFs & Fonds ranking boards right; under 1060px it stacks.
 
-The heatmap is a squarified treemap whose tile area follows the number of stocks in the group. Its height is clamp(320px, min(40vw, 100svh − 410px), 600px), fixed at 440px on phones; groups too small to label are repeated as coloured pills beneath the map.
+The temperature map is a squarified treemap sized by number of holdings, height clamp(320px, min(40vw, 100svh − 510px), 600px), 440px on phones. Tiles add size classes as they shrink, dropping first the count, then the label; groups too small to read are repeated as coloured pill buttons under the map. Clicking a tile opens its holdings below the map in two columns (one under 600px); on wide screens the warmest group opens by default.
+
+Editorial lists run full width. Erklärungen place text left and a 240–320px side column (3-month sparkline, headlines) right with a 48px gap; the side column drops below at a container width of 720px. Termine use a 110px date column, title and type (78px and two rows under 520px). Fact grids in the drawer run four columns, two under 620px.
+
+The detail drawer slides in from the right at min(680px, 100%) over a dimmed page, so on phones it covers the screen.
+
+Breakpoints in use: 1060px (start grid stacks), 900px (weather figures wrap below), 760px (header wraps, nav gets its own scrolling row, search shrinks to an icon, forms go two-column), 720px container (story side column drops), 620px, 600px, 520px (phone: map 440px, weather word clamp(40px, 12vw, 60px), tighter rows), 480px (sparklines hidden in ranks).
 
 ## Elevation & Depth
 
-The system is flat and tonal. Resting surfaces never carry a shadow; depth is the step from Night Chart to Chart Panel (raised) or Chart Deep (recessed), outlined by an Isobar hairline. Shadows appear only on layers that float above the page and need separation from it.
+The system is flat. Depth comes from three tones of night (well, ground, surface) and 6% white hairlines, not from shadows. The page carries one atmospheric device: two faint radial glows at the top of the body (cool blue upper left, warm amber upper right), like city light on a night sky. Shadows exist only on things that float above the page.
 
 ### Shadow Vocabulary
-- **Drawer edge** (`box-shadow: -24px 0 60px -20px #000c`): the detail drawer that slides in from the right.
-- **Floating list** (`box-shadow: 0 24px 50px -18px #000d`): search results and suggestion dropdowns.
-- **Toast** (`box-shadow: 0 18px 40px -14px #000d`): alarm and confirmation toasts.
-- **Scrim** (`background: #030b1cb3`): the dimmed page behind the drawer and the search.
+- **Drawer cast** (`box-shadow: -24px 0 60px -20px #000c`): the detail drawer's left edge.
+- **Popover cast** (`box-shadow: 0 24px 50px -18px #000d`): search results, suggestion lists, toasts.
+- **Tile seam** (`box-shadow: inset 0 0 0 2px #0b1828`): separates heat tiles; the selected tile adds an inner sun ring (`inset 0 0 0 3.5px #f3c34f`).
 
 ### Named Rules
-**The Flat Map Rule.** Panels, cards, tiles and buttons sit flat on the map. A shadow means "this layer floats above the page" and nothing else.
+**The Flat Night Rule.** Panels and lists are flat. A shadow means the element floats over the page (drawer, popover, toast); nothing resting in the layout gets one.
 
 ## Shapes
 
-Two shape families. Every control is a full pill (999px): navigation links, segmented controls, buttons, value pills, chips, filter tags, the search trigger. Containers use soft corners: panels and cards 14px, smaller boxes 12px, inputs and fact boxes 10px, compact filter fields 8px, hover rows 6–8px. The heatmap is the deliberate exception: square tiles packed edge to edge inside a 10px-rounded bed, separated only by a 1.5px inset line in Chart Deep, like regions on a map.
-
-Isobars are the signature line: three fine white curves laid over the heatmap in soft-light blend, seeded by the date so they stay put for the day. Small icons are 18px stroked line drawings (1.8px stroke, round caps and joins) in currentColor.
+Soft but not bubbly. Panels round at 18px, the map well at 12px, heat tiles at 6px so the seams read as a grid, inputs and selects at 10px, checkboxes at 5px. Interactive pills (buttons, segment switches, search trigger, close button, comparison chips) are fully round. The nav underline is a 2px bar with rounded ends. Lists and tables have no corners at all: rows are open, divided only by hairlines. Selects draw a thin chevron in Ink Faint; disclosures draw a rotating 7px chevron; icons are 1.6–1.8px line drawings.
 
 ## Components
 
 ### Buttons
-- **Shape:** full pill (999px), minimum height 44px.
-- **Primary:** Sun fill with Ink on Sun, 700 weight, 10px 18px padding ("Zur Watchlist", "Speichern").
-- **Outline:** Chart Panel fill, Frost Ink text, Isobar Strong border; the border turns Sun on hover. "Mehr laden" and the drawer close button follow this pattern.
-- **Quiet:** transparent with Pale Sun text and an Isobar Strong border, for secondary actions beside a primary one.
-- **Focus:** a 2px Sun outline with 2px offset, everywhere.
+Rounded and plain, one strong option per view.
+- **Shape:** fully round pill (999px), min height 44px.
+- **Primary:** sun yellow with Night Ground text, weight 600, optional 18px line icon ("Zur Watchlist").
+- **Secondary:** 2% white wash with a Rule Strong border and Ink text, weight 500 ("Vergleichen", "Sparplan rechnen", "Mehr laden"). Hover moves the border toward yellow.
+- **Focus:** 2px sun outline, 2px offset, everywhere.
 
-### Segmented Control
-- **Style:** Chart Deep track with an Isobar border and 3px inner padding; segments are pills in Mist Ink.
-- **Active:** Frost Ink fill with Ink on Sun text, 600 weight. Used for period (Heute, Woche, Monat, Seit 1. Januar), map type (Branchen, Länder) and winner/loser switches. The compact size is 34px high at 14px.
+### Segment switches
+Two to eight options in a pill track (2% white, hairline border). Inactive options are Ink Faint weight 400; the active one sits on Night Raised with a 1px Rule Strong inset and Ink weight 500. Used for period (Heute / Woche / Monat / Seit 1. Januar), map mode (Branchen / Länder), Gewinner / Verlierer and chart ranges (1 M … Max). A smaller variant runs 32px high.
 
 ### Navigation
-- **Style:** a row of pill links in Mist Ink, 15px, 500 weight; hover adds a faint white wash and Frost Ink.
-- **Active:** Sun fill with Ink on Sun. The watchlist count rides inside the link as a small sun badge.
-- **Mobile:** below 760px the links scroll horizontally on their own row under the brand and search icon.
-
-### Value Pills
-- **Style:** tabular, 700 weight, 15px, 2px 9px padding. Rising: Warm Front text on its wash. Falling: Cold Front text on its wash. Unchanged: Haze Ink, no fill. Always signed.
-
-### Chips
-- **Style:** small 12.5px 600 pills in Pale Sun on Sun Haze for screener signals; earnings and dividend tags reuse the same pill with warm or neutral washes.
-
-### Cards / Containers
-- **Corner Style:** 14px.
-- **Background:** Chart Panel with a 1px Isobar border.
-- **Shadow Strategy:** none (see The Flat Map Rule).
-- **Internal Padding:** 16–22px. Clickable screener cards lift 2px and take a Sun border on hover.
+Underline navigation: 14.5px Plex Sans in Ink Faint, Ink on hover, the current page in Ink weight 500 with a 2px sun underline inset 10px from each side. No pill fills. Under 760px the nav becomes its own horizontally scrolling row below the brand. The header is 90% opaque Night Ground with backdrop blur and a hairline bottom.
 
 ### Inputs / Fields
-- **Style:** Chart Deep fill, 1px Isobar Strong stroke, 10px radius, 44px minimum height, 16px text, sun caret.
-- **Focus:** the border turns Sun; no glow.
-- **Labels:** stacked above the field in 13px Haze Ink.
+- **Style:** 2% white fill, Rule Strong border, 10px radius, 44px min height, 16px text, sun caret.
+- **Focus:** border turns sun yellow, no glow.
+- **Selects:** native arrow removed; a drawn chevron sits 12px from the right; option lists on Night Surface.
+- **Checkboxes:** 18px drawn box, 5px radius; checked fills sun yellow with a Night Ground tick.
 
-### Temperature Map (signature)
-Square heat tiles coloured continuously on the temperature scale, sized by stock count, each showing group name, signed average and count. Light tiles use Ink on Sun text, the extremes switch to white. Selection draws a 3px Sun inset ring; the selected group opens a two-column list of its strongest and weakest values beneath the map. A 7-stop scale bar labelled "kalt" and "warm" sits underneath.
+### Weather headline (signature)
+Line-drawn weather icon (sun, sun and cloud, cloud, rain, storm; sun strokes in yellow; slow ray rotation and cloud drift, stopped under reduced motion), the weather word, a one-sentence explanation in Lead, a timestamp line in Ink Faint, and three figures in figure-large with captions below. Figures take Warm Front or Cold Front by sign.
 
-### Weather Line (signature)
-An animated weather symbol (sun, sun with cloud, rain, thunderstorm) beside the display headline and one lead sentence, with three condensed key figures on the right (share of stocks up and similar). The symbol is drawn in Sun, cloud greys and Cold Front rain.
+### Temperature map with isobars (signature)
+A Night Surface panel with a serif title, both switches on the same row, a one-line reading aid, the treemap in a Night Well, and the seven-stop legend. Each tile shows the group name (Plex 500, 14px, a short name when narrow), its average in figure-tile and the holding count. Over the tiles an SVG draws two gentle wavy isobars across the map (Ink at 22% opacity, 1px) and three closed, slightly irregular rings (radii 15/30/50) around the warmest large group, labelled **H** in 19px Newsreader, and around the coldest, labelled **T**; ring and letter colour follow that tile's contrast choice at 42% opacity. Ring shapes are seeded by the date, so they stay stable within a day. Hover brightens a tile by 12%; the selected tile gets the sun ring.
 
-### Detail Drawer
-A full-height panel from the right (max 680px) on Night Chart with an Isobar Strong left edge and the drawer shadow; price in a large condensed figure, a five-period performance strip of small boxes, a line chart in Warm or Cold Front, fact boxes and source lists.
+### Hairline lists
+The default for anything editorial or sequential.
+- **Rankings:** rank, name with sub-line and value-rating tags, 64px sparkline, price and signed change; rows divided by hairlines.
+- **Erklärungen:** newspaper list under a Rule Strong top rule; each story is an open row with 26px vertical padding and a hairline below, the first story larger; sources fold away behind a "N Quellen der Erklärung" disclosure.
+- **Termine:** agenda rows with date (figure, 15px), title and type label; past dates dim to 62%.
+- **Fakten / Performance:** label-over-value cells divided by hairlines (top for performance, bottom for facts), never boxed.
+- **Tables:** upper-case labels over a Rule Strong underline, hairline rows, a 2% white row hover, the sorted column head in yellow.
+
+### Sparplan lead figure
+One sentence in Lead ("Wer ab Januar 2015 jeden Monat 100 € … hätte heute"), then the result in figure-lead, Ink. Below a hairline, secondary figures in one row (Eingezahlt, Gewinn, Rendite pro Jahr) at 20px, signed values in Warm or Cold Front. The chart draws the depot value as a 2.2px sun line over a faint sun-to-transparent area and the paid-in amount as a dashed Ink Faint line.
+
+### Vergleich
+Chips for up to four holdings, each with its series dot and a round remove button; a search field adds more. The chart sits in a Night Surface panel with 2.2px series lines and end dots ringed in Night Surface; the table below repeats each series swatch.
+
+### Detail drawer
+Right-hand sheet on Night Ground with a hairline left edge and the drawer cast. Company name in headline serif, type line in Ink Faint, price in drawer-price serif with the signed day change beside it, "Das macht …" in title serif, facts, performance strip, range switch, price chart (line in Warm or Cold Front by period result, faint area, three gridlines with right-hand labels), then primary and secondary buttons. Close is a 44px round button.
+
+### Footnote
+Every view ends with a 13px Ink Faint note naming the source (Yahoo Finance), the delay (up to 15 minutes) and "Keine Anlageberatung". Views that compute something (Sparplan, Vergleich, Unterbewertet) state their assumptions in the same note.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** encode up as warm (Warm Front, temp-warm steps) and down as cold (Cold Front, temp-cold steps), and always print the sign.
-- **Do** keep Sun for weather, selection, focus and the one primary action per view.
-- **Do** set every comparable figure in tabular numerals with no wrapping.
-- **Do** build surfaces by stepping Night Chart, Chart Panel and Chart Deep with an Isobar hairline instead of adding shadows.
-- **Do** make every control a pill of at least 40px height (44px for primary actions and inputs).
-- **Do** stop the ticker, weather animation and panel slides under prefers-reduced-motion.
+- **Do** set every number in IBM Plex Sans Condensed 600 with tabular figures, and give every change a sign (+ / −).
+- **Do** colour heat tiles by the interpolated seven-stop scale with the 0.55 power curve, and choose tile text (and isobar ink) by contrast per tile.
+- **Do** separate editorial and sequential content (Erklärungen, Termine, facts, performance, rankings, tables) with 1px hairlines (#ffffff0f) and open rows.
+- **Do** keep sun yellow to the weather, the current selection (nav underline, selected tile, checked box, sorted column, set star, focus, the visitor's Sparplan line) and the primary button.
+- **Do** use Newsreader at 300/400 in sentence case for the weather word, page titles, panel and story titles, and the drawer name and price.
+- **Do** end every view with the source, delay and "Keine Anlageberatung" footnote.
+- **Do** stop the ticker, weather icon motion and panel entrances under prefers-reduced-motion.
 
 ### Don't:
-- **Don't** use green and red to show gains and losses.
-- **Don't** use gradients as decoration; the only gradients are data encodings (the temperature scale bar, the fade under a price line) and the ticker's edge mask.
-- **Don't** put shadows on resting panels, cards or buttons.
-- **Don't** set running text in Barlow Condensed or in uppercase.
-- **Don't** introduce a second saturated accent beside Sun and the two temperature fronts; series colours in the comparison chart are the only exception.
+- **Don't** lay out editorial lists as card grids; Erklärungen are a newspaper column, Termine an agenda.
+- **Don't** use gradients as decoration on panels, buttons, tiles or text. The only gradients are the faint sky glow behind the page, the temperature legend bar and area fills under a chart line.
+- **Don't** use yellow for badges, tags, links, rank numbers or general emphasis.
+- **Don't** return to the replaced world: #0b2a5b panel blue, Barlow or Barlow Condensed, upper-case bold headings, pill-filled nav.
+- **Don't** put a small upper-case label above a headline as a kicker; labels name data columns and groups only.
+- **Don't** use Warm Front or Cold Front as comparison series colours, or a series colour to signal direction.
+- **Don't** add shadows to resting panels or list rows.

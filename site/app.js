@@ -106,10 +106,12 @@ function karte(e, ohneExtras) {
   const u = UNI[e.s] || { n: e.n || e.s };
   const q = (e.quellen || []).filter(x => safeUrl(x.u)).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.q)}</a>${x.q ? ` <span>· ${esc(x.q)}</span>` : ''}</li>`).join('');
   const sz = ohneExtras === true ? '' : newsListe(e.s, 3);
-  return `<article class="karte"><div class="kopfz"><h3>${esc(e.titel)}</h3><span class="pill ${kl(e.d)}">${pc(e.d)}</span></div>
-    <span class="wer" data-s="${esc(e.s)}">${esc(u.n)} · ${datumDE(e.datum)}${e.zeit ? ', ' + esc(e.zeit) + ' Uhr' : ''}</span>${ohneExtras === true ? '' : miniVerlauf(e.s, e.datum)}<p>${esc(e.text)}</p>
-    ${q ? `<div class="kl">Quellen der Erklärung</div><ul class="quellen">${q}</ul>` : ''}
-    ${sz ? `<div class="kl">Aktuelle Schlagzeilen</div><ul class="news klein">${sz}</ul>` : ''}</article>`;
+  const nq = (e.quellen || []).filter(x => safeUrl(x.u)).length;
+  const seite = ohneExtras === true ? '' : miniVerlauf(e.s, e.datum) + (sz ? `<div class="kl">Aktuelle Schlagzeilen</div><ul class="news klein">${sz}</ul>` : '');
+  return `<article class="karte"><div class="k-text"><div class="kopfz"><h3>${esc(e.titel)}</h3><span class="pill ${kl(e.d)}">${pc(e.d)}</span></div>
+    <span class="wer" data-s="${esc(e.s)}">${esc(u.n)} · ${datumDE(e.datum)}${e.zeit ? ', ' + esc(e.zeit) + ' Uhr' : ''}</span><p>${esc(e.text)}</p>
+    ${q ? `<details class="quellen-auf"><summary>${nq} ${nq === 1 ? 'Quelle' : 'Quellen'} der Erklärung</summary><ul class="quellen">${q}</ul></details>` : ''}</div>
+    ${seite ? `<div class="k-seite">${seite}</div>` : ''}</article>`;
 }
 
 /* ---------- Tabellen ---------- */

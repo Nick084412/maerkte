@@ -1,499 +1,546 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T17:21:32+00:00",
+  "generatedAt": "2026-12-05T19:26:02+00:00",
   "title": "Design System: Märkte",
   "extensions": {
     "colorMeta": {
-      "night-chart": {
+      "night-ground": {
         "role": "neutral",
-        "displayName": "Night Chart",
-        "canonical": "#0b2a5b",
+        "displayName": "Night Ground",
+        "canonical": "#07111f",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "chart-panel": {
+      "night-surface": {
         "role": "neutral",
-        "displayName": "Chart Panel",
-        "canonical": "#113669",
+        "displayName": "Night Surface",
+        "canonical": "#0b1828",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "chart-deep": {
+      "night-well": {
         "role": "neutral",
-        "displayName": "Chart Deep",
-        "canonical": "#09224a",
+        "displayName": "Night Well",
+        "canonical": "#050c17",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "chart-raised": {
+      "night-raised": {
         "role": "neutral",
-        "displayName": "Chart Raised",
-        "canonical": "#184179",
+        "displayName": "Night Raised",
+        "canonical": "#122238",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "isobar": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Isobar",
-        "canonical": "#234a84",
+        "displayName": "Rule",
+        "canonical": "#16253a",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "isobar-strong": {
+      "rule-strong": {
         "role": "neutral",
-        "displayName": "Isobar Strong",
-        "canonical": "#3460a6",
+        "displayName": "Rule Strong",
+        "canonical": "#24374f",
         "tonalRamp": [
-          "#09224a",
-          "#0b2a5b",
-          "#113669",
-          "#184179",
-          "#234a84",
-          "#3460a6",
-          "#90a8cc",
-          "#bccbe3"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
         ]
       },
-      "frost-ink": {
+      "hairline": {
         "role": "neutral",
-        "displayName": "Frost Ink",
-        "canonical": "#eef3fa",
+        "displayName": "Hairline (6% white)",
+        "canonical": "#ffffff0f",
         "tonalRamp": [
-          "#192433",
-          "#273c59",
-          "#315586",
-          "#3970bc",
-          "#6791cb",
-          "#9ab3d5",
-          "#c8d4e4",
-          "#eff2f6"
+          "#050c17",
+          "#07111f",
+          "#0b1828",
+          "#122238",
+          "#16253a",
+          "#24374f",
+          "#8593a6",
+          "#b9c2ce"
+        ],
+        "note": "Alpha colour; ramp shows the opaque night family it sits on."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f2efe8",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeed"
         ]
       },
-      "mist-ink": {
+      "ink-muted": {
         "role": "neutral",
-        "displayName": "Mist Ink",
-        "canonical": "#bccbe3",
+        "displayName": "Ink Muted",
+        "canonical": "#b9c2ce",
         "tonalRamp": [
-          "#1d2430",
-          "#2d3b53",
-          "#3c547c",
-          "#496fac",
-          "#7490be",
-          "#a1b2ce",
-          "#ccd4e1",
-          "#f0f2f5"
+          "#0a0b0d",
+          "#232529",
+          "#3e4249",
+          "#5b626b",
+          "#7c838d",
+          "#a0a6ad",
+          "#c6c9ce",
+          "#eceff2"
         ]
       },
-      "haze-ink": {
+      "ink-faint": {
         "role": "neutral",
-        "displayName": "Haze Ink",
-        "canonical": "#90a8cc",
+        "displayName": "Ink Faint",
+        "canonical": "#8593a6",
         "tonalRamp": [
-          "#1e252f",
-          "#2f3c51",
-          "#3f5679",
-          "#4e72a7",
-          "#7792bb",
-          "#a4b4cc",
-          "#cdd4e0",
-          "#f0f2f5"
+          "#090b0f",
+          "#21252b",
+          "#3b434d",
+          "#576272",
+          "#778394",
+          "#9da6b2",
+          "#c4cad1",
+          "#ebeff4"
         ]
       },
-      "sun": {
+      "sonne": {
         "role": "primary",
-        "displayName": "Sun",
-        "canonical": "#ffd23f",
+        "displayName": "Sonne",
+        "canonical": "#f3c34f",
         "tonalRamp": [
-          "#3e330f",
-          "#6e5812",
-          "#a9850e",
-          "#f2ba03",
-          "#f4c93e",
-          "#eed481",
-          "#f0e4bd",
-          "#f9f6ec"
+          "#120a00",
+          "#302302",
+          "#563d00",
+          "#805a00",
+          "#a37c03",
+          "#bda163",
+          "#d8c7a3",
+          "#f9edd4"
         ]
       },
-      "sun-pale": {
+      "sonne-pale": {
         "role": "primary",
-        "displayName": "Pale Sun",
-        "canonical": "#ffe07a",
+        "displayName": "Sonne Pale",
+        "canonical": "#f7d47f",
         "tonalRamp": [
-          "#3e330f",
-          "#6e5812",
-          "#a9850e",
-          "#f2ba03",
-          "#f4c93e",
-          "#eed481",
-          "#f0e4bd",
-          "#f9f6ec"
+          "#100a01",
+          "#2d240c",
+          "#513f0e",
+          "#785d0a",
+          "#9b7f36",
+          "#b7a373",
+          "#d4c8ac",
+          "#f6eeda"
         ]
       },
-      "sun-soft": {
+      "sonne-soft": {
         "role": "primary",
-        "displayName": "Sun Haze",
-        "canonical": "#ffd23f1f",
+        "displayName": "Sonne Soft (10% wash)",
+        "canonical": "#f3c34f1a",
         "tonalRamp": [
-          "#3e330f",
-          "#6e5812",
-          "#a9850e",
-          "#f2ba03",
-          "#f4c93e",
-          "#eed481",
-          "#f0e4bd",
-          "#f9f6ec"
-        ]
+          "#120a00",
+          "#302302",
+          "#563d00",
+          "#805a00",
+          "#a37c03",
+          "#bda163",
+          "#d8c7a3",
+          "#f9edd4"
+        ],
+        "note": "Alpha wash of the base hue; ramp is of the opaque hue."
       },
-      "on-sun-ink": {
-        "role": "primary",
-        "displayName": "Ink on Sun",
-        "canonical": "#0a1f45",
-        "tonalRamp": [
-          "#152138",
-          "#1d3662",
-          "#224b96",
-          "#2161d4",
-          "#5585dd",
-          "#8face0",
-          "#c3d1e9",
-          "#edf1f7"
-        ]
-      },
-      "warm-front": {
+      "up": {
         "role": "secondary",
         "displayName": "Warm Front",
-        "canonical": "#ffa04a",
+        "canonical": "#efa463",
         "tonalRamp": [
-          "#3e250f",
-          "#6e3d12",
-          "#a9580e",
-          "#f27403",
-          "#f4943e",
-          "#eeb581",
-          "#f0d5bd",
-          "#f9f2ec"
+          "#140801",
+          "#35200d",
+          "#5e3712",
+          "#8c5114",
+          "#b0723b",
+          "#c89a75",
+          "#dfc3ad",
+          "#feeadb"
         ]
       },
-      "warm-front-soft": {
-        "role": "secondary",
-        "displayName": "Warm Front Wash",
-        "canonical": "#ffa04a24",
-        "tonalRamp": [
-          "#3e250f",
-          "#6e3d12",
-          "#a9580e",
-          "#f27403",
-          "#f4943e",
-          "#eeb581",
-          "#f0d5bd",
-          "#f9f2ec"
-        ]
-      },
-      "cold-front": {
+      "down": {
         "role": "secondary",
         "displayName": "Cold Front",
-        "canonical": "#6cbcff",
+        "canonical": "#82b6e6",
         "tonalRamp": [
-          "#0f283e",
-          "#12446e",
-          "#0e63a9",
-          "#0385f2",
-          "#3ea1f4",
-          "#81bcee",
-          "#bdd8f0",
-          "#ecf3f9"
-        ]
-      },
-      "cold-front-soft": {
-        "role": "secondary",
-        "displayName": "Cold Front Wash",
-        "canonical": "#6cbcff24",
-        "tonalRamp": [
-          "#0f283e",
-          "#12446e",
-          "#0e63a9",
-          "#0385f2",
-          "#3ea1f4",
-          "#81bcee",
-          "#bdd8f0",
-          "#ecf3f9"
+          "#040c14",
+          "#182734",
+          "#29455e",
+          "#3b658b",
+          "#5b87ae",
+          "#8aa9c6",
+          "#b9ccde",
+          "#e3f0fd"
         ]
       },
       "temp-cold-3": {
         "role": "tertiary",
-        "displayName": "Deep Cold",
-        "canonical": "#2f74cf",
+        "displayName": "Ice Blue",
+        "canonical": "#7fb3e6",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
       "temp-cold-2": {
         "role": "tertiary",
-        "displayName": "Cold",
-        "canonical": "#5b9ae4",
+        "displayName": "Cold Blue",
+        "canonical": "#3d78b8",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
       "temp-cold-1": {
         "role": "tertiary",
-        "displayName": "Cool",
-        "canonical": "#a9cdf3",
+        "displayName": "Cool Slate",
+        "canonical": "#27507e",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
-      "temp-neutral": {
+      "temp-zero": {
         "role": "tertiary",
-        "displayName": "Mild",
-        "canonical": "#dfe6ef",
+        "displayName": "Calm Zero",
+        "canonical": "#1f2d42",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
       "temp-warm-1": {
         "role": "tertiary",
-        "displayName": "Warm",
-        "canonical": "#fcd4a6",
+        "displayName": "Ember",
+        "canonical": "#94561c",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
       "temp-warm-2": {
         "role": "tertiary",
-        "displayName": "Hot",
-        "canonical": "#f9a35a",
+        "displayName": "Rust",
+        "canonical": "#c26a24",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
         ]
       },
       "temp-warm-3": {
         "role": "tertiary",
-        "displayName": "Heat",
-        "canonical": "#ee7420",
+        "displayName": "Heat Orange",
+        "canonical": "#ee9440",
         "tonalRamp": [
-          "#2f74cf",
-          "#5b9ae4",
-          "#a9cdf3",
-          "#dfe6ef",
-          "#fcd4a6",
-          "#f9a35a",
-          "#ee7420"
+          "#7fb3e6",
+          "#3d78b8",
+          "#27507e",
+          "#1f2d42",
+          "#94561c",
+          "#c26a24",
+          "#ee9440",
+          "#f2efe8"
+        ]
+      },
+      "series-violet": {
+        "role": "tertiary",
+        "displayName": "Series Violet",
+        "canonical": "#c9a7ff",
+        "tonalRamp": [
+          "#0e0816",
+          "#291f38",
+          "#493765",
+          "#6d5095",
+          "#8e72ba",
+          "#ad9acf",
+          "#cec3e3",
+          "#f2eaff"
+        ]
+      },
+      "series-teal": {
+        "role": "tertiary",
+        "displayName": "Series Teal",
+        "canonical": "#5fc4a8",
+        "tonalRamp": [
+          "#010f0a",
+          "#0e2b23",
+          "#124d3f",
+          "#0f725c",
+          "#3e947d",
+          "#7ab3a1",
+          "#b1d2c7",
+          "#def5ed"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Weather headline on the start view only, uppercase."
+      "weather-word": {
+        "displayName": "Weather Word",
+        "purpose": "The single word for the day's market weather; one per page."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Title of each view, uppercase; detail-drawer instrument name in sentence case."
+        "purpose": "Page titles and the drawer company name."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings, uppercase."
+        "purpose": "Section and panel heads."
       },
-      "card-title": {
-        "displayName": "Card Title",
-        "purpose": "Explanation, screener and knowledge cards."
+      "story-title": {
+        "displayName": "Story Title",
+        "purpose": "Erklärung headlines; first story grows to clamp(30px,3.2vw,42px)."
+      },
+      "drawer-price": {
+        "displayName": "Drawer Price",
+        "purpose": "The only serif figure: price in the detail drawer."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Wordmark \"Märkte\" beside the line sun."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The single weather sentence under the display headline."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Key numbers: weather ratios, prices, savings results, heat tiles. Tabular."
+        "purpose": "Weather sentence and one-line explanations, max 36ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running explanatory text, max ~72ch."
-      },
-      "body-small": {
-        "displayName": "Body Small",
-        "purpose": "Notes, secondary lines, sources."
+        "purpose": "Reading and UI text."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase table headers and small list labels."
+        "purpose": "Upper-case data labels: table heads, list columns, ticker names. Never a kicker above a headline."
+      },
+      "figure-lead": {
+        "displayName": "Lead Figure",
+        "purpose": "Sparplan result."
+      },
+      "figure-large": {
+        "displayName": "Large Figure",
+        "purpose": "Weather-row figures."
+      },
+      "figure-tile": {
+        "displayName": "Tile Figure",
+        "purpose": "Heat-tile averages; steps to 20/19/15/13px as tiles shrink."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "All other numbers: changes, prices, dates, ranks."
       }
     },
+    "temperatureScale": {
+      "stops": [
+        "temp-cold-3",
+        "temp-cold-2",
+        "temp-cold-1",
+        "temp-zero",
+        "temp-warm-1",
+        "temp-warm-2",
+        "temp-warm-3"
+      ],
+      "normalise": "t0 = clamp(v / (1.6 * periodFactor), -1, 1)",
+      "curve": "t = sign(t0) * |t0|^0.55",
+      "interpolation": "linear in sRGB between neighbouring stops, p = (t+1)/2*6",
+      "textColour": "WCAG contrast: ink (#f2efe8) if its contrast >= night-ground (#07111f) contrast, else night-ground",
+      "source": "site/werkzeuge.js farbe()"
+    },
+    "isobars": {
+      "lines": "two wavy paths at 30% and 68% height, #f2efe8 at 22% opacity, 1px",
+      "rings": "three closed 7-point rings (r 15/30/50, x-stretch 1.25) at 42% opacity around warmest (H) and coldest (T) large tile, colour by tile contrast; letters Newsreader 500 19px",
+      "seed": "date string, stable per day"
+    },
+    "comparisonSeries": [
+      "#f2efe8",
+      "#7fb3e6",
+      "#c9a7ff",
+      "#5fc4a8"
+    ],
+    "atmosphere": [
+      {
+        "name": "sky-glow",
+        "value": "radial-gradient(1100px 520px at 12% -8%, #173a6a40, transparent 70%), radial-gradient(900px 500px at 100% 0%, #3a2a1a26, transparent 70%)",
+        "purpose": "The one decorative gradient: faint night-sky glow behind the page body."
+      }
+    ],
     "shadows": [
       {
-        "name": "drawer-edge",
+        "name": "drawer-cast",
         "value": "-24px 0 60px -20px #000c",
-        "purpose": "Detail drawer sliding in from the right."
+        "purpose": "Detail drawer left edge."
       },
       {
-        "name": "floating-list",
+        "name": "popover-cast",
         "value": "0 24px 50px -18px #000d",
-        "purpose": "Search results and suggestion dropdowns."
+        "purpose": "Search results, suggestion lists, toasts."
       },
       {
-        "name": "toast",
-        "value": "0 18px 40px -14px #000d",
-        "purpose": "Alarm and confirmation toasts."
+        "name": "tile-seam",
+        "value": "inset 0 0 0 2px #0b1828",
+        "purpose": "Separates heat tiles."
       },
       {
-        "name": "scrim",
-        "value": "#030b1cb3",
-        "purpose": "Dimmed page behind drawer and search (background, not shadow)."
+        "name": "tile-selected",
+        "value": "inset 0 0 0 2px #0b1828, inset 0 0 0 3.5px #f3c34f",
+        "purpose": "Selected heat tile."
       },
       {
-        "name": "focus-ring",
-        "value": "outline: 2px solid #ffd23f; outline-offset: 2px",
-        "purpose": "Keyboard focus on every interactive element."
+        "name": "focus",
+        "value": "outline: 2px solid #f3c34f; outline-offset: 2px",
+        "purpose": "Every focus-visible element."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "Panel slides, drawer entry, detail reveal, card lift."
-      },
-      {
-        "name": "state-change",
-        "value": "200ms",
-        "purpose": "Colour, background and border transitions on controls."
-      },
-      {
-        "name": "drawer-in",
-        "value": "400ms translateX(40px) to 0",
-        "purpose": "Detail drawer entry."
-      },
-      {
-        "name": "reveal",
-        "value": "350ms translateY(-6px) to 0",
-        "purpose": "Heatmap group detail and toasts."
+        "purpose": "Drawer (.4s), search (.3s), map group panel (.35s) entrances."
       },
       {
         "name": "ticker",
-        "value": "70s linear infinite",
-        "purpose": "Index ticker band; pauses on hover."
+        "value": "translateX(-50%) 70s linear infinite",
+        "purpose": "Index ticker; pauses on hover."
       },
       {
-        "name": "weather-sun",
-        "value": "40s linear rotate",
-        "purpose": "Sun rays in the weather symbol."
+        "name": "weather-icon",
+        "value": "ray rotation 40s linear; cloud drift 7s alternate; rain 1.2s",
+        "purpose": "Weather icon life."
       },
       {
-        "name": "weather-cloud",
-        "value": "7s alternate drift 5px",
-        "purpose": "Cloud in the weather symbol."
-      },
-      {
-        "name": "weather-rain",
-        "value": "1.2s linear, staggered .4s",
-        "purpose": "Rain drops in the weather symbol."
+        "name": "tile-hover",
+        "value": "filter brightness(1.12) .25s",
+        "purpose": "Heat tile hover."
       },
       {
         "name": "reduced-motion",
-        "value": "all of the above off",
-        "purpose": "prefers-reduced-motion: reduce stops ticker, weather symbol, drawer and reveal animations."
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Ticker, icon motion and entrances are switched off."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone-sm",
-        "value": "480px"
+        "name": "start-stack",
+        "value": "1060px"
+      },
+      {
+        "name": "weather-wrap",
+        "value": "900px"
+      },
+      {
+        "name": "header-wrap",
+        "value": "760px"
+      },
+      {
+        "name": "story-side (container)",
+        "value": "720px"
+      },
+      {
+        "name": "facts-2col",
+        "value": "620px"
+      },
+      {
+        "name": "map-detail-1col",
+        "value": "600px"
       },
       {
         "name": "phone",
         "value": "520px"
       },
       {
-        "name": "tablet-sm",
-        "value": "600px"
-      },
-      {
-        "name": "tablet",
-        "value": "760px"
-      },
-      {
-        "name": "compact",
-        "value": "900px"
-      },
-      {
-        "name": "two-column",
-        "value": "1060px"
+        "name": "rank-no-spark",
+        "value": "480px"
       }
     ]
   },
@@ -502,118 +549,135 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Sun pill for the single primary action in a view.",
-      "html": "<button class=\"ds-knopf\">Zur Watchlist</button>",
-      "css": ".ds-knopf{display:inline-flex;align-items:center;gap:8px;background:var(--sonne,#ffd23f);color:#0a1f45;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:700 16px var(--sans,Barlow,sans-serif);cursor:pointer;transition:background .2s}.ds-knopf:hover{background:var(--sonne2,#ffe07a)}.ds-knopf:focus-visible{outline:2px solid var(--sonne,#ffd23f);outline-offset:2px}"
+      "description": "Sun-yellow pill for the one main action in view (Zur Watchlist).",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/></svg>Zur Watchlist</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#f3c34f;color:#07111f;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:600 15.5px \"IBM Plex Sans\",Arial,sans-serif;cursor:pointer;transition:background .2s}.ds-btn-primary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.ds-btn-primary:hover{background:#f7d47f}.ds-btn-primary:focus-visible{outline:2px solid #f3c34f;outline-offset:2px}"
     },
     {
-      "name": "Outline Button",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Panel-coloured pill with an isobar border that turns sun on hover.",
-      "html": "<button class=\"ds-knopf-aus\">Mehr laden</button>",
-      "css": ".ds-knopf-aus{background:var(--bg2,#113669);color:var(--ink,#eef3fa);border:1px solid var(--line2,#3460a6);border-radius:999px;padding:10px 18px;min-height:44px;font:600 16px var(--sans,Barlow,sans-serif);cursor:pointer;transition:border-color .2s}.ds-knopf-aus:hover{border-color:var(--sonne,#ffd23f)}.ds-knopf-aus:focus-visible{outline:2px solid var(--sonne,#ffd23f);outline-offset:2px}"
+      "refersTo": "button-secondary",
+      "description": "Quiet pill for further actions (Vergleichen, Sparplan rechnen, Mehr laden).",
+      "html": "<button class=\"ds-btn-sec\">Vergleichen</button>",
+      "css": ".ds-btn-sec{background:#ffffff06;color:#f2efe8;border:1px solid #24374f;border-radius:999px;padding:10px 18px;min-height:44px;font:500 15.5px \"IBM Plex Sans\",Arial,sans-serif;cursor:pointer;transition:border-color .2s}.ds-btn-sec:hover{border-color:#f3c34f}.ds-btn-sec:focus-visible{outline:2px solid #f3c34f;outline-offset:2px}"
     },
     {
-      "name": "Segmented Control",
+      "name": "Segment Switch",
       "kind": "chip",
-      "refersTo": "segment",
-      "description": "Pill track for period, map type and winner/loser switches.",
+      "refersTo": "seg-option-active",
+      "description": "Pill track for period, map mode, winners/losers and chart range.",
       "html": "<div class=\"ds-seg\"><button class=\"an\">Heute</button><button>Woche</button><button>Monat</button><button>Seit 1. Januar</button></div>",
-      "css": ".ds-seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg3,#09224a);border:1px solid var(--line,#234a84);border-radius:999px;font-family:var(--sans,Barlow,sans-serif)}.ds-seg button{border:0;background:none;color:var(--ink2,#bccbe3);padding:5px 12px;min-height:34px;font:500 14px inherit;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}.ds-seg button:hover{color:var(--ink,#eef3fa)}.ds-seg button.an{background:var(--ink,#eef3fa);color:#0a1f45;font-weight:600}.ds-seg button:focus-visible{outline:2px solid var(--sonne,#ffd23f);outline-offset:2px}"
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:3px;background:#ffffff06;border:1px solid #ffffff0f;border-radius:999px}.ds-seg button{border:0;background:none;color:#8593a6;font:400 14.5px \"IBM Plex Sans\",Arial,sans-serif;min-height:36px;padding:6px 15px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}.ds-seg button:hover{color:#f2efe8}.ds-seg button.an{background:#122238;color:#f2efe8;font-weight:500;box-shadow:inset 0 0 0 1px #24374f}.ds-seg button:focus-visible{outline:2px solid #f3c34f;outline-offset:2px}"
     },
     {
-      "name": "Navigation",
+      "name": "Underline Navigation",
       "kind": "nav",
       "refersTo": "nav-link-active",
-      "description": "Pill links; the active view is a sun pill.",
-      "html": "<nav class=\"ds-nav\"><a class=\"an\" href=\"#\">Wetterlage</a><a href=\"#\">Alle Werte</a><a href=\"#\">Screener</a><a href=\"#\">Watchlist</a></nav>",
-      "css": ".ds-nav{display:flex;gap:2px;padding:8px;background:var(--bg,#0b2a5b);font-family:var(--sans,Barlow,sans-serif)}.ds-nav a{color:var(--ink2,#bccbe3);text-decoration:none;padding:8px 13px;border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,color .2s}.ds-nav a:hover{color:var(--ink,#eef3fa);background:#ffffff0f}.ds-nav a.an{background:var(--sonne,#ffd23f);color:#0a1f45}.ds-nav a:focus-visible{outline:2px solid var(--sonne,#ffd23f);outline-offset:2px}"
+      "description": "Header nav: faint text, current page in ink with a 2px sun underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"an\" href=\"#\">Wetterlage</a><a href=\"#\">Alle Werte</a><a href=\"#\">Vergleich</a><a href=\"#\">Sparplan</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;background:#07111f;padding:4px 0;border-bottom:1px solid #ffffff0f}.ds-nav a{position:relative;padding:10px;color:#8593a6;text-decoration:none;font:400 14.5px \"IBM Plex Sans\",Arial,sans-serif}.ds-nav a:hover{color:#f2efe8}.ds-nav a.an{color:#f2efe8;font-weight:500}.ds-nav a.an::after{content:\"\";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:#f3c34f}.ds-nav a:focus-visible{outline:2px solid #f3c34f;outline-offset:2px}"
     },
     {
-      "name": "Input",
+      "name": "Text Field and Select",
       "kind": "input",
-      "refersTo": "input",
-      "description": "Recessed field with a sun border on focus.",
-      "html": "<input class=\"ds-input\" placeholder=\"Name, WKN oder ISIN\">",
-      "css": ".ds-input{background:var(--bg3,#09224a);color:var(--ink,#eef3fa);border:1px solid var(--line2,#3460a6);border-radius:10px;padding:10px 12px;min-height:44px;font:16px var(--sans,Barlow,sans-serif);caret-color:var(--sonne,#ffd23f);transition:border-color .2s}.ds-input::placeholder{color:#8199bf}.ds-input:hover{border-color:#3d66ad}.ds-input:focus{border-color:var(--sonne,#ffd23f);outline:0}"
+      "refersTo": "input-field",
+      "description": "Field with 2% wash, strong rule border, sun focus; select with drawn chevron.",
+      "html": "<div class=\"ds-felder\"><input class=\"ds-in\" value=\"100\"><select class=\"ds-in ds-sel\"><option>Januar 2015</option></select></div>",
+      "css": ".ds-felder{display:flex;gap:12px}.ds-in{background:#ffffff06;border:1px solid #24374f;border-radius:10px;padding:10px 12px;min-height:44px;font:400 16px \"IBM Plex Sans\",Arial,sans-serif;color:#f2efe8;caret-color:#f3c34f;transition:border-color .2s}.ds-in:hover{border-color:#8593a6}.ds-in:focus{outline:0;border-color:#f3c34f}.ds-sel{-webkit-appearance:none;appearance:none;padding-right:34px;background:#ffffff06 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238593a6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E\") no-repeat right 12px center/11px 8px}"
     },
     {
-      "name": "Value Pills",
-      "kind": "chip",
-      "refersTo": "pill-up",
-      "description": "Signed, tabular change pills: warm for up, cold for down.",
-      "html": "<span class=\"ds-pill up\">+2,41 %</span> <span class=\"ds-pill down\">−1,07 %</span>",
-      "css": ".ds-pill{display:inline-block;padding:2px 9px;border-radius:999px;font:700 15px var(--sans,Barlow,sans-serif);font-variant-numeric:tabular-nums;white-space:nowrap}.ds-pill.up{color:var(--up,#ffa04a);background:var(--upsoft,#ffa04a24)}.ds-pill.down{color:var(--down,#6cbcff);background:var(--downsoft,#6cbcff24)}"
-    },
-    {
-      "name": "Panel Card",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Flat chart-panel card with isobar hairline, condensed title.",
-      "html": "<article class=\"ds-karte\"><h3>Warum stieg Siemens Energy?</h3><p>Ein großer Auftrag aus den USA hat Anleger überzeugt.</p></article>",
-      "css": ".ds-karte{background:var(--bg2,#113669);border:1px solid var(--line,#234a84);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink,#eef3fa);font:16px/1.55 var(--sans,Barlow,sans-serif);max-width:380px}.ds-karte h3{margin:0;font:700 23px/1.12 var(--cond,'Barlow Condensed',sans-serif)}.ds-karte p{margin:0;color:var(--ink2,#bccbe3)}"
-    },
-    {
-      "name": "Heat Tiles",
+      "name": "Heat Tiles with Isobar Ring",
       "kind": "custom",
-      "refersTo": "temp-warm-2",
-      "description": "Square temperature tiles packed edge to edge; selection is a sun inset ring.",
-      "html": "<div class=\"ds-hm\"><button class=\"ds-hk\" style=\"background:#f9a35a\"><span>Technologie</span><b>+1,8 %</b></button><button class=\"ds-hk an\" style=\"background:#fcd4a6\"><span>Industrie</span><b>+0,4 %</b></button><button class=\"ds-hk hell\" style=\"background:#2f74cf\"><span>Energie</span><b>−2,3 %</b></button></div>",
-      "css": ".ds-hm{display:grid;grid-template-columns:2fr 1fr 1fr;height:140px;border-radius:10px;overflow:hidden;background:var(--bg3,#09224a);font-family:var(--sans,Barlow,sans-serif)}.ds-hk{display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:10px 12px;border:0;border-radius:0;color:#0a1f45;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--bg3,#09224a);transition:filter .2s}.ds-hk span{font-weight:600;font-size:15px}.ds-hk b{font:700 26px/1 var(--cond,'Barlow Condensed',sans-serif);font-variant-numeric:tabular-nums}.ds-hk.hell{color:#fff}.ds-hk:hover{filter:brightness(1.07) saturate(1.05)}.ds-hk.an{box-shadow:inset 0 0 0 3px var(--sonne,#ffd23f),inset 0 0 0 4.5px var(--bg3,#09224a)}.ds-hk:focus-visible{outline:2px solid var(--sonne,#ffd23f);outline-offset:-4px}"
+      "refersTo": "heat-tile",
+      "description": "Temperature-map tiles: fill interpolated on the scale, text chosen by contrast, H ring over the warmest.",
+      "html": "<div class=\"ds-hm\"><div class=\"ds-k\" style=\"background:#ee9440\">Technologie<b>+2,01 %</b><svg viewBox=\"0 0 120 100\"><g fill=\"none\" stroke=\"#07111f\" stroke-opacity=\".42\"><ellipse cx=\"86\" cy=\"30\" rx=\"18\" ry=\"14\"/><ellipse cx=\"86\" cy=\"30\" rx=\"36\" ry=\"28\"/></g><text x=\"86\" y=\"36\" text-anchor=\"middle\" fill=\"#07111f\" font-family=\"Newsreader,Georgia,serif\" font-size=\"19\">H</text></svg></div><div class=\"ds-k hell\" style=\"background:#2f5f94\">Gesundheit<b>&minus;0,21 %</b></div><div class=\"ds-k\" style=\"background:#6ea4d8\">Finanzen<b>&minus;1,27 %</b></div></div>",
+      "css": ".ds-hm{display:grid;grid-template-columns:1.4fr 1fr 1fr;height:180px;background:#050c17;border-radius:12px;overflow:hidden}.ds-k{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;color:#07111f;border-radius:6px;box-shadow:inset 0 0 0 2px #0b1828;font:500 14px \"IBM Plex Sans\",Arial,sans-serif;cursor:pointer;transition:filter .25s}.ds-k.hell{color:#f2efe8}.ds-k b{font:600 30px/1 \"IBM Plex Sans Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.ds-k svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ds-k:hover{filter:brightness(1.12)}.ds-k:first-child{box-shadow:inset 0 0 0 2px #0b1828,inset 0 0 0 3.5px #f3c34f}"
+    },
+    {
+      "name": "Weather Headline",
+      "kind": "custom",
+      "refersTo": "weather-word",
+      "description": "The day in one serif word, a lead sentence and signed condensed figures.",
+      "html": "<div class=\"ds-lage\"><h1>Wechselhaft</h1><p>Gewinner und Verlierer halten sich heute fast die Waage.</p><dl><div><dd>51 %</dd><dt>im Plus</dt></div><div><dd class=\"up\">+0,19 %</dd><dt>im Schnitt</dt></div></dl></div>",
+      "css": ".ds-lage{background:#07111f;color:#f2efe8;padding:16px}.ds-lage h1{margin:0;font:300 72px/.9 Newsreader,Georgia,serif;letter-spacing:-.03em}.ds-lage p{margin:10px 0 14px;font:400 18px/1.45 \"IBM Plex Sans\",Arial,sans-serif;color:#b9c2ce;max-width:36ch}.ds-lage dl{display:flex;gap:34px;margin:0}.ds-lage div{display:flex;flex-direction:column-reverse}.ds-lage dt{font:400 12.5px \"IBM Plex Sans\",Arial,sans-serif;color:#8593a6}.ds-lage dd{margin:0;font:600 36px/1 \"IBM Plex Sans Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-lage .up{color:#efa463}"
+    },
+    {
+      "name": "Hairline Story List",
+      "kind": "card",
+      "refersTo": "story-title",
+      "description": "Erklärungen as a newspaper column: open rows, serif headline, signed change, hairline below.",
+      "html": "<div class=\"ds-liste\"><article><h3>Bericht über schwächere Umsätze trifft Chip-Entwickler</h3><span class=\"down\">&minus;10,21 %</span><p>Arm Holdings · 4.12.2026</p></article><article><h3>Sorgen und schwacher Arbeitsmarkt</h3><span class=\"down\">&minus;9,50 %</span><p>Oracle · 4.12.2026</p></article></div>",
+      "css": ".ds-liste{background:#07111f;border-top:1px solid #24374f}.ds-liste article{padding:22px 0;border-bottom:1px solid #ffffff0f}.ds-liste h3{margin:0 0 6px;font:400 26px/1.1 Newsreader,Georgia,serif;letter-spacing:-.012em;color:#f2efe8}.ds-liste span{font:600 15px \"IBM Plex Sans Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-liste .down{color:#82b6e6}.ds-liste p{margin:6px 0 0;font:400 13px \"IBM Plex Sans\",Arial,sans-serif;color:#8593a6}"
+    },
+    {
+      "name": "Sparplan Lead Figure",
+      "kind": "custom",
+      "refersTo": "figure-lead",
+      "description": "One sentence, one large condensed result, secondary figures in a hairline row.",
+      "html": "<div class=\"ds-sp\"><p>Wer ab Januar 2015 jeden Monat 100 € in <b>MSCI World</b> gesteckt hat, hätte heute</p><div class=\"g\">32.376 €</div><dl><div><dt>Eingezahlt</dt><dd>14.400 €</dd></div><div><dt>Rendite pro Jahr</dt><dd class=\"up\">+12,99 %</dd></div></dl></div>",
+      "css": ".ds-sp{background:#07111f;color:#f2efe8;padding:16px}.ds-sp p{margin:0;font:400 17px/1.5 \"IBM Plex Sans\",Arial,sans-serif;color:#b9c2ce;max-width:60ch}.ds-sp p b{color:#f2efe8;font-weight:500}.ds-sp .g{font:600 64px/1 \"IBM Plex Sans Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 16px}.ds-sp dl{display:flex;gap:40px;margin:0;padding-top:12px;border-top:1px solid #ffffff0f}.ds-sp dt{font:400 12.5px \"IBM Plex Sans\",Arial,sans-serif;color:#8593a6}.ds-sp dd{margin:2px 0 0;font:600 20px \"IBM Plex Sans Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-sp .up{color:#efa463}"
     }
   ],
   "narrative": {
-    "northStar": "The Evening Weather Map",
-    "overview": "Märkte reads the market the way a television weather segment reads the sky. The whole surface is a night-blue map ground; price movement is shown as temperature, not as a ticker of green and red numbers. Rising groups glow warm (amber to burnt orange), falling groups cool to ice blue, and the one sun yellow marks the day's weather and whatever the visitor has selected. Type behaves like a broadcast graphic: condensed, bold, often uppercase, with every figure set in tabular numerals so columns of percentages line up like a forecast board.\n\nDensity is moderate. The first screen is a working tool (weather sentence, temperature map, ranking boards), deeper views are tables, cards and calculators on the same flat panels. Depth comes from stepping between four shades of night blue and from fine isobar-blue hairlines, never from decorative gradients or heavy shadows. Motion is small and meteorological: a slowly turning sun, a drifting cloud, falling rain, a ticker band, and panels that slide in; all of it stops under reduced motion.",
+    "northStar": "The Night Weather Map",
+    "overview": "**Creative North Star: \"The Night Weather Map\"**\n\nMärkte reads the market the way a late-evening forecast reads the sky. The ground is a near-black night blue; on it sit one large word for the day's condition (Heiter, Wechselhaft, Stürmisch) set in a light editorial serif, and a temperature map where every sector or country is a tile warmed toward orange or cooled toward ice blue by its average move. Thin isobar lines and closed rings marked H and T sit over the map like pressure systems. Everything else, the rankings, explanations, dates and calculators, recedes into hairline-ruled lists so the weather stays the first read.\n\nThe voice is a calm newspaper at night, not a trading terminal. Newsreader carries the moments a person should pause on (the weather word, page titles, story headlines, a company name and its price); IBM Plex Sans carries reading and operation; every number is IBM Plex Sans Condensed 600 with tabular figures so columns of percentages line up without effort. Colour is spent on meaning: warm and cold for direction, sun yellow for the weather and for whatever the visitor has chosen. Density is medium: generous at the top of each view, compact in tables and lists.\n\nThis system replaced a first Barlow and #0b2a5b chart-blue version that read as cheaper than its predecessor (05.12.2026). The night ground, serif headlines and hairline lists are the correction; do not drift back toward bright panel blue, condensed all-caps headings or pill-filled navigation.",
     "keyCharacteristics": [
-      "Night-blue map ground with four tonal steps and isobar-blue hairlines.",
-      "Warm means up, cold means down; a seven-step temperature scale carries the heatmap.",
-      "Sun yellow is the single accent for weather, selection and the primary action.",
-      "Barlow Condensed for headings and figures, Barlow for reading; numbers always tabular.",
-      "Pill-shaped controls, flat colour fields, soft-cornered panels."
+      "Night-sky ground with a faint radial sky glow, flat hairline-bordered surfaces on top.",
+      "One serif weather word per day as the hero; the temperature map as the signature.",
+      "A seven-step temperature scale symmetric around a dark neutral zero, mapped with a power curve.",
+      "All figures condensed, tabular, weight 600; plus and minus always carry a sign, never colour alone.",
+      "Editorial lists separated by 1px hairlines instead of card grids.",
+      "Sun yellow as a scarce signal: weather, selection, primary action."
     ],
     "rules": [
       {
-        "name": "The Weather Not Traffic-Light Rule",
-        "body": "Gains are warm orange and losses are ice blue. Green and red never encode direction, and every change also carries its sign (+/−), so colour is never the only signal.",
+        "name": "The Scarce Sun Rule",
+        "body": "Sun yellow marks the weather, the visitor's current choice and the one primary action in view. If yellow appears on something that is neither weather, selected, nor the main button, it is wrong.",
         "section": "colors"
       },
       {
-        "name": "The One Sun Rule",
-        "body": "Sun yellow marks the weather, the current selection, focus and the single primary action in a view. It is never a decorative fill, a heading colour or a temperature.",
+        "name": "The Sign-First Rule",
+        "body": "Direction is carried by the sign (+ / −, typographic minus) and only reinforced by Warm Front or Cold Front. Never show a change in colour without its sign.",
         "section": "colors"
       },
       {
-        "name": "The Forecast Board Rule",
-        "body": "Every number that can sit next to another number uses tabular figures and does not wrap. Percentages, prices and counts must line up in columns.",
+        "name": "The Computed Temperature Rule",
+        "body": "Heat tiles take their fill from the interpolated scale and their text colour from the contrast test. No hand-picked tile colours, no fixed \"white text on every tile\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Figure Rule",
+        "body": "Every number on the site, from a 13px tile value to the 72px Sparplan result, is IBM Plex Sans Condensed 600 with tabular figures. The drawer price is the single exception and is still lining and tabular.",
         "section": "typography"
       },
       {
-        "name": "The Condensed Is For Headings And Figures Rule",
-        "body": "Barlow Condensed sets headings, figures and the weather sentence; it never sets running explanatory text.",
+        "name": "The Quiet Serif Rule",
+        "body": "Newsreader runs at 300 or 400, sentence case, slightly negative tracking. Bold or upper-case serif headings belong to the replaced world.",
         "section": "typography"
       },
       {
-        "name": "The Flat Map Rule",
-        "body": "Panels, cards, tiles and buttons sit flat on the map. A shadow means \"this layer floats above the page\" and nothing else.",
+        "name": "The Flat Night Rule",
+        "body": "Panels and lists are flat. A shadow means the element floats over the page (drawer, popover, toast); nothing resting in the layout gets one.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** encode up as warm (Warm Front, temp-warm steps) and down as cold (Cold Front, temp-cold steps), and always print the sign.",
-      "**Do** keep Sun for weather, selection, focus and the one primary action per view.",
-      "**Do** set every comparable figure in tabular numerals with no wrapping.",
-      "**Do** build surfaces by stepping Night Chart, Chart Panel and Chart Deep with an Isobar hairline instead of adding shadows.",
-      "**Do** make every control a pill of at least 40px height (44px for primary actions and inputs).",
-      "**Do** stop the ticker, weather animation and panel slides under prefers-reduced-motion."
+      "Do set every number in IBM Plex Sans Condensed 600 with tabular figures, and give every change a sign (+ / −).",
+      "Do colour heat tiles by the interpolated seven-stop scale with the 0.55 power curve, and choose tile text (and isobar ink) by contrast per tile.",
+      "Do separate editorial and sequential content (Erklärungen, Termine, facts, performance, rankings, tables) with 1px hairlines (#ffffff0f) and open rows.",
+      "Do keep sun yellow to the weather, the current selection (nav underline, selected tile, checked box, sorted column, set star, focus, the visitor's Sparplan line) and the primary button.",
+      "Do use Newsreader at 300/400 in sentence case for the weather word, page titles, panel and story titles, and the drawer name and price.",
+      "Do end every view with the source, delay and \"Keine Anlageberatung\" footnote.",
+      "Do stop the ticker, weather icon motion and panel entrances under prefers-reduced-motion."
     ],
     "donts": [
-      "**Don't** use green and red to show gains and losses.",
-      "**Don't** use gradients as decoration; the only gradients are data encodings (the temperature scale bar, the fade under a price line) and the ticker's edge mask.",
-      "**Don't** put shadows on resting panels, cards or buttons.",
-      "**Don't** set running text in Barlow Condensed or in uppercase.",
-      "**Don't** introduce a second saturated accent beside Sun and the two temperature fronts; series colours in the comparison chart are the only exception."
+      "Don't lay out editorial lists as card grids; Erklärungen are a newspaper column, Termine an agenda.",
+      "Don't use gradients as decoration on panels, buttons, tiles or text. The only gradients are the faint sky glow behind the page, the temperature legend bar and area fills under a chart line.",
+      "Don't use yellow for badges, tags, links, rank numbers or general emphasis.",
+      "Don't return to the replaced world: #0b2a5b panel blue, Barlow or Barlow Condensed, upper-case bold headings, pill-filled nav.",
+      "Don't put a small upper-case label above a headline as a kicker; labels name data columns and groups only.",
+      "Don't use Warm Front or Cold Front as comparison series colours, or a series colour to signal direction.",
+      "Don't add shadows to resting panels or list rows."
     ]
   }
 }
