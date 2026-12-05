@@ -1,1 +1,256 @@
-[]
+[
+ {
+  "s": "ARM",
+  "titel": "Bericht über schwächere OpenAI-Umsätze trifft Chip-Entwickler",
+  "text": "Laut einem Bericht liegt der Umsatz von OpenAI bei rund 50 Milliarden Dollar und damit fast 20 % unter dem eigenen Ziel. Das weckte Zweifel, ob die riesigen Ausgaben für KI-Rechenzentren so weitergehen. Arm verdient an Lizenzen für Chip-Baupläne, die auch in KI-Servern stecken, und gilt deshalb als direkter KI-Profiteur. Zusätzlich wurde bekannt, dass der Leerverkäufer Hunterbrook auf fallende Arm-Kurse wettet.",
+  "quellen": [
+   {
+    "t": "Why Arm Holdings Stock Was Falling Today",
+    "q": "Motley Fool",
+    "u": "https://www.fool.com/investing/2026/12/04/why-arm-holdings-stock-was-falling-today/"
+   },
+   {
+    "t": "Arm Holdings Stocks Tumble 9.85% as OpenAI Report Hits AI Chip Designers",
+    "q": "GuruFocus.com",
+    "u": "https://finance.yahoo.com/technology/ai/articles/arm-holdings-stocks-tumble-9-183452347.html"
+   },
+   {
+    "t": "Arm Sinks 9% as OpenAI’s Revenue Stalls Near $50 Billion, Nearly 20% Below Target",
+    "q": "TIKR",
+    "u": "https://www.tikr.com/blog/arm-sinks-9-as-openais-revenue-stalls-near-50-billion-nearly-20-below-target?ref=yahoofinance&tlnk=yf-261204-mwhp4hff"
+   },
+   {
+    "t": "Short Seller Hunterbrook Is Betting Against Arm Stock",
+    "q": "24/7 Wall St.",
+    "u": "https://247wallst.com/investing/2026/12/04/short-seller-hunterbrook-is-betting-against-arm-stock/"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -10.21
+ },
+ {
+  "s": "ORCL",
+  "titel": "OpenAI-Sorgen und schwacher Arbeitsmarkt",
+  "text": "Oracle baut für OpenAI große Rechenzentren und hängt damit stark an diesem einen Kunden. Der Bericht, dass OpenAI sein Umsatzziel deutlich verfehlt, ließ Anleger an diesen Aufträgen zweifeln. Am selben Tag meldeten die USA 6.000 Stellen weniger im November, was Technologiewerte zusätzlich belastete.",
+  "quellen": [
+   {
+    "t": "OpenAI's miss exposes the AI trade's concentration problem",
+    "q": "Yahoo Finance Video",
+    "u": "https://finance.yahoo.com/video/openais-miss-exposes-the-ai-trades-concentration-problem-221148274.html"
+   },
+   {
+    "t": "Friday rundown: Weak jobs report and tech sector getting hit",
+    "q": "Yahoo Finance Video",
+    "u": "https://finance.yahoo.com/video/friday-rundown-weak-jobs-report-and-tech-sector-getting-hit-152252543.html"
+   },
+   {
+    "t": "The US lost 6,000 jobs in November: The Fed will hike anyway",
+    "q": "Yahoo Finance Video",
+    "u": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html"
+   },
+   {
+    "t": "‘Priced for Trouble,’ Says Investor About Oracle Stock",
+    "q": "TipRanks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/priced-trouble-says-investor-oracle-224020118.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -9.5
+ },
+ {
+  "s": "COHR",
+  "titel": "KI-Zulieferer unter Druck nach OpenAI-Bericht",
+  "text": "Coherent stellt optische Bauteile für die Datenverbindungen in KI-Rechenzentren her. Nach dem Bericht über die verfehlten OpenAI-Umsatzziele fielen viele dieser Zulieferer, auch Astera Labs verlor rund 7 %. Die Aktie war seit den letzten Quartalszahlen um fast 60 % gestiegen, entsprechend schnell wurden Gewinne mitgenommen.",
+  "quellen": [
+   {
+    "t": "Nvidia, Microsoft, Oracle, CoreWeave, Anthropic, and More Stocks That Explain Today’s Market",
+    "q": "Barrons.com",
+    "u": "https://www.barrons.com/articles/stock-movers-33adc248?siteid=yhoof2&yptr=yahoo"
+   },
+   {
+    "t": "Coherent Sinks 7%, Astera Labs Down 7% as OpenAI Revenue Shortfall Report Hits AI Optics",
+    "q": "TIKR",
+    "u": "https://www.tikr.com/blog/coherent-sinks-7-astera-labs-down-7-as-openai-revenue-shortfall-report-hits-ai-optics?ref=yahoofinance&tlnk=yf-261204-mq5p268p"
+   },
+   {
+    "t": "Coherent (COHR) Up 59.1% Since Last Earnings Report: Can It Continue?",
+    "q": "Zacks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/coherent-cohr-59-1-since-153031255.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -9.55
+ },
+ {
+  "s": "MPWR",
+  "titel": "Chipwerte breit im Minus",
+  "text": "Monolithic Power liefert Stromversorgungs-Chips, unter anderem für KI-Server. Wie fast alle Chipwerte fiel die Aktie, nachdem der Bericht über schwächere OpenAI-Umsätze die Sorge vor sinkenden KI-Investitionen schürte. Eine eigene Firmenmeldung gab es nicht.",
+  "quellen": [
+   {
+    "t": "Intel Sinks 6% as Report That OpenAI Missed Its Revenue Target Hits AI Chip Stocks",
+    "q": "TIKR",
+    "u": "https://www.tikr.com/blog/intel-sinks-6-as-report-that-openai-missed-its-revenue-target-hits-ai-chip-stocks?ref=yahoofinance&tlnk=yf-261204-9m6c98hx"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -8.2
+ },
+ {
+  "s": "MSTR",
+  "titel": "Bitcoin auf tiefstem Stand seit über 2 Jahren",
+  "text": "Strategy besitzt rund 852.500 Bitcoin, der Aktienkurs folgt deshalb vor allem dem Bitcoin-Preis. Bitcoin fiel unter 42.000 Dollar, den tiefsten Stand seit 28 Monaten. Auslöser war die Sorge, dass künftige Quantencomputer die Verschlüsselung von Bitcoin knacken könnten. Firmenchef Michael Saylor hält diese Gefahr für unbegründet, der Bitcoin-Bestand liegt aber inzwischen rund 23 Milliarden Dollar unter dem Kaufpreis.",
+  "quellen": [
+   {
+    "t": "Bitcoin crashes below $42,000 as quantum stocks' big week runs into an OpenAI rumor",
+    "q": "Yahoo Finance",
+    "u": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
+   },
+   {
+    "t": "Bitcoin's Perfect Storm Jolts Strategy Out Of Digital Credit Fantasy",
+    "q": "Investor's Business Daily",
+    "u": "https://www.investors.com/news/mstr-stock-bitcoin-crash-jolts-strategy-digital-credit-fantasy/?src=A00220&yptr=yahoo"
+   },
+   {
+    "t": "Michael Saylor brushes off bitcoin quantum panic as Strategy's 852,500-token portfolio sinks $23 billion underwater",
+    "q": "Moneywise",
+    "u": "https://finance.yahoo.com/markets/crypto/articles/michael-saylor-brushes-off-bitcoin-000000669.html"
+   },
+   {
+    "t": "Strategy Sinks 9% as Bitcoin Hits 28-Month Low on Quantum Fears: Saylor Says There’s “No Credible Quantum Computer”",
+    "q": "TIKR",
+    "u": "https://www.tikr.com/blog/strategy-sinks-9-as-bitcoin-hits-28-month-low-on-quantum-fears-saylor-says-theres-no-credible-quantum-computer?ref=yahoofinance&tlnk=yf-261204-9gp2mqp9"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -9.28
+ },
+ {
+  "s": "VBTC.DE",
+  "titel": "Bitcoin fällt auf 28-Monats-Tief",
+  "text": "Dieses Papier bildet direkt den Bitcoin-Preis ab. Bitcoin fiel unter 42.000 Dollar, weil Anleger fürchten, dass Quantencomputer eines Tages die Verschlüsselung knacken könnten, und weil die Stimmung bei Technologiewerten insgesamt schlecht war. Das Bitwise-ETC (BTCE) fiel aus demselben Grund fast genauso stark.",
+  "quellen": [
+   {
+    "t": "Bitcoin crashes below $42,000 as quantum stocks' big week runs into an OpenAI rumor",
+    "q": "Yahoo Finance",
+    "u": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
+   },
+   {
+    "t": "Bitcoin On Pace For Historically Bad Month Amid Quantum Threats, AI Softness",
+    "q": "Investor's Business Daily",
+    "u": "https://www.investors.com/news/bitcoin-on-pace-for-historically-bad-month-amid-quantum-threats-ai-softness/?src=A00220&yptr=yahoo"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -6.06
+ },
+ {
+  "s": "VVSM.DE",
+  "titel": "Halbleiter-ETF folgt Nvidia & Co. nach unten",
+  "text": "Der ETF steckt in den großen Chipherstellern, allen voran Nvidia. Nvidia verlor über 7 %, nachdem der Bericht über das verfehlte Umsatzziel von OpenAI Zweifel an den KI-Ausgaben weckte. Die Technologiebörse Nasdaq fiel um 586 Punkte. Bei einem Themen-ETF wie diesem fallen solche Tage deutlich stärker aus als bei einem breiten Welt-ETF.",
+  "quellen": [
+   {
+    "t": "Nvidia Stock (NVDA) Dives over 7% Despite Praise from Goldman Sachs",
+    "q": "TipRanks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-nvda-dives-over-225209736.html"
+   },
+   {
+    "t": "Nasdaq Drops 586 Points as OpenAI Sinks Tech Stocks: Stock Market Today",
+    "q": "Kiplinger",
+    "u": "https://www.kiplinger.com/investing/stocks/nasdaq-drops-586-points-as-openai-sinks-tech-stocks-stock-market-today"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": -6.07
+ },
+ {
+  "s": "FTNT",
+  "titel": "Cybersecurity-Werte gefragt",
+  "text": "Fortinet verkauft Firewalls und Sicherheitssoftware für Unternehmen. Der Konkurrent SentinelOne legte starke Zahlen vor und hob seine Prognose an (+14 %), das zog die ganze Branche mit. Dazu kam eine positive Analysteneinschätzung, dass Fortinet 2027 mit mehr Aufträgen rechnen kann.",
+  "quellen": [
+   {
+    "t": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
+    "q": "Barrons.com",
+    "u": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?siteid=yhoof2&yptr=yahoo"
+   },
+   {
+    "t": "Why Cybersecurity Stocks Surged Thursday, and Why the Premium May Be Worth It",
+    "q": "Motley Fool",
+    "u": "https://www.fool.com/investing/2026/12/04/why-cybersecurity-stocks-surged-thursday-and-why-the-premium-may-be-worth-it/"
+   },
+   {
+    "t": "SentinelOne Soars 14% on Beat-and-Raise Quarter: CEO Sees AI Agents as a “Crystallizing Moment”",
+    "q": "TIKR",
+    "u": "https://www.tikr.com/blog/sentinelone-soars-14-on-beat-and-raise-quarter-ceo-sees-ai-agents-as-a-crystallizing-moment?ref=yahoofinance&tlnk=yf-261204-j5mf52c6"
+   },
+   {
+    "t": "Cybersecurity Stocks Surge: What's Driving the Positivity?",
+    "q": "Zacks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/cybersecurity-stocks-surge-whats-driving-151500004.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": 8.32
+ },
+ {
+  "s": "AKAM",
+  "titel": "Sicherheits-Geschäft profitiert von Verschlüsselungs-Sorgen",
+  "text": "Akamai betreibt ein weltweites Netz, das Websites schneller und sicherer macht. Die aktuelle Sorge um Quantencomputer und Verschlüsselung (siehe Bitcoin) lenkte den Blick auf Anbieter von Sicherheitstechnik. Barron's verwies zudem auf eine Zusammenarbeit mit dem KI-Unternehmen Anthropic und ein neues KI-Sicherheitsprodukt.",
+  "quellen": [
+   {
+    "t": "Akamai’s Anthropic Deal Made It an AI Stock, Encryption Panic Made It a Buy",
+    "q": "Barrons.com",
+    "u": "https://www.barrons.com/articles/akamai-stock-anthropic-ai-encryption-c43b46cd?siteid=yhoof2&yptr=yahoo"
+   },
+   {
+    "t": "Akamai (AKAM) Stock May Be 14% Undervalued On New AI Security Launch",
+    "q": "Simply Wall St.",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/akamai-akam-stock-may-14-111650501.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": 7.23
+ },
+ {
+  "s": "COO",
+  "titel": "Quartalszahlen besser als erwartet",
+  "text": "Cooper stellt Kontaktlinsen und Produkte für Frauengesundheit her. Umsatz und Gewinn im vierten Quartal lagen über den Erwartungen der Analysten.",
+  "quellen": [
+   {
+    "t": "COO Q4 Earnings & Revenues Surpass Estimates, Stock Gains",
+    "q": "Zacks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/coo-q4-earnings-revenues-surpass-154900023.html"
+   },
+   {
+    "t": "Cooper Companies Q4 Earnings Call Highlights",
+    "q": "MarketBeat",
+    "u": "https://www.marketbeat.com/instant-alerts/transcript-cooper-companies-q4-earnings-call-highlights-2026-12-03/?utm_source=yahoofinance&utm_medium=yahoofinance"
+   },
+   {
+    "t": "The Cooper Companies Inc (COO) (Q4 2026) Earnings Call Highlights: Solid Q4 Beat, $50 Million ...",
+    "q": "GuruFocus.com",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/cooper-companies-inc-coo-q4-002025568.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": 5.71
+ },
+ {
+  "s": "ULTA",
+  "titel": "Gute Zahlen trotz schwacher Börse",
+  "text": "Ulta ist die größte Kosmetik-Kette der USA. Die Quartalszahlen fielen besser aus als erwartet, deshalb stieg die Aktie, obwohl der Gesamtmarkt fiel.",
+  "quellen": [
+   {
+    "t": "Ulta Beauty earnings analysis: questions answered and next catalysts",
+    "q": "Investing.com",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/ulta-beauty-earnings-analysis-questions-204247157.html"
+   },
+   {
+    "t": "Ulta Stock Earnings Beat Has The Bull Case Changed?",
+    "q": "Simply Wall St.",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/ulta-stock-earnings-beat-bull-201052067.html"
+   }
+  ],
+  "datum": "2026-12-04",
+  "d": 5.78
+ }
+]

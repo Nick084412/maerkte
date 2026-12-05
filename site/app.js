@@ -200,7 +200,7 @@ async function detail(s) {
     <div class="d-preis"><b>${preis(w.p, w.c)}</b><span class="pill ${kl(w.d)}">${pc(w.d)} heute</span><span class="stand">Stand ${datumDE(w.dt)}</span></div>
     ${steckbrief(s, u)}
     <div class="perf">${['d', 'w', 'm', 'y', 'j'].map(k => `<div><span>${ZR[k]}</span><b class="${kl(w[k])}">${pc(w[k])}</b></div>`).join('')}</div>
-    <div class="seg klein" id="d-zr"><button data-t="22">1 M</button><button data-t="66">3 M</button><button data-t="130">6 M</button><button data-t="0" class="an">1 Jahr</button></div>
+    <div class="seg klein" id="d-zr"><button data-t="22">1 M</button><button data-t="66">3 M</button><button data-t="130">6 M</button><button data-t="0" class="an">1 Jahr</button><button data-t="-5">5 J</button><button data-t="-10">10 J</button><button data-t="-15">15 J</button><button data-t="-20">20 J</button><button data-t="-99">Max</button></div>
     <div class="fig"><svg id="d-fig" role="img" aria-label="Kursverlauf"></svg></div>
     <div class="d-akt"><button class="knopf${istWatch(s) ? ' aus' : ''}" data-stern="${esc(s)}">${istWatch(s) ? '★ Auf der Watchlist' : '☆ Zur Watchlist'}</button></div>
     <section class="d-sek"><h3>Warum bewegt sich ${esc(u.t === 'aktie' ? 'die Aktie' : 'der Wert')}?</h3>
@@ -213,6 +213,10 @@ async function detail(s) {
     </div></section>`;
   if (location.hash !== '#wert-' + s) history.replaceState(null, '', '#wert-' + s);
   zeichne(s, 0);
+  histLaden(s).then(h => {
+    const jahre = h ? (Date.now() - new Date(h.t[0])) / 3.156e10 : 0;
+    $$('#d-zr button').forEach(b => { const t = +b.dataset.t; if (t < 0) b.hidden = t === -99 ? jahre < 1.5 : jahre < -t - 0.5 });
+  });
   await verlaufLaden();
   zeichne(s, 0);
 }
@@ -234,14 +238,37 @@ function steckbrief(s, u) {
     ${u.t !== 'aktie' && (b.ter || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
     ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens ↗</a>` : ''}</section>`;
 }
+/* Lange Kursreihen (Wochenkurse seit Börsengang), werden je Wert erst beim Öffnen geladen */
+const HIST = {};
+function histLaden(s) {
+  if (!(s in HIST)) HIST[s] = json('daten/hist/' + encodeURIComponent(s) + '.json').catch(() => null);
+  return HIST[s];
+}
+const ZR_NAME = { 22: '1 Monat', 66: '3 Monate', 130: '6 Monate', 0: '1 Jahr', '-5': '5 Jahre', '-10': '10 Jahre', '-15': '15 Jahre', '-20': '20 Jahre', '-99': 'Seit Beginn' };
 let figRO;
 function zeichne(s, n) {
+  if (n < 0) {
+    const svg = $('#d-fig');
+    $$('#d-zr button').forEach(b => b.classList.toggle('an', +b.dataset.t === n));
+    histLaden(s).then(h => {
+      if (!h || $('#d-fig') !== svg) return;
+      let v = h.t.map((t, i) => [t, h.v[i]]);
+      const w = W(s); if (w?.p && w.dt > v[v.length - 1][0]) v.push([w.dt, w.p]);
+      if (n !== -99) { const ab = new Date(); ab.setFullYear(ab.getFullYear() + n); const g = ab.toISOString().slice(0, 10); v = v.filter(x => x[0] >= g) }
+      else if (v.length) ZR_NAME['-99'] = 'Seit ' + v[0][0].slice(0, 4);
+      zeichneReihe(s, n, v);
+    });
+    return;
+  }
+  zeichneReihe(s, n, null);
+}
+function zeichneReihe(s, n, reihe) {
   const svg = $('#d-fig'); if (!svg) return;
   const draw = () => {
     const Wd = svg.clientWidth, H = svg.clientHeight;
     if (!VERL) { svg.innerHTML = `<text x="${Wd / 2}" y="${H / 2}" text-anchor="middle" fill="var(--ink3)" font-size="14">Verlauf wird geladen …</text>`; return }
-    let v = (VERL.v[s] || []).map((x, i) => [VERL.tage[i], x]).filter(x => x[1] != null);
-    if (n) v = v.slice(-n);
+    let v = reihe || (VERL.v[s] || []).map((x, i) => [VERL.tage[i], x]).filter(x => x[1] != null);
+    if (!reihe && n) v = v.slice(-n);
     if (v.length < 2) { svg.innerHTML = `<text x="${Wd / 2}" y="${H / 2}" text-anchor="middle" fill="var(--ink3)" font-size="14">Kein Verlauf verfügbar</text>`; return }
     const ys = v.map(x => x[1]), mn = Math.min(...ys), mx = Math.max(...ys), r = (mx - mn) || 1, L = 8, R = Wd - 62, T = 12, B = H - 26;
     const X = i => L + i / (v.length - 1) * (R - L), Y = y => B - (y - mn) / r * (B - T);
@@ -252,6 +279,7 @@ function zeichne(s, n) {
     const dl = dt.map(i => `<text x="${X(i)}" y="${H - 6}" fill="var(--ink3)" font-size="12" text-anchor="${i === 0 ? 'start' : i === v.length - 1 ? 'end' : 'middle'}">${datumDE(v[i][0])}</text>`).join('');
     svg.innerHTML = `<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${ticks}
       <polygon points="${X(0)},${B} ${p} ${X(v.length - 1)},${B}" fill="url(#fl)"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>${dl}
+      <text x="${L + 2}" y="${T + 4}" fill="var(--ink2)" font-size="13">${esc(ZR_NAME[n] || '')}: <tspan fill="${col}" font-weight="600">${pc((ys[ys.length - 1] / ys[0] - 1) * 100)}</tspan></text>
       <line id="hl" y1="${T}" y2="${B}" stroke="var(--line2)" visibility="hidden"/><text id="ht" y="${T + 2}" fill="var(--ink)" font-size="13" visibility="hidden"></text>`;
     svg.onpointermove = ev => {
       const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(v.length - 1, Math.round((ev.clientX - b.left - L) / (R - L) * (v.length - 1))));
