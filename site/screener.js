@@ -18,7 +18,7 @@ const PRESETS = {
 let akt = 'analysten', F = { ...F0, ...PRESETS.analysten.f }, sortK = 'pot', mehrN = 30;
 
 function kzLaden() {
-  if (!kzP) kzP = window.MK.json('daten/kennzahlen.json').then(d => { KZ = d; medianen(); return d }).catch(() => null);
+  if (!kzP) kzP = Promise.all([window.MK.json('daten/kennzahlen.json'), window.MK.bereit]).then(([d]) => { KZ = d; medianen(); return d }).catch(() => null);
   return kzP;
 }
 function medianen() {

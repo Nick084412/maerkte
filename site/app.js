@@ -385,6 +385,6 @@ $('#browser-alarm').onclick = async () => {
 window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, detail, json, datumDE };
 window.addEventListener('hashchange', ansicht);
 ansicht();
-laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });
+window.MK.bereit = laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });
 setInterval(() => { if (!document.hidden) laden(false) }, 5 * 60 * 1000);
 }
