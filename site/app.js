@@ -238,11 +238,16 @@ function steckbrief(s, u) {
     ${u.t !== 'aktie' && (b.ter || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
     ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens ↗</a>` : ''}</section>`;
 }
-/* Lange Kursreihen (Wochenkurse seit Börsengang), werden je Wert erst beim Öffnen geladen */
+/* Lange Kursreihen (6 Jahre Wochen-, davor Monatskurse) in 16 Bündeln, Nummer wie bundle() in historie.py */
 const HIST = {};
 function histLaden(s) {
-  if (!(s in HIST)) HIST[s] = json('daten/hist/' + encodeURIComponent(s) + '.json').catch(() => null);
-  return HIST[s];
+  const n = [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 16;
+  if (!(n in HIST)) HIST[n] = json(`daten/hist/${n}.json`).catch(() => ({}));
+  return HIST[n].then(b => {
+    const h = b[s]; if (!h || !h.t.length) return null;
+    if (!h.d) h.d = h.t.map(x => new Date(x * 864e5).toISOString().slice(0, 10));
+    return { t: h.d, v: h.v };
+  });
 }
 const ZR_NAME = { 22: '1 Monat', 66: '3 Monate', 130: '6 Monate', 0: '1 Jahr', '-5': '5 Jahre', '-10': '10 Jahre', '-15': '15 Jahre', '-20': '20 Jahre', '-99': 'Seit Beginn' };
 let figRO;

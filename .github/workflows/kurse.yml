@@ -65,10 +65,10 @@ jobs:
         if: steps.zeit.outputs.los == 'ja'
         id: hist
         with:
-          path: site/daten/hist-aus
-          key: hist-${{ steps.tag.outputs.tag }}
+          path: site/daten/hist
+          key: hist16-${{ steps.tag.outputs.tag }}
       - name: Lange Kursreihen holen
-        if: false && steps.hist.outputs.cache-hit != 'true'
+        if: steps.zeit.outputs.los == 'ja' && steps.hist.outputs.cache-hit != 'true'
         run: python historie.py
       - name: Watchlist und Alarm-Stand sichern
         if: steps.zeit.outputs.los == 'ja'
