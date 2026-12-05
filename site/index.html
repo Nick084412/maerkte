@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#040a18">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="kopf">
@@ -75,7 +75,17 @@
       <li><b>Macht Gewinn:</b> keine Firma mit Verlusten.</li>
     </ol>
     <p class="sc-intro klein">Die Reihenfolge ergibt sich aus der Stärke der Signale: Wie viel günstiger als die Branche, wie hoch das Kursziel, wie einig die Analysten. Pluspunkte gibt es für ein PEG unter 1, einen Kurs unter Buchwert und über 3 % Dividende.</p>
-    <div class="seg" id="ub-region" role="group" aria-label="Region"><button data-r="" class="an">Alle</button><button data-r="Deutschland">Deutschland</button><button data-r="Europa">Europa</button><button data-r="USA">USA</button></div>
+    <div class="ub-filter" id="ub-filter">
+      <div class="seg" id="ub-region" role="group" aria-label="Region"><button data-r="" class="an">Alle</button><button data-r="Deutschland">Deutschland</button><button data-r="Europa">Europa</button><button data-r="USA">USA</button></div>
+      <div class="ub-felder">
+        <label>Kaufempfehlung<select data-ub="urteil"><option value="2.5">mind. „Kaufen“</option><option value="q80">ab 80 % „Kaufen“</option><option value="1.6">„Starkes Kaufen“</option></select></label>
+        <label>Erwarteter Anstieg<select data-ub="pot"><option value="15">ab 15 %</option><option value="25">ab 25 %</option><option value="40">ab 40 %</option><option value="60">ab 60 %</option></select></label>
+        <label>Branche<select data-ub="sektor"><option value="">alle</option></select></label>
+        <label>Sortieren nach<select data-ub="sort"><option value="pkt">Stärke der Signale</option><option value="pot">Erwarteter Anstieg</option><option value="urteil">Kaufempfehlung</option><option value="kgv">Günstigstes KGV zur Branche</option><option value="div">Dividende</option></select></label>
+        <label class="haken"><input type="checkbox" data-ub="div"> nur mit Dividende ab 3 %</label>
+        <label class="haken"><input type="checkbox" data-ub="wachs"> nur mit wachsendem Umsatz</label>
+      </div>
+    </div>
     <p class="stand" id="ub-zahl" style="margin:14px 0"></p>
     <div id="ub-liste" class="karten"></div>
     <button class="mehr" id="ub-mehr" hidden>Weitere anzeigen</button>
@@ -154,7 +164,7 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <footer class="fuss">Kurse über Yahoo Finance, bis zu 15 Minuten verzögert. Erklärungen von Claude auf Basis der verlinkten Quellen. Keine Anlageberatung.</footer>
-<script src="app.js?v=7"></script>
-<script src="screener.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="screener.js?v=8"></script>
 </body>
 </html>

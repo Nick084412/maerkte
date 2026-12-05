@@ -119,21 +119,68 @@ function warum(r) {
   return t.join(' ');
 }
 let ubRegion = '', ubN = 30;
+const UB0 = { urteil: '2.5', pot: '15', sektor: '', sort: 'pkt', div: false, wachs: false };
+let ubF = { ...UB0 };
+const UB_SORT = {
+  pkt: (a, b) => b.pkt - a.pkt,
+  pot: (a, b) => b.pot - a.pot,
+  urteil: (a, b) => a.k.rm - b.k.rm || (b.k.na || 0) - (a.k.na || 0),
+  kgv: (a, b) => a.rel - b.rel,
+  div: (a, b) => (b.k.div || 0) - (a.k.div || 0),
+};
+const kaufAnteil = k => { if (!k.rec) return null; const s = k.rec.reduce((x, y) => x + y, 0); return s ? (k.rec[0] + k.rec[1]) / s : null };
+function ubPasst(r) {
+  if (!UB_REGELN(r)) return false;
+  if (ubRegion && r.u.r !== ubRegion) return false;
+  if (r.pot < +ubF.pot) return false;
+  if (ubF.urteil === 'q80') { const q = kaufAnteil(r.k); if (q == null || q < 0.8) return false }
+  else if (r.k.rm > +ubF.urteil) return false;
+  if (ubF.sektor && r.se !== ubF.sektor) return false;
+  if (ubF.div && !(r.k.div >= 3)) return false;
+  if (ubF.wachs && !(r.k.wachs > 0)) return false;
+  return true;
+}
 async function unterbewertet() {
   const box = $('#ub-liste'); if (!box) return;
   if (!KZ) { box.innerHTML = '<div class="leer">Kennzahlen werden geladen …</div>'; await kzLaden(); if (!KZ) { box.innerHTML = '<div class="leer">Die Kennzahlen konnten nicht geladen werden. Bitte später neu laden.</div>'; return } }
   $('#ub-stand').textContent = `Stand ${window.MK.datumDE(KZ.stand)} · täglich neu berechnet`;
   $$('#ub-region button').forEach(b => b.classList.toggle('an', b.dataset.r === ubRegion));
-  const liste = Object.keys(KZ.werte).map(info).filter(r => r && UB_REGELN(r) && (!ubRegion || r.u.r === ubRegion))
-    .map(r => (r.pkt = punkte(r), r)).sort((a, b) => b.pkt - a.pkt);
-  $('#ub-zahl').textContent = `${liste.length} Aktien erfüllen alle Regeln${ubRegion ? ' (' + ubRegion + ')' : ''}, sortiert nach Stärke der Signale`;
-  box.innerHTML = liste.length ? liste.slice(0, ubN).map((r, i) => karteSc(r, i + 1)).join('') : '<div class="leer">Heute erfüllt keine Aktie aus dieser Region alle Regeln.</div>';
+  const sel = $('#ub-filter select[data-ub="sektor"]');
+  if (sel && sel.options.length < 2) sel.innerHTML = '<option value="">alle</option>' + Object.keys(MED).sort().map(x => `<option>${esc(x)}</option>`).join('');
+  $$('#ub-filter [data-ub]').forEach(x => { const v = ubF[x.dataset.ub]; if (x.type === 'checkbox') x.checked = !!v; else x.value = v });
+  const basis = Object.keys(KZ.werte).map(info).filter(r => r && UB_REGELN(r));
+  const liste = basis.filter(ubPasst).map(r => (r.pkt = punkte(r), r)).sort(UB_SORT[ubF.sort] || UB_SORT.pkt);
+  const geaendert = JSON.stringify(ubF) !== JSON.stringify(UB0) || ubRegion;
+  $('#ub-zahl').innerHTML = `${liste.length} Aktien${geaendert ? ` (von ${basis.length})` : ''} erfüllen alle Regeln${ubRegion ? ' · ' + esc(ubRegion) : ''}${geaendert ? ' · <button type="button" class="link" id="ub-reset">Filter zurücksetzen</button>' : ''}`;
+  box.innerHTML = liste.length ? liste.slice(0, ubN).map((r, i) => karteSc(r, i + 1)).join('') : '<div class="leer">Keine Aktie erfüllt alle Filter. Lockere einen Filter, z. B. den erwarteten Anstieg.</div>';
   $('#ub-mehr').hidden = liste.length <= ubN;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#ub-region button'); if (b) { ubRegion = b.dataset.r; ubN = 30; return unterbewertet() }
   if (e.target.closest('#ub-mehr')) { ubN += 30; return unterbewertet() }
+  if (e.target.closest('#ub-reset')) { ubF = { ...UB0 }; ubRegion = ''; ubN = 30; return unterbewertet() }
 });
+document.addEventListener('change', e => {
+  const f = e.target.closest('[data-ub]'); if (!f) return;
+  ubF[f.dataset.ub] = f.type === 'checkbox' ? f.checked : f.value; ubN = 30; unterbewertet();
+});
+
+/* ---------- Kurz-Bewertung für Listen (Top 5, Suche, Tabellen) ---------- */
+function kurzBew(s) {
+  if (!KZ) return '';
+  const r = info(s); if (!r) return '';
+  const k = r.k, t = [], tip = [];
+  if (k.rm != null && (k.na || 0) >= 3) { t.push(`<b class="${urteilKl(k.rm)}">${urteilName(k.rm)}</b>`); tip.push(`${k.na} Analysten: ${urteilName(k.rm)}`) }
+  if (r.pot != null) { t.push(`<span>Ziel <span class="${kl(r.pot)}">${pc(r.pot)}</span></span>`); tip.push(`Durchschnittliches Kursziel ${pc(r.pot)} vom Kurs`) }
+  if (r.rel != null) {
+    const [w, c] = r.rel <= 0.85 ? ['günstig', 'g'] : r.rel >= 1.25 ? ['teuer', 't'] : ['fair', 'f'];
+    t.push(`<i class="${c}">${w}</i>`); tip.push(`Erwartetes KGV ${nf(k.kgve, 1)}, Branche ${r.se} im Schnitt ${nf(r.med, 1)}`);
+  }
+  return t.length ? `<span class="bw" title="${esc(tip.join(' · '))}">${t.join('<span class="pkt">·</span>')}</span>` : '';
+}
+window.MK.kurzBew = kurzBew;
+window.MK.pot = s => KZ ? info(s)?.pot ?? null : null;
+kzLaden().then(() => window.MK.alles?.());
 window.MK.unterbewertet = unterbewertet;
 if (location.hash === '#unterbewertet') unterbewertet();
 

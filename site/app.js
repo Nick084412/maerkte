@@ -45,6 +45,7 @@ const W = s => K?.werte[s];
 const frisch = s => { const w = W(s); return w && (new Date(K.neueste) - new Date(w.dt)) / 864e5 <= 4 };
 const istWatch = s => watch.liste.some(e => e.s === s);
 const erkFuer = s => ERK.filter(e => e.s === s);
+const bw = s => UNI[s]?.t === 'aktie' ? (window.MK?.kurzBew?.(s) || '') : '';
 
 function spark(arr, cls) {
   const v = (arr || []).filter(x => x != null); if (v.length < 2) return '<svg class="spark"></svg>';
@@ -64,7 +65,7 @@ function movers(art) {
 function zeileMover(u, i) {
   const w = W(u.s), hatErk = erkFuer(u.s).length;
   return `<li class="mv" data-s="${esc(u.s)}" tabindex="0"><span class="rang">${i + 1}</span>
-    <span><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)}${hatErk ? ' · <span class="erk">erklärt</span>' : ''}</span></span>
+    <span><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)}${hatErk ? ' · <span class="erk">erklärt</span>' : ''}</span>${bw(u.s)}</span>
     ${spark(w.sp)}<span class="rechts"><span class="preis">${preis(w.p, w.c)}</span><span class="pill ${kl(w[zr])}">${pc(w[zr])}</span></span></li>`;
 }
 function start() {
@@ -112,13 +113,13 @@ function karte(e, ohneExtras) {
 /* ---------- Tabellen ---------- */
 function kopf(sortierbar) {
   const c = (k, t, cls = '') => `<th class="${cls}${sortierbar && alle.sort === k ? ' sort' : ''}" ${sortierbar ? `data-k="${k}"` : ''}>${t}${sortierbar && alle.sort === k ? (alle.ab ? ' ↓' : ' ↑') : ''}</th>`;
-  return `<thead><tr><th></th>${c('n', 'Name', 'l')}${c('p', 'Kurs')}${c('d', 'Heute')}${c('w', 'Woche', 'opt')}${c('m', 'Monat', 'opt2')}${c('y', 'Seit 1.1.', 'opt')}${c('j', '1 Jahr', 'opt')}</tr></thead>`;
+  return `<thead><tr><th></th>${c('n', 'Name', 'l')}${c('p', 'Kurs')}${c('d', 'Heute')}${c('w', 'Woche', 'opt')}${c('m', 'Monat', 'opt2')}${c('y', 'Seit 1.1.', 'opt')}${c('j', '1 Jahr', 'opt')}${c('pot', 'Kursziel', 'opt')}</tr></thead>`;
 }
 function zeile(u, extra = '') {
   const w = W(u.s) || {}, f = k => `<td class="n ${kl(w[k])}${k === 'w' || k === 'y' || k === 'j' ? ' opt' : ''}">${pc(w[k])}</td>`;
   return `<tr class="z" data-s="${esc(u.s)}"><td><button class="stern${istWatch(u.s) ? ' an' : ''}" data-stern="${esc(u.s)}" aria-label="Watchlist">${istWatch(u.s) ? '★' : '☆'}</button></td>
-    <td class="l nmz"><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)} · ${esc(u.s)}</span></td>
-    <td class="n">${preis(w.p, w.c)}</td>${f('d')}${f('w')}${f('m').replace('class="n ', 'class="n opt2 ')}${f('y')}${f('j')}${extra}</tr>`;
+    <td class="l nmz"><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)} · ${esc(u.s)}</span>${bw(u.s)}</td>
+    <td class="n">${preis(w.p, w.c)}</td>${f('d')}${f('w')}${f('m').replace('class="n ', 'class="n opt2 ')}${f('y')}${f('j')}<td class="n opt ${kl(window.MK?.pot?.(u.s))}" title="Abstand zum durchschnittlichen Kursziel der Analysten">${u.t === 'aktie' ? pc(window.MK?.pot?.(u.s)) : ''}</td>${extra}</tr>`;
 }
 function gefiltert() {
   const q = alle.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -127,7 +128,8 @@ function gefiltert() {
   const k = alle.sort, m = alle.ab ? -1 : 1;
   r.sort((a, b) => {
     if (k === 'n') return a.n.localeCompare(b.n, 'de') * -m;
-    const x = W(a.s)?.[k], y = W(b.s)?.[k];
+    const v = s => k === 'pot' ? window.MK?.pot?.(s) : W(s)?.[k];
+    const x = v(a.s), y = v(b.s);
     if (x == null || y == null) return (x == null) - (y == null);
     return (x - y) * m;
   });
@@ -311,7 +313,7 @@ function sucheTreffer() {
   const q = $('#sq').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const r = q.length ? LISTE.filter(u => q.every(t => (u.n + ' ' + u.s + ' ' + u.g).toLowerCase().includes(t))).slice(0, 12) : [];
   sAkt = 0;
-  $('#sl').innerHTML = r.map((u, i) => { const w = W(u.s) || {}; return `<li data-s="${esc(u.s)}" class="${i ? '' : 'an'}"><span><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)}</span></span><span class="pill ${kl(w.d)}">${pc(w.d)}</span></li>` }).join('');
+  $('#sl').innerHTML = r.map((u, i) => { const w = W(u.s) || {}; return `<li data-s="${esc(u.s)}" class="${i ? '' : 'an'}"><span><span class="nm">${esc(u.n)}</span><span class="sub">${esc(TYP[u.t])} · ${esc(u.g)}</span>${bw(u.s)}</span><span class="pill ${kl(w.d)}">${pc(w.d)}</span></li>` }).join('');
 }
 
 /* ---------- Ansichten ---------- */
@@ -382,7 +384,7 @@ $('#browser-alarm').onclick = async () => {
   try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Browser-Benachrichtigungen sind an, solange die Seite offen ist.' : 'Benachrichtigungen wurden nicht erlaubt.') }
   catch { toast('Dieser Browser unterstützt keine Benachrichtigungen.') }
 };
-window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, detail, json, datumDE };
+window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, detail, json, datumDE, alles };
 window.addEventListener('hashchange', ansicht);
 ansicht();
 window.MK.bereit = laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });
