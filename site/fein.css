@@ -1,47 +1,45 @@
-/* Märkte · Marktwetter, Feinschicht (wird nach style.css geladen)
-   Nachthimmel als Grund, Newsreader für die großen Momente, IBM Plex für Text,
-   IBM Plex Sans Condensed (gleich breite Ziffern) für alle Zahlen.
-   Temperaturskala symmetrisch um ein neutrales Null, warm endet in Orange, kalt in Eisblau. */
+/* Märkte · Banknote, Feinschicht (wird nach style.css geladen)
+   Kühles Papierweiß, jede Ansicht in der Farbe eines Euro-Scheins, feine Guilloche-Linien und
+   Mikroschrift in den Scheinfeldern, Hanken Grotesk für alles, Zahlen mit gleich breiten Ziffern. */
 :root{
-  --bg:#07111f;--bg2:#0b1828;--bg3:#050c17;--bg4:#122238;
-  --line:#16253a;--line2:#24374f;--haar:#ffffff0f;
-  --ink:#f2efe8;--ink2:#b9c2ce;--ink3:#8593a6;
-  --sonne:#f3c34f;--sonne2:#f7d47f;--sonnesoft:#f3c34f1a;
-  --up:#efa463;--upsoft:#efa4631a;--down:#82b6e6;--downsoft:#82b6e61a;
-  --t-3:#7fb3e6;--t-2:#3d78b8;--t-1:#27507e;--t0:#1f2d42;--t1:#94561c;--t2:#c26a24;--t3:#ee9440;
-  --serif:Newsreader,Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-  --cond:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",sans-serif;
-  --r:18px;
+  --bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--bg4:#e4e7e2;
+  --line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;
+  --ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;
+  --sonne:#2f6fa8;--sonne2:#24578a;--sonnesoft:#2f6fa81a;
+  --up:#2e7d4f;--upsoft:#2e7d4f1a;--down:#c2412f;--downsoft:#c2412f1a;
+  --t-3:#b23a2c;--t-2:#d27565;--t-1:#ecc3ba;--t0:#e3e6e1;--t1:#b9dcc4;--t2:#62a87d;--t3:#2e7d4f;
+  --serif:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --cond:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --r:14px;
 }
-body{font:15.5px/1.6 var(--sans);
-  background:radial-gradient(1100px 520px at 12% -8%,#173a6a40,transparent 70%),radial-gradient(900px 500px at 100% 0%,#3a2a1a26,transparent 70%),var(--bg) no-repeat;background-color:var(--bg)}
-::selection{background:var(--sonne);color:var(--bg)}
+body{font:15.5px/1.6 var(--sans);background:var(--bg)}
+::selection{background:var(--sonne);color:var(--on)}
 :where(a,button,input,select,summary,[tabindex]):focus-visible{outline-color:var(--sonne)}
-a{text-decoration-color:#ffffff38;text-underline-offset:3px;text-decoration-thickness:1px}
+a{text-decoration-color:#16202c40;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-color:currentColor}
 
-/* Überschriften: Newsreader */
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.04;text-transform:none;font-optical-sizing:auto}
+/* Überschriften: Hanken Grotesk, kräftig und eng */
+h1,h2,h3{font-family:var(--sans);font-weight:750;letter-spacing:-.028em;line-height:1.04;text-transform:none}
 h1{font-size:clamp(42px,5vw,68px)}
 h2{font-size:clamp(26px,2.4vw,32px);letter-spacing:-.008em}
 h3{font-size:24px}
 
-/* Zahlen: schmale Plex mit gleich breiten Ziffern */
+/* Zahlen mit gleich breiten Ziffern */
 .n,.pill,.preis,.lage-zahlen dd,.hm-k .w,.hm-k .z,.hm-detail b,.perf b,.fakten dd,.sp-neben dd,.sp-gross,.band-in,.zahl,.tm-tag,.mini-leg b,.rang,.platz{font-family:var(--cond);font-variant-numeric:tabular-nums}
 
 /* Kopf */
-.kopf{background:#07111fe6;border-bottom:1px solid var(--haar)}
+.kopf{background:#f6f7f4f2;border-bottom:1px solid var(--line)}
 .kopf-in{gap:28px;padding-top:12px;padding-bottom:12px}
-.marke{font:400 29px/1 var(--serif);text-transform:none;letter-spacing:-.015em;gap:9px}
+.marke{font:800 25px/1 var(--serif);text-transform:none;letter-spacing:-.03em;gap:10px}
 .marke svg{width:22px;height:22px}
 .nav{gap:4px}
 .nav a{border-radius:0;padding:10px 10px;font-size:14.5px;font-weight:400;color:var(--ink3);background:none!important;position:relative;text-decoration:none}
 .nav a:hover{color:var(--ink)}
 .nav a.an{color:var(--ink);background:none;font-weight:500}
 .nav a.an::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:var(--sonne)}
-.zahl:not(:empty),.nav a:not(.an) .zahl:not(:empty){background:var(--sonnesoft);color:var(--sonne2);font-weight:600}
-.suche-knopf{background:#ffffff08;border:1px solid var(--haar);color:var(--ink3);min-height:40px}
+.zahl:not(:empty),.nav a:not(.an) .zahl:not(:empty){background:var(--ink);color:var(--on);font-weight:600}
+.suche-knopf{background:var(--bg2);border:1px solid var(--haar);color:var(--ink3);min-height:40px}
 .suche-knopf:hover{border-color:var(--line2);color:var(--ink2)}
 .suche-knopf kbd{border-color:var(--line2);font-family:var(--sans)}
 .band{border-top:1px solid var(--haar)}
@@ -49,17 +47,17 @@ h3{font-size:24px}
 .band-in span b{font:500 11px var(--sans);letter-spacing:.09em;color:var(--ink3);text-transform:uppercase}
 
 /* Umschalter */
-.seg{background:#ffffff06;border:1px solid var(--haar)}
+.seg{background:var(--bg3);border:1px solid var(--line)}
 .seg button{color:var(--ink3);font-weight:400;min-height:36px;padding:6px 15px}
 .seg button:hover{color:var(--ink)}
-.seg button.an{background:var(--bg4);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line2)}
+.seg button.an{background:var(--ink);color:var(--on);font-weight:600;box-shadow:none}
 .seg.klein button{min-height:32px;padding:4px 12px;font-size:13.5px}
 
 /* Wetterlage */
 .lage{padding:clamp(4px,1vw,12px) 0 clamp(18px,2.2vw,26px);gap:8px 30px}
 .lage-symbol svg{width:clamp(64px,6.4vw,92px)}
 .lage-text{gap:10px 28px;grid-template-columns:minmax(0,1fr)}
-.lage-text h1{font-size:clamp(56px,6.4vw,96px);font-weight:300;line-height:.9;letter-spacing:-.03em}
+.lage-text h1{font-size:clamp(52px,6vw,92px);font-weight:800;line-height:.92;letter-spacing:-.04em}
 .lage-satz{font:400 clamp(17px,1.5vw,20px)/1.45 var(--sans);color:var(--ink2);max-width:36ch}
 .lage-text .stand{font-size:13px;color:var(--ink3);margin-top:4px}
 .lage-zahlen{gap:6px 34px}
@@ -68,7 +66,7 @@ h3{font-size:24px}
 
 /* Flächen: Haarlinien statt Rahmen */
 .wetterkarte,.board,.alarm-box,.wissen details,.sc-filter,.ub-filter,.vg-fig,.sp-form,.sc-erkl,.vg-chips li{background:var(--bg2);border:1px solid var(--haar)}
-.wetterkarte,.board,.alarm-box,.vg-fig,.sp-form{border-radius:var(--r)}
+.wetterkarte,.board,.alarm-box,.vg-fig,.sp-form{border-radius:var(--r);border-color:var(--line)}
 .wetterkarte{padding:22px 22px 18px}
 .wk-kopf h2,.board h2{font-size:28px}
 .wk-erkl{font-size:13.5px;margin:6px 0 16px}
@@ -76,10 +74,10 @@ h3{font-size:24px}
 
 /* Temperaturkarte */
 .hm{background:var(--bg3);border-radius:12px;padding:0}
-.hm-k{color:#07111f;box-shadow:inset 0 0 0 2px var(--bg2);border-radius:6px;padding:12px 14px;transition:filter .25s,box-shadow .25s}
-.hm-k.hell{color:var(--ink)}
-.hm-k:hover{filter:brightness(1.12)}
-.hm-k.an{box-shadow:inset 0 0 0 2px var(--bg2),inset 0 0 0 3.5px var(--sonne)}
+.hm-k{color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg2);border-radius:3px;padding:12px 14px;transition:filter .25s,box-shadow .25s}
+
+.hm-k:hover{filter:brightness(.95) saturate(1.1)}
+.hm-k.an{box-shadow:inset 0 0 0 2px var(--bg2),inset 0 0 0 4px var(--ink)}
 .hm-k .t{font-weight:500;font-size:14px;letter-spacing:-.005em;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
 .hm-k .w{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1;letter-spacing:-.01em}
 .hm-k .z{font-size:12px;opacity:.75;font-weight:500;white-space:nowrap}
@@ -87,11 +85,9 @@ h3{font-size:24px}
 .hm-k.ohne-z .z{display:none}.hm-k.schmal{padding:10px}.hm-k.schmal .t{font-size:12.5px}.hm-k.schmal .w{font-size:19px}
 .hm-k.eng{padding:8px}.hm-k.eng .t{font-size:11.5px}.hm-k.eng .w{font-size:15px;letter-spacing:-.02em}
 .hm-k.mini .t,.hm-k.mini .z{display:none}.hm-k.mini .w{font-size:13px}
-.hm-iso{mix-blend-mode:normal;opacity:1}
-.hm-druck{font:500 19px/1 var(--serif)}
 .skala{font-size:12px}
 .skala i{height:6px}
-.hm-rest button{color:#07111f;font-weight:500}.hm-rest button.hell{color:var(--ink)}
+.hm-rest button{color:var(--ink);font-weight:500}.hm-rest button.hell{color:var(--ink)}
 .hm-detail{border-top:1px solid var(--haar)}
 .hm-detail h3{font-size:30px;text-transform:none}
 .hm-detail h3 button{border-color:var(--haar);font-size:13px}
@@ -119,7 +115,7 @@ h3{font-size:24px}
 .karte .k-text{display:flex;flex-direction:column;gap:10px;min-width:0}
 #warum-start .karte .kopfz,#warum-alle .karte .kopfz{justify-content:flex-start;gap:4px 20px;flex-wrap:wrap}#warum-start .karte .kopfz h3,#warum-alle .karte .kopfz h3{flex:0 1 auto;min-width:0;overflow-wrap:break-word}.karte .kopfz .pill{margin-top:.35em}
 .karte .k-seite{display:flex;flex-direction:column;gap:10px;min-width:0}
-.karte h3{font:400 26px/1.1 var(--serif);letter-spacing:-.012em}
+.karte h3{font:700 26px/1.1 var(--serif);letter-spacing:-.012em}
 .karte p{max-width:66ch}
 #warum-start .karte:first-child h3,#warum-alle .karte:first-child h3{font-size:clamp(30px,3.2vw,42px);line-height:1.04}
 #warum-start .karte:first-child p,#warum-alle .karte:first-child p{font-size:17px;color:var(--ink)}
@@ -141,29 +137,29 @@ h3{font-size:24px}
 /* Tabellen */
 .tab th{font:500 11px var(--sans);letter-spacing:.1em;border-bottom:1px solid var(--line2)}
 .tab td{border-bottom:1px solid var(--haar)}
-.tab tr.z:hover td{background:#ffffff05}
+.tab tr.z:hover td{background:#16202c06}
 
 /* Knöpfe und Felder */
-input,select{background:#ffffff06;border:1px solid var(--line2)}
+input,select{background:var(--bg2);border:1px solid var(--line2)}
 select,.sc-felder select,.sc-kopf select,.ub-felder select{-webkit-appearance:none;appearance:none;padding-right:34px;
-  background:#ffffff06 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238593a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/11px 8px}
+  background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6770' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/11px 8px}
 select option{background:var(--bg2);color:var(--ink)}
-input[type=checkbox],.sc-felder label.haken input,.ub-felder label.haken input{-webkit-appearance:none;appearance:none;width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;border:1px solid var(--line2);border-radius:5px;background:#ffffff06;display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+input[type=checkbox],.sc-felder label.haken input,.ub-felder label.haken input{-webkit-appearance:none;appearance:none;width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;border:1px solid var(--line2);border-radius:5px;background:var(--bg2);display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
 input[type=checkbox]:hover{border-color:var(--ink3)}
 input[type=checkbox]:checked{background:var(--sonne);border-color:var(--sonne)}
-input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);transform:translateY(-1px) rotate(-45deg)}
+input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--on);border-bottom:2px solid var(--on);transform:translateY(-1px) rotate(-45deg)}
 .ub-filter .seg,.sc-filter .seg{background:none;border:0;padding:0}
-.knopf{font-weight:600;background:var(--sonne);color:var(--bg)}
-.knopf.aus{background:#ffffff06;border:1px solid var(--line2);color:var(--ink);font-weight:500}
-.kanal button{background:var(--sonne);color:var(--bg)}
-.mehr{background:#ffffff06;border:1px solid var(--line2);font-weight:500}
+.knopf{font-weight:600;background:var(--sonne);color:var(--on)}
+.knopf.aus{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font-weight:500}
+.kanal button{background:var(--sonne);color:var(--on)}
+.mehr{background:var(--bg2);border:1px solid var(--line2);font-weight:500}
 
 /* Detail */
-.detail-in{background:var(--bg);border-left:1px solid var(--haar)}
+.detail-in{background:var(--bg);border-left:1px solid var(--line)}
 #d-name{font-size:clamp(38px,5vw,56px)}
 .d-art{color:var(--ink3);font-weight:400}
-.d-preis b{font:400 clamp(38px,6vw,52px)/1 var(--serif);letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
-.d-sek h3{font:400 28px/1.1 var(--serif);text-transform:none}
+.d-preis b{font:700 clamp(38px,6vw,52px)/1 var(--serif);letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
+.d-sek h3{font:700 28px/1.1 var(--serif);text-transform:none}
 .perf{gap:0 20px}.perf div{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:8px 0 0}
 .perf b{font-weight:600}
 .fakten{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 20px;border-top:1px solid var(--haar)}
@@ -171,14 +167,14 @@ input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:
 .fakten dd{font-weight:500}
 
 /* Wissen */
-.wissen summary{font:400 24px/1.25 var(--serif)}
+.wissen summary{font:700 24px/1.25 var(--serif)}
 
 /* Termine: schlichte Agenda mit Haarlinien */
 .tm-erkl{color:var(--ink3);font-size:14px;margin:0 0 14px;max-width:80ch}
 .tm-erkl b{color:var(--ink2);font-weight:500}
 .tm-liste{gap:0;border-top:1px solid var(--line2)}
 .tm{background:none;border:0;border-bottom:1px solid var(--haar);border-radius:0;grid-template-columns:110px minmax(0,1fr) auto;padding:13px 4px;gap:18px}
-.tm:hover{background:#ffffff05}
+.tm:hover{background:#16202c06}
 .tm-tag{background:none;border-radius:0;padding:0;text-align:left;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
 .tm-art{background:none!important;padding:0;border-radius:0;font-size:13.5px;font-weight:500;color:var(--ink3)}
 .tm-art.zahlen{color:var(--ink3)}.tm-art.div,.tm-art.zahl{color:var(--up)}
@@ -198,8 +194,8 @@ input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:
 .sp-neben dd{margin:2px 0 0;font-size:20px;font-weight:600}
 .sp-neben dd span{font-size:14px;font-weight:500;color:var(--ink3)}
 
-.platz{background:none;color:var(--sonne);font-size:22px;font-weight:600;min-width:0;height:auto;margin-right:10px}
-.sc-karte .wer{font:400 26px/1.05 var(--serif)}
+.platz{background:none;color:var(--ink3);font-size:22px;font-weight:600;min-width:0;height:auto;margin-right:10px}
+.sc-karte .wer{font:700 26px/1.05 var(--serif)}
 .fuss{color:var(--ink3)}
 .hm{height:clamp(320px,min(40vw,100svh - 510px),600px)}
 @media(max-width:520px){.hm{height:440px}.lage-text h1{font-size:clamp(40px,12vw,60px)}.lage-zahlen dd{font-size:30px}.wetterkarte{padding:16px 14px}#warum-start .karte,#warum-alle .karte{padding:20px 0}}
@@ -208,3 +204,97 @@ input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:
 /* Fakten im Detail: vier Spalten, auf schmalen Bildschirmen zwei */
 .detail .fakten{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:620px){.detail .fakten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Scheinfarben: jede Ansicht hat ihre Note ---------- */
+body[data-v=alle],body[data-v=screener]{--sonne:#5f6e76;--sonne2:#4a565d;--sonnesoft:#5f6e761a}
+body[data-v=unterbewertet],body[data-v=wissen]{--sonne:#b4862b;--sonne2:#7a5a18;--sonnesoft:#b4862b1a}
+body[data-v=vergleich]{--sonne:#b85d1c;--sonne2:#974a14;--sonnesoft:#b85d1c1a}
+body[data-v=sparplan]{--sonne:#2f7a4c;--sonne2:#24603b;--sonnesoft:#2f7a4c1a}
+body[data-v=watchlist]{--sonne:#6a4f8f;--sonne2:#553e74;--sonnesoft:#6a4f8f1a}
+
+/* Scheinfeld: randlose Farbfläche mit Guilloche-Wellen und Mikroschrift */
+.lage,.view>.titel-zeile:first-child{position:relative;color:var(--on);
+  background:var(--sonne) url(guilloche.svg) center/100% 100% no-repeat;
+  margin:calc(-1 * clamp(20px,3vw,36px)) calc(50% - 50vw) 28px;
+  padding:clamp(26px,3.4vw,44px) calc(50vw - 50% + 0px) clamp(34px,3.8vw,50px)}
+.view>.titel-zeile:first-child{align-items:end}
+.lage::after,.view>.titel-zeile:first-child::after{content:"MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100 · MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100 · MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100 · MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100" / "";
+  position:absolute;left:0;right:0;bottom:10px;font:600 6.5px/1 var(--sans);letter-spacing:.32em;white-space:nowrap;overflow:hidden;color:#ffffff8c;pointer-events:none}
+.view>.titel-zeile:first-child h1{color:var(--on)}
+.view>.titel-zeile:first-child .stand{color:#ffffffd9;max-width:60ch}
+.lage h1,.lage .lage-satz,.lage dd{color:var(--on)}
+.lage .lage-satz{color:#fffffff0}
+.lage .stand,.lage dt{color:#ffffffc4}
+.lage .up,.lage .down{color:var(--on)}
+.lage{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.lage-text{order:1}.lage-zahlen{order:2}.lage-symbol{order:3}
+.lage-symbol svg{width:clamp(200px,19vw,280px);height:auto;display:block}
+.lage-zahlen{border-left:1px solid #ffffff40;padding-left:clamp(20px,2.6vw,36px);grid-template-columns:auto;gap:14px}
+.ros-erkl{display:block;font-size:11.5px;color:#ffffffb3;text-align:center;margin-top:6px;max-width:26ch;margin-inline:auto;line-height:1.35}
+@media(max-width:900px){
+  .lage{grid-template-columns:minmax(0,1fr) auto}
+  .lage-zahlen{order:3;grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #ffffff40;padding-top:14px;grid-template-columns:repeat(3,auto)}
+  .lage-symbol{order:2}.lage-symbol svg{width:150px}.ros-erkl{display:none}
+}
+@media(max-width:520px){.lage-symbol svg{width:104px}.lage{align-items:start}}
+
+/* Navigation: aktive Ansicht in ihrer Scheinfarbe */
+.nav a.an::after{background:var(--sonne);height:3px;bottom:0}
+.marke svg{width:26px;height:26px}
+
+/* Flächen auf Papier */
+.wetterkarte,.board{background:var(--bg2)}
+.hm{background:var(--bg3)}
+.board .mv:hover,.hm-detail li:hover{background:#16202c06}
+.toast{background:var(--bg2);color:var(--ink)}
+.d-preis small,.d-preis span{color:var(--ink3)}
+/* Startfeld kompakter, damit die Branchenkarte im ersten Bild beginnt */
+.lage{padding-top:clamp(22px,2.4vw,32px);padding-bottom:clamp(30px,3vw,40px);margin-bottom:22px}
+.lage-text h1{font-size:clamp(48px,5.2vw,80px)}
+@media(min-width:901px){.lage-symbol svg{width:clamp(160px,13vw,210px)}}
+.lage-zahlen{gap:8px}
+.lage-zahlen dd{font-size:clamp(26px,2.4vw,34px)}
+.ros-erkl{max-width:30ch}
+.hm{height:clamp(300px,min(40vw,100svh - 580px),600px)}
+@media(max-width:520px){.hm{height:440px}}
+
+/* ---------- Druck statt Karten: Haarlinien auf Papier ---------- */
+.wetterkarte,.board,.alarm-box,.sp-form,.karte,.wissen details,.sc-filter,.ub-filter,.sc-erkl,.vg-fig,.sp-erg div,.perf div,.fakten div{background:none;border:0;border-radius:0;box-shadow:none}
+.wetterkarte,.board,.alarm-box,.sp-form{border-top:1.5px solid var(--ink);padding:16px 0 6px}
+.wetterkarte{padding-bottom:0}
+.karte{border-top:1px solid var(--line2);padding:18px 0 8px}
+.wissen details{border-bottom:1px solid var(--line);padding:4px 0}
+.wissen details:first-of-type{border-top:1.5px solid var(--ink)}
+.sc-filter,.ub-filter{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:12px 0}
+.sc-erkl{border-top:1px solid var(--line);padding:12px 0 0}
+.vg-fig{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.sp-erg div,.perf div,.fakten div{border-left:1px solid var(--line2);padding:4px 12px}
+.hm{border-radius:0}
+.seg,.seg button{border-radius:6px}.seg{padding:2px}
+.knopf{background:var(--ink);color:var(--on);border-radius:6px}
+.knopf.aus{background:none;border-radius:6px}
+.mehr{background:none;border-radius:6px}
+.sc-filter summary{list-style:none;display:inline-flex;align-items:center;gap:8px}
+.sc-filter summary::-webkit-details-marker{display:none}
+.sc-filter summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.sc-filter[open] summary::before{transform:rotate(45deg)}
+/* 200-€-Ocker: dunkle Schrift im Feld */
+body[data-v=unterbewertet] .view>.titel-zeile:first-child,body[data-v=wissen] .view>.titel-zeile:first-child{color:var(--ink)}
+body[data-v=unterbewertet] .view>.titel-zeile:first-child h1,body[data-v=wissen] .view>.titel-zeile:first-child h1{color:var(--ink)}
+body[data-v=unterbewertet] .view>.titel-zeile:first-child .stand,body[data-v=wissen] .view>.titel-zeile:first-child .stand{color:#16202ccc}
+body[data-v=unterbewertet] .view>.titel-zeile:first-child::after,body[data-v=wissen] .view>.titel-zeile:first-child::after{color:#16202c8c}
+/* Branchenkarte: flache Felder zeigen Name und Wert nebeneinander */
+.hm-k.flach{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.hm-k.flach .t{-webkit-line-clamp:1;min-width:0}
+.hm-k.flach.schmal .t{display:none}
+/* Kennzahlen im Feld oben bündig */
+.lage-zahlen div{justify-content:flex-end}.lage-zahlen{align-items:start}
+@media(max-width:900px){
+  .lage{grid-template-columns:minmax(0,1fr)}
+  .lage-symbol{order:2;display:flex;align-items:center;gap:16px}
+  .lage-symbol svg{width:110px;flex:none}
+  .ros-erkl{display:block;text-align:left;margin:0;max-width:26ch}
+}
+@media(max-width:520px){.lage-symbol svg{width:92px}.tab td.nmz{min-width:0}.tab td.nmz .nm{overflow-wrap:anywhere}.tab td,.tab th{padding:9px 4px}.stern{width:28px}}
+
+.tab th.sort{color:var(--sonne2)}

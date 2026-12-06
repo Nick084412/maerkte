@@ -1,5 +1,5 @@
 {
-/* Marktwetter, Temperaturkarte, Vergleich, Sparplan-Rechner, Termine.
+/* Lage des Tages (Rosette), Branchenkarte, Vergleich, Sparplan-Rechner, Termine.
    Nutzt Hilfen und Daten aus app.js (window.MK) und Kennzahlen aus screener.js. */
 const M = window.MK;
 const { $, $$, esc, nf, pc, kl, preis, W } = M;
@@ -10,26 +10,41 @@ const store = {
 const X_ICON = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 const kurz = n => n.replace(/\s*\((thes|aussch)\.\)/, ' ($1.)').replace(/, Inc\.| Inc\.| Corporation| plc| SE$| AG$/g, '');
 
-/* ---------- Wetterlage ---------- */
+/* ---------- Lage des Tages ---------- */
 const FAKTOR = { d: 1, w: 2.2, m: 4, y: 9, j: 9 };
 const ZR_WORT = { d: 'heute', w: 'diese Woche', m: 'im letzten Monat', y: 'seit 1. Januar', j: 'im letzten Jahr' };
-const WOLKE = 'M30 64h42a14 14 0 0 0 1.5-27.9A20 20 0 0 0 35.4 31 16.5 16.5 0 0 0 30 64z';
-const STR = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
-const strahlen = (cx, cy, r1, r2, n) => [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2; return `<line x1="${(cx + Math.cos(a) * r1).toFixed(1)}" y1="${(cy + Math.sin(a) * r1).toFixed(1)}" x2="${(cx + Math.cos(a) * r2).toFixed(1)}" y2="${(cy + Math.sin(a) * r2).toFixed(1)}"/>` }).join('');
-const SYMBOL = {
-  sonnig: `<svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="var(--sonne)" stroke-width="2.2" ${STR}><circle cx="50" cy="40" r="15"/><g class="sonne-strahl" style="transform-origin:50px 40px">${strahlen(50, 40, 22, 30, 12)}</g></g></svg>`,
-  heiter: `<svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="var(--sonne)" stroke-width="2.2" ${STR}><circle cx="38" cy="30" r="12"/><g class="sonne-strahl" style="transform-origin:38px 30px">${strahlen(38, 30, 18, 24, 10)}</g></g><path class="wolke-zieh" d="${WOLKE}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" transform="translate(10 6) scale(.86)"/></svg>`,
-  wechselhaft: `<svg viewBox="0 0 100 80" aria-hidden="true"><g stroke="var(--sonne)" stroke-width="2.2" ${STR}><circle cx="34" cy="26" r="11"/>${strahlen(34, 26, 16, 21, 8)}</g><path class="wolke-zieh" d="${WOLKE}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
-  regen: `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="${WOLKE}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" transform="translate(0 -6)"/><g class="regen" stroke="var(--down)" stroke-width="2.2" stroke-linecap="round"><line x1="38" y1="66" x2="35" y2="74"/><line x1="54" y1="66" x2="51" y2="74"/><line x1="70" y1="66" x2="67" y2="74"/></g></svg>`,
-  gewitter: `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="${WOLKE}" fill="none" stroke="var(--ink2)" stroke-width="2.2" stroke-linejoin="round" transform="translate(0 -8)"/><path d="M55 50l-9 14h8l-4 12 13-17h-8l5-9z" fill="none" stroke="var(--sonne)" stroke-width="2.2" stroke-linejoin="round"/></svg>`
-};
+/* Rosette des Tages: Guilloche aus den echten Zahlen.
+   Blätter = Anteil im Plus, Ausschlag = Abstand zwischen stärkster und schwächster Gruppe, Drehung = Durchschnitt. */
+function rosette(breite, spanne, avg) {
+  const n = Math.max(5, Math.min(17, Math.round(4 + breite / 7)));
+  const tiefe = Math.max(0.18, Math.min(0.62, 0.16 + spanne / (8 * (FAKTOR[hmZr] || 1))));
+  const dreh = avg * 40;
+  // Hypotrochoide: n Bögen, zwei gegenläufige Scharen ergeben verflochtene Bänder
+  const kurve = (a, b, k, ph) => {
+    const p = [];
+    for (let i = 0; i <= 600; i++) {
+      const t = i / 600 * Math.PI * 2;
+      p.push(`${(150 + a * Math.cos(t) + b * Math.cos(k * t + ph)).toFixed(1)},${(150 + a * Math.sin(t) - b * Math.sin(k * t + ph)).toFixed(1)}`);
+    }
+    return 'M' + p.join('L') + 'Z';
+  };
+  const linien = [], R = 132, b = R * tiefe * 0.42, a = R - b;
+  for (let s = 0; s < 2; s++) for (let j = 0; j < 7; j++)
+    linien.push(`<path d="${kurve(a - j * 2.2, b, n - 1, s * Math.PI + j * 0.05)}"/>`);
+  const ri = 50, bi = ri * 0.34;
+  for (let j = 0; j < 6; j++) linien.push(`<path d="${kurve(ri - bi - j * 1.6, bi, n * 2 - 1, j * 0.07)}"/>`);
+  return `<svg viewBox="0 0 300 300" role="img" aria-labelledby="ros-t"><title id="ros-t">Rosette des Tages: ${n} Bögen, gezeichnet aus den Kursen</title>
+    <g fill="none" stroke="#fff" stroke-width=".55" stroke-opacity=".82" transform="rotate(${dreh.toFixed(1)} 150 150)">${linien.join('')}</g>
+    <circle cx="150" cy="150" r="143" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/><circle cx="150" cy="150" r="147" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/><circle cx="150" cy="150" r="4" fill="#fff" fill-opacity=".8"/></svg>
+    <span class="ros-erkl">Jeden Tag neu aus den Kursen gezeichnet: mehr Bögen, wenn mehr Aktien steigen.</span>`;
+}
 function lageBestimmen(avg, breite, zr) {
   const f = FAKTOR[zr] || 1;
-  if (avg >= f && breite >= 65) return ['sonnig', 'Sonnig'];
-  if (avg >= 0.3 * f) return ['heiter', 'Heiter'];
-  if (avg > -0.3 * f) return ['wechselhaft', 'Wechselhaft'];
-  if (avg > -f || breite > 30) return ['regen', 'Regnerisch'];
-  return ['gewitter', 'Gewitter'];
+  if (avg >= f && breite >= 65) return ['stark', 'Kräftig im Plus'];
+  if (avg >= 0.3 * f) return ['freundlich', 'Freundlich'];
+  if (avg > -0.3 * f) return ['uneinheitlich', 'Uneinheitlich'];
+  if (avg > -f || breite > 30) return ['schwaecher', 'Schwächer'];
+  return ['schwach', 'Deutlich im Minus'];
 }
 const LAENDER_EU = ['Frankreich', 'Niederlande', 'Irland', 'Italien', 'Spanien', 'Luxemburg', 'Belgien', 'Finnland', 'Österreich', 'Dänemark', 'Schweden', 'Norwegen', 'Portugal', 'Jersey'];
 const landGruppe = la => !la ? null : ['Deutschland', 'USA', 'Frankreich', 'Niederlande', 'Großbritannien', 'Schweiz'].includes(la) ? la : LAENDER_EU.includes(la) ? 'Übriges Europa' : 'Übrige Welt';
@@ -48,14 +63,14 @@ function wetter(zr) {
   const [sym, wort] = lageBestimmen(avg, breite, zr);
   const gruppen = gruppieren(a, 'se').sort((x, y) => y.avg - x.avg);
   const warm = gruppen[0], kalt = gruppen[gruppen.length - 1];
-  $('#lage-symbol').innerHTML = SYMBOL[sym];
-  const satz = sym === 'wechselhaft' ? `Gewinner und Verlierer halten sich ${ZR_WORT[zr]} fast die Waage`
+  $('#lage-symbol').innerHTML = rosette(breite, warm.avg - kalt.avg, avg);
+  const satz = sym === 'uneinheitlich' ? `Gewinner und Verlierer halten sich ${ZR_WORT[zr]} fast die Waage`
     : `${nf(breite, 0)} % der Aktien ${breite >= 50 ? 'steigen' : 'steigen, die übrigen fallen'} ${ZR_WORT[zr]}`;
   $('#lage-titel').textContent = wort;
   $('#lage-satz').textContent = satz + '.';
   $('#lage-zahlen').innerHTML = `<div><dt>im Plus</dt><dd>${nf(breite, 0)} %</dd></div>
     <div><dt>im Schnitt</dt><dd class="${kl(avg)}">${pc(avg)}</dd></div>
-    <div><dt>${warm.avg >= 0 ? 'wärmste' : 'am wenigsten kalt'}: ${esc(warm.name)}</dt><dd class="${kl(warm.avg)}">${pc(warm.avg)}</dd></div>`;
+    <div><dt>stärkste Branche: ${esc(warm.name)}</dt><dd class="${kl(warm.avg)}">${pc(warm.avg)}</dd></div>`;
   document.title = `${wort} · Märkte`;
   karteZeichnen(a);
   if (kalt) $('#hm').dataset.kalt = kalt.name;
@@ -76,7 +91,7 @@ function farbe(v, zr) {
   const a = h(FARBEN[i]), b = h(FARBEN[i + 1]);
   const m = a.map((x, j) => Math.round(x + (b[j] - x) * f));
   const L = m.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }).reduce((s, x, j) => s + x * [0.2126, 0.7152, 0.0722][j], 0);
-  return { bg: `rgb(${m})`, hell: 1.05 / (L + 0.05) >= (L + 0.05) / 0.056 };
+  return { bg: `rgb(${m})`, hell: 1.05 / (L + 0.05) >= (L + 0.05) / 0.064 };
 }
 /* Squarified Treemap: Flächen nach Anzahl der Aktien */
 function treemap(items, x, y, w, h) {
@@ -108,11 +123,11 @@ function karteZeichnen(a) {
     const W0 = box.clientWidth, H0 = box.clientHeight; if (!W0) return;
     const r = treemap(gruppen, 0, 0, W0, H0);
     box.innerHTML = r.map(z => {
-      const c = farbe(z.avg, hmZr), gr = z.w * z.h, cls = ((gr < 6500 || z.w < 64) ? ' mini' : gr < 22000 ? ' klein' : '') + (z.w < 230 ? ' ohne-z' : '') + (z.w < 120 ? ' schmal' : '') + (z.w < 90 ? ' eng' : '');
+      const c = farbe(z.avg, hmZr), gr = z.w * z.h, cls = ((gr < 6500 || z.w < 64) ? ' mini' : gr < 22000 ? ' klein' : '') + (z.w < 230 ? ' ohne-z' : '') + (z.w < 120 ? ' schmal' : '') + (z.w < 90 ? ' eng' : '') + (z.h < 70 ? ' flach' : '');
       return `<button class="hm-k${c.hell ? ' hell' : ''}${cls}${hmWahl === z.name ? ' an' : ''}" role="listitem" data-g="${esc(z.name)}"
         style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px;background:${c.bg}"
         aria-label="${esc(z.name)}: ${pc(z.avg)} im Schnitt, ${z.n} Aktien" title="${esc(z.name)}"><span class="t">${esc(z.w < 190 ? (KURZNAME[z.name] || z.name) : z.name)}</span><span><span class="w">${pc(z.avg)}</span><span class="z"> · ${z.n} Aktien</span></span></button>`;
-    }).join('') + isobaren(W0, H0, r);
+    }).join('');
     // zu kleine Felder zusätzlich als beschriftete Liste unter der Karte
     const klein = r.filter(z => z.w * z.h < 6500 || z.w < 64);
     $('#hm-rest').innerHTML = klein.map(z => { const c = farbe(z.avg, hmZr); return `<li><button type="button" class="${c.hell ? 'hell' : ''}${hmWahl === z.name ? ' an' : ''}" data-hm="${esc(z.name)}" style="background:${c.bg}">${esc(z.name)} ${pc(z.avg)}</button></li>` }).join('');
@@ -122,41 +137,6 @@ function karteZeichnen(a) {
   if (!hmWahl && !hmZu && innerWidth > 1060) hmWahl = [...gruppen].sort((x, y) => y.avg - x.avg)[0]?.name || null;
   if (hmWahl) gruppeZeigen(hmWahl, gruppen); else $('#hm-detail').hidden = true;
 }
-/* Isobaren: Ringe um Hoch (wärmste Gruppe) und Tief (kälteste), je Tag gleich */
-function isobaren(w, h, felder) {
-  let seed = [...M.heuteISO()].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
-  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const ring = (cx, cy, r) => {
-    const n = 7, p = [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, q = r * (0.86 + rnd() * 0.28); return [cx + Math.cos(a) * q * 1.25, cy + Math.sin(a) * q] });
-    let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
-    for (let i = 0; i < n; i++) {
-      const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
-      d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-    }
-    return d + 'Z';
-  };
-  const gross = (felder || []).filter(z => z.w >= 120 && z.h >= 90);
-  const zentren = [];
-  if (gross.length > 1) {
-    const s = [...gross].sort((x, y) => y.avg - x.avg);
-    zentren.push(['H', s[0]], ['T', s[s.length - 1]]);
-  }
-  let out = '';
-  for (const [buchst, z] of zentren) {
-    const c = farbe(z.avg, hmZr), col = c.hell ? '#f2efe8' : '#07111f';
-    const cx = z.x + z.w - 34, cy = z.y + 32;
-    out += `<g stroke="${col}" stroke-opacity=".42" fill="none" stroke-width="1">${[15, 30, 50].map(r => `<path d="${ring(cx, cy, r)}"/>`).join('')}</g>
-      <text x="${cx}" y="${cy + 6}" text-anchor="middle" fill="${col}" class="hm-druck">${buchst}</text>`;
-  }
-  const linien = [0.3, 0.68].map(f => {
-    const y0 = h * f, amp = h * 0.06;
-    const p = [...Array(5)].map((_, i) => [w * i / 4, y0 + (rnd() - 0.5) * 2 * amp]);
-    let d = `M${-10},${p[0][1]}`;
-    for (let i = 1; i < p.length; i++) { const [x0, ya] = p[i - 1], [x1, yb] = p[i], mx = (x0 + x1) / 2; d += ` C${mx},${ya} ${mx},${yb} ${x1 + (i === 4 ? 10 : 0)},${yb}` }
-    return `<path d="${d}" fill="none" stroke="#f2efe8" stroke-opacity=".22" stroke-width="1"/>`;
-  });
-  return `<svg class="hm-iso" viewBox="0 0 ${w} ${h}" aria-hidden="true">${linien.join('')}${out}</svg>`;
-}
 function gruppeZeigen(name, gruppen) {
   const g = (gruppen || gruppieren(aktienMit(hmZr), hmArt)).find(x => x.name === name);
   const d = $('#hm-detail');
@@ -165,7 +145,7 @@ function gruppeZeigen(name, gruppen) {
   const li = x => `<li data-s="${esc(x.u.s)}" tabindex="0"><span class="nm">${esc(x.u.n)}</span><b class="${kl(x.v)}">${pc(x.v)}</b></li>`;
   d.innerHTML = `<h3><span>${esc(name)} <span class="${kl(g.avg)}">${pc(g.avg)}</span></span><button type="button" data-hm-zu>Schließen</button></h3>
     <p class="stand">${g.n} Aktien, davon ${g.l.filter(x => x.v > 0).length} im Plus. Im Schnitt ${pc(g.avg)} ${ZR_WORT[hmZr]}.</p>
-    <div class="spalten"><div><h4>Am wärmsten</h4><ul>${auf.map(li).join('')}</ul></div>${ab.length ? `<div><h4>Am kältesten</h4><ul>${ab.map(li).join('')}</ul></div>` : ''}</div>`;
+    <div class="spalten"><div><h4>Am stärksten</h4><ul>${auf.map(li).join('')}</ul></div>${ab.length ? `<div><h4>Am schwächsten</h4><ul>${ab.map(li).join('')}</ul></div>` : ''}</div>`;
   d.hidden = false;
 }
 document.addEventListener('click', e => {
@@ -214,7 +194,7 @@ async function reihe(s, jahre) {
   return v;
 }
 const tagMs = iso => Date.parse(iso + 'T12:00:00Z');
-const FARB = ['#f2efe8', '#7fb3e6', '#c9a7ff', '#5fc4a8'];
+const FARB = ['#16202c', '#2f6fa8', '#b85d1c', '#6a4f8f'];
 
 /* ---------- Vergleich ---------- */
 let vg = store.get('vergleich', { l: ['EUNL.DE', 'SXR8.DE'], j: 3 }), vgInit = false, vgRO;
@@ -360,7 +340,7 @@ function spZeichnen(svg, v, cur) {
   let jahre = ''; for (let j = j0 + 1; j <= j1; j += js) jahre += `<text x="${X(Date.UTC(j, 0, 1))}" y="${H - 8}" fill="var(--ink3)" font-size="12" text-anchor="middle">${j}</text>`;
   const wert = v.map(x => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
   const gez = v.map(x => `${X(x[0]).toFixed(1)},${Y(x[2]).toFixed(1)}`).join(' ');
-  svg.innerHTML = `<defs><linearGradient id="sp-verl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sonne)" stop-opacity=".13"/><stop offset=".85" stop-color="var(--sonne)" stop-opacity="0"/></linearGradient></defs>${ticks}${jahre}<polygon points="${X(t0)},${B} ${wert} ${X(t1)},${B}" fill="url(#sp-verl)"/>
+  svg.innerHTML = `${ticks}${jahre}<polygon points="${X(t0)},${B} ${wert} ${X(t1)},${B}" fill="var(--sonne)" fill-opacity=".07"/>
     <polyline points="${wert}" fill="none" stroke="var(--sonne)" stroke-width="2.2" stroke-linejoin="round"/>
     <polyline points="${gez}" fill="none" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="5 4"/>
     <g font-size="13" font-weight="600"><rect x="${L + 6}" y="${T}" width="12" height="3" fill="var(--sonne)"/><text x="${L + 24}" y="${T + 5}" fill="var(--ink)">Wert des Depots</text>

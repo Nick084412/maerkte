@@ -294,8 +294,8 @@ function zeichneReihe(s, n, reihe) {
     const ticks = [mn, mn + r / 2, mx].map(y => `<line x1="${L}" x2="${R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${R + 8}" y="${Y(y) + 4}" fill="var(--ink3)" font-size="12">${nf(y, y >= 1000 ? 0 : 2)}</text>`).join('');
     const dt = Wd < 420 ? [0, v.length - 1] : [0, Math.floor((v.length - 1) / 2), v.length - 1];
     const dl = dt.map(i => `<text x="${X(i)}" y="${H - 6}" fill="var(--ink3)" font-size="12" text-anchor="${i === 0 ? 'start' : i === v.length - 1 ? 'end' : 'middle'}">${datumDE(v[i][0])}</text>`).join('');
-    svg.innerHTML = `<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${ticks}
-      <polygon points="${X(0)},${B} ${p} ${X(v.length - 1)},${B}" fill="url(#fl)"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>${dl}
+    svg.innerHTML = `${ticks}
+      <polygon points="${X(0)},${B} ${p} ${X(v.length - 1)},${B}" fill="${col}" fill-opacity=".07"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>${dl}
       <text x="${L + 2}" y="${T + 4}" fill="var(--ink2)" font-size="13">${esc(ZR_NAME[n] || '')}: <tspan fill="${col}" font-weight="600">${pc((ys[ys.length - 1] / ys[0] - 1) * 100)}</tspan></text>
       <line id="hl" y1="${T}" y2="${B}" stroke="var(--line2)" visibility="hidden"/><text id="ht" y="${T + 2}" fill="var(--ink)" font-size="13" visibility="hidden"></text>`;
     svg.onpointermove = ev => {
@@ -331,6 +331,7 @@ function ansicht() {
   const v = ['start', 'alle', 'unterbewertet', 'screener', 'vergleich', 'sparplan', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
   store.set('view', v);
   $$('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
+  document.body.dataset.v = v;
   $$('.nav a').forEach(a => a.classList.toggle('an', a.dataset.v === v));
   if (!$('#detail').hidden) { $('#detail').hidden = true; document.body.style.overflow = '' }
   if (v === 'screener') window.MK.screener?.();

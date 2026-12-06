@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-05T17:15:33.422Z",
         "reason": "Claude: domain-appropriate motion - live index ticker on a market page, pauses on hover, stops under prefers-reduced-motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-06T09:15:08.984Z",
+        "reason": "Banknote world: sections are ruled by a top/bottom hairline on paper with no fill or side border, so text sits flush left by design (finish-review fix 1)"
       }
     ]
   }
