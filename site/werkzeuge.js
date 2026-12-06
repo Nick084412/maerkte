@@ -194,7 +194,7 @@ async function reihe(s, jahre) {
   return v;
 }
 const tagMs = iso => Date.parse(iso + 'T12:00:00Z');
-const FARB = ['#efe9dc', '#5b9ad6', '#f0a066', '#b9a2dc'];
+const FARB = ['var(--v0)', 'var(--v1)', 'var(--v2)', 'var(--v3)'];
 
 /* ---------- Vergleich ---------- */
 let vg = store.get('vergleich', { l: ['EUNL.DE', 'SXR8.DE'], j: 3 }), vgInit = false, vgRO;
@@ -409,4 +409,16 @@ Object.assign(M, { wetter, vergleich, sparplan, termine, termineDetail });
 M.bereit?.then(() => { M.kzLaden?.().then(() => { termine() }); });
 if (location.hash === '#vergleich') M.bereit?.then(vergleich);
 if (location.hash === '#sparplan') M.bereit?.then(sparplan);
+
+/* ---------- Hell / dunkel ---------- */
+const themaKnopf = $('#thema');
+function themaSetzen(hell) {
+  if (hell) document.documentElement.dataset.thema = 'hell'; else delete document.documentElement.dataset.thema;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', hell ? '#f6f7f4' : '#10151d');
+  if (themaKnopf) { themaKnopf.setAttribute('aria-pressed', hell ? 'true' : 'false'); themaKnopf.setAttribute('aria-label', hell ? 'Dunkles Design' : 'Helles Design'); themaKnopf.title = hell ? 'Dunkles Design' : 'Helles Design'; }
+  FARBEN = undefined;
+  try { if ($('#hm')?.children.length) wetter(hmZr) } catch { }
+}
+themaSetzen(store.get('thema', 'dunkel') === 'hell');
+themaKnopf?.addEventListener('click', () => { const hell = document.documentElement.dataset.thema !== 'hell'; store.set('thema', hell ? 'hell' : 'dunkel'); themaSetzen(hell) });
 }

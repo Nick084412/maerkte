@@ -201,6 +201,7 @@ Fonts: Hanken Grotesk (display, headline, title, story-title, brand, lead, body,
 Spacing: row 12px, rule-gap 16px, gap 22px, story-row 26px, field-block clamp(22px, 2.4vw, 32px), gutter max(3.5vw, 16px), container 1320px
 Radius: tile 3px, check 5px, control 6px, field 10px, overlay 14px, pill 999px
 North Star: "The Printed Note" (Nachtdruck: night ground, cream ink, fixed guilloche texture at opacity .32)
+Themes: Nachtdruck is the default. A header toggle (#thema, stored as maerkte:thema, set before first paint by an inline script) switches to html[data-thema=hell], the light paper reading: ground #f6f7f4, raised #fff, ink #16202c / #46515c / #5d6770, hairlines #dde1dc / #c4cac3, up #2e7d4f, down #c2412f, light heat scale #b23a2c→#2e7d4f, light readings darkened (#24578a etc.), with no page texture. The note fields are identical in both. Theme-dependent colours go through variables (--wash for tints, --v0..--v3 for comparison lines, --auf-ink for text on ink); never hard-code one theme's value.
 Rules:
 - The One Note Rule. Each view shows exactly one note colour, and only in the note field and the marks of selection.
 - The Light Reading Rule. On the night ground a note colour is never text or a thin line at its printed shade; it uses its light reading (--sonne2).

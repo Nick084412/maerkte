@@ -351,3 +351,8 @@ Every view ends with an ink-muted 13px footnote naming the source, the delay and
 - **Don't** add a second typeface.
 - **Don't** put a small upper-case label above a headline as a kicker; labels name data columns and groups only.
 - **Don't** use a note colour at its printed shade where white text on it falls under 4.5:1; darken it or switch the field text to dark ink.
+
+
+## Appendix: Light theme (toggle)
+
+Nachtdruck is the default. The header button `#thema` (sun/moon, aria-pressed) toggles `html[data-thema=hell]`, persisted as `localStorage maerkte:thema`; an inline script in the head applies it before first paint, and `themaSetzen()` in werkzeuge.js updates theme-color and redraws the sector map (heat stops are read from CSS). The light block at the end of site/fein.css restores the paper palette: ground #f6f7f4, raised #ffffff, shade #eceee9, ink #16202c / #46515c / #5d6770, hairlines #dde1dc / #c4cac3 / #16202c17, up #2e7d4f, down #c2412f, heat #b23a2c #d27565 #ecc3ba #e3e6e1 #b9dcc4 #62a87d #2e7d4f, light readings #24578a #4a565d #7a5a18 #974a14 #24603b #553e74, comparison lines #16202c #2f6fa8 #b85d1c #6a4f8f, no page texture. Tints use `rgb(var(--wash) / a)` so hovers work in both.
