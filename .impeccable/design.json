@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T09:21:24+00:00",
+  "generatedAt": "2026-12-06T09:49:54+00:00",
   "title": "Design System: Märkte",
   "extensions": {
     "colorMeta": {
@@ -17,21 +17,6 @@
           "#85b3df",
           "#b1d5fa",
           "#d5f2ff"
-        ]
-      },
-      "note-20-blue-deep": {
-        "role": "primary",
-        "displayName": "20 € Blue Deep",
-        "canonical": "#24578a",
-        "tonalRamp": [
-          "#000b1d",
-          "#0b2843",
-          "#22476d",
-          "#3a699a",
-          "#5f8dbe",
-          "#8cb2db",
-          "#b6d4f6",
-          "#d9f1ff"
         ]
       },
       "note-5-grey": {
@@ -109,283 +94,403 @@
           "#f4e8ff"
         ]
       },
+      "note-20-blue-light": {
+        "role": "primary",
+        "displayName": "20 € Blue, light reading",
+        "canonical": "#8dbbe6",
+        "tonalRamp": [
+          "#010c19",
+          "#11283d",
+          "#284864",
+          "#416a8f",
+          "#668db2",
+          "#91b2d1",
+          "#bad4ee",
+          "#dcf1ff"
+        ]
+      },
+      "note-5-grey-light": {
+        "role": "primary",
+        "displayName": "5 € Grey, light reading",
+        "canonical": "#b4c0c6",
+        "tonalRamp": [
+          "#080c0e",
+          "#22272a",
+          "#3f464a",
+          "#5e686d",
+          "#818b90",
+          "#a7afb4",
+          "#cbd2d6",
+          "#eaeff2"
+        ]
+      },
+      "note-200-ochre-light": {
+        "role": "primary",
+        "displayName": "200 € Ochre, light reading",
+        "canonical": "#e0b65e",
+        "tonalRamp": [
+          "#150800",
+          "#372200",
+          "#5c3f00",
+          "#845f00",
+          "#a78336",
+          "#c7aa6e",
+          "#e6ce9f",
+          "#ffecc7"
+        ]
+      },
+      "note-50-orange-light": {
+        "role": "primary",
+        "displayName": "50 € Orange, light reading",
+        "canonical": "#f0a066",
+        "tonalRamp": [
+          "#1b0400",
+          "#411a00",
+          "#6a3502",
+          "#965216",
+          "#ba7745",
+          "#d9a077",
+          "#f6c6a5",
+          "#ffe6cc"
+        ]
+      },
+      "note-100-green-light": {
+        "role": "primary",
+        "displayName": "100 € Green, light reading",
+        "canonical": "#7cc99a",
+        "tonalRamp": [
+          "#001004",
+          "#022f19",
+          "#175133",
+          "#2e764e",
+          "#589a72",
+          "#87bd9b",
+          "#b2ddc1",
+          "#d6f8e2"
+        ]
+      },
+      "note-500-violet-light": {
+        "role": "primary",
+        "displayName": "500 € Violet, light reading",
+        "canonical": "#b9a2dc",
+        "tonalRamp": [
+          "#0e0718",
+          "#2b203c",
+          "#4c3c63",
+          "#6f5a8c",
+          "#927eb0",
+          "#b5a5cf",
+          "#d7caec",
+          "#f3e9ff"
+        ]
+      },
       "up": {
         "role": "secondary",
         "displayName": "Rising Green",
-        "canonical": "#2e7d4f",
+        "canonical": "#5cc28a",
         "tonalRamp": [
-          "#001103",
-          "#022f17",
-          "#165230",
-          "#2d774c",
-          "#579a6f",
-          "#87bd98",
-          "#b2ddbf",
-          "#d6f9e0"
+          "#001203",
+          "#003116",
+          "#00542f",
+          "#057a49",
+          "#459d6d",
+          "#7bc097",
+          "#aae0be",
+          "#d0fbdf"
         ]
       },
       "down": {
         "role": "secondary",
         "displayName": "Falling Red",
-        "canonical": "#c2412f",
+        "canonical": "#ff806c",
         "tonalRamp": [
-          "#230000",
-          "#4d0501",
-          "#7c1e11",
-          "#af3626",
-          "#d4614e",
-          "#f18f7e",
-          "#ffbaaa",
-          "#ffe2d8"
+          "#220000",
+          "#4c0904",
+          "#7a2217",
+          "#ab3b2c",
+          "#d16453",
+          "#ee9181",
+          "#ffbbad",
+          "#ffe2da"
         ]
       },
       "heat-minus-3": {
         "role": "tertiary",
         "displayName": "Heat −3",
-        "canonical": "#b23a2c",
+        "canonical": "#c2412f",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-minus-2": {
         "role": "tertiary",
         "displayName": "Heat −2",
-        "canonical": "#d27565",
+        "canonical": "#8e3b31",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-minus-1": {
         "role": "tertiary",
         "displayName": "Heat −1",
-        "canonical": "#ecc3ba",
+        "canonical": "#4a2b2b",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-zero": {
         "role": "tertiary",
         "displayName": "Heat 0",
-        "canonical": "#e3e6e1",
+        "canonical": "#272e39",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-plus-1": {
         "role": "tertiary",
         "displayName": "Heat +1",
-        "canonical": "#b9dcc4",
+        "canonical": "#22412f",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-plus-2": {
         "role": "tertiary",
         "displayName": "Heat +2",
-        "canonical": "#62a87d",
+        "canonical": "#2b6a45",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
       "heat-plus-3": {
         "role": "tertiary",
         "displayName": "Heat +3",
-        "canonical": "#2e7d4f",
+        "canonical": "#3d9a62",
         "tonalRamp": [
-          "#b23a2c",
-          "#d27565",
-          "#ecc3ba",
-          "#e3e6e1",
-          "#b9dcc4",
-          "#62a87d",
-          "#2e7d4f",
-          "#f6f7f4"
+          "#c2412f",
+          "#8e3b31",
+          "#4a2b2b",
+          "#272e39",
+          "#22412f",
+          "#2b6a45",
+          "#3d9a62",
+          "#10151d"
         ],
-        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on paper; tiles interpolate between stops on a 0.55 power curve."
+        "note": "Ramp is the seven-stop diverging heat scale (minus to plus) on the night ground; tiles interpolate between stops on a 0.55 power curve."
       },
-      "paper": {
+      "ground": {
         "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#f6f7f4",
+        "displayName": "Night Ground",
+        "canonical": "#10151d",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
-      "paper-white": {
+      "ground-raised": {
         "role": "neutral",
-        "displayName": "Paper White",
-        "canonical": "#ffffff",
+        "displayName": "Raised Ground",
+        "canonical": "#161c26",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
-      "paper-shade": {
+      "ground-shade": {
         "role": "neutral",
-        "displayName": "Paper Shade",
-        "canonical": "#eceee9",
+        "displayName": "Shade Ground",
+        "canonical": "#1c2330",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#16202c",
+        "displayName": "Cream Ink",
+        "canonical": "#efe9dc",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
       "ink-soft": {
         "role": "neutral",
         "displayName": "Ink Soft",
-        "canonical": "#46515c",
+        "canonical": "#c9c3b6",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#5d6770",
+        "canonical": "#9d998f",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#dde1dc",
+        "canonical": "#283140",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
       "hairline-strong": {
         "role": "neutral",
         "displayName": "Hairline Strong",
-        "canonical": "#c4cac3",
+        "canonical": "#38414f",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ]
       },
-      "hairline-ink": {
+      "hairline-cream": {
         "role": "neutral",
-        "displayName": "Ink Hairline (9 % ink)",
-        "canonical": "#16202c17",
+        "displayName": "Cream Hairline (11 % cream)",
+        "canonical": "#efe9dc1c",
         "tonalRamp": [
-          "#16202c",
-          "#2b3540",
-          "#46515c",
-          "#5d6770",
-          "#c4cac3",
-          "#dde1dc",
-          "#eceee9",
-          "#f6f7f4"
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
         ],
         "note": "Alpha colour; ramp shows the opaque neutral family it sits on."
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
+        ]
+      },
+      "field-ink": {
+        "role": "neutral",
+        "displayName": "Field Ink",
+        "canonical": "#16202c",
+        "tonalRamp": [
+          "#10151d",
+          "#161c26",
+          "#1c2330",
+          "#283140",
+          "#38414f",
+          "#9d998f",
+          "#c9c3b6",
+          "#efe9dc"
+        ]
       }
     },
     "typographyMeta": {
@@ -464,18 +569,18 @@
       },
       {
         "name": "tile-seam",
-        "value": "inset 0 0 0 2px #ffffff",
-        "purpose": "White seam between heat tiles."
+        "value": "inset 0 0 0 2px #10151d",
+        "purpose": "Seam of night ground between heat tiles."
       },
       {
         "name": "tile-selected",
-        "value": "inset 0 0 0 2px #ffffff, inset 0 0 0 4px #16202c",
+        "value": "inset 0 0 0 2px #10151d, inset 0 0 0 4px #efe9dc",
         "purpose": "Selected heat tile."
       },
       {
         "name": "marker-halo",
-        "value": "0 0 0 3px #f6f7f4",
-        "purpose": "Paper halo around the current-value dot on key-figure bars."
+        "value": "0 0 0 3px #10151d",
+        "purpose": "Ground halo around the current-value dot on key-figure bars."
       }
     ],
     "motion": [
@@ -543,9 +648,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one primary action; ink in every view, never the note colour.",
+      "description": "The one primary action; cream ink in every view, never the note colour.",
       "html": "<button class=\"ds-knopf\">Zur Watchlist</button>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-knopf{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--on);border:0;border-radius:6px;padding:10px 18px;min-height:44px;font-size:15.5px;font-weight:600;cursor:pointer;transition:background .2s} .ds-knopf:hover{background:#2b3540} .ds-knopf:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-knopf{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--auf-ink);border:0;border-radius:6px;padding:10px 18px;min-height:44px;font-size:15.5px;font-weight:600;cursor:pointer;transition:background .2s} .ds-knopf:hover{background:var(--ink2)} .ds-knopf:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
@@ -553,23 +658,23 @@
       "refersTo": "button-secondary",
       "description": "Quiet alternative action and \"mehr\" loader.",
       "html": "<button class=\"ds-knopf-aus\">Mehr anzeigen</button>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-knopf-aus{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);background:none;color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:10px 18px;min-height:44px;font-size:15.5px;font-weight:500;cursor:pointer;transition:border-color .2s} .ds-knopf-aus:hover{border-color:var(--sonne)} .ds-knopf-aus:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-knopf-aus{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:10px 18px;min-height:44px;font-size:15.5px;font-weight:500;cursor:pointer;transition:border-color .2s} .ds-knopf-aus:hover{border-color:var(--sonne)} .ds-knopf-aus:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
     },
     {
       "name": "Segment Switch",
       "kind": "chip",
       "refersTo": "seg-option-active",
-      "description": "Period and mode switch; active option in ink.",
+      "description": "Period and mode switch; active option in cream ink.",
       "html": "<div class=\"ds-seg\" role=\"group\"><button class=\"an\">1 Tag</button><button>1 Woche</button><button>1 Monat</button><button>1 Jahr</button></div>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-seg{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:inline-flex;gap:2px;padding:2px;background:var(--bg3);border:1px solid var(--line);border-radius:6px} .ds-seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink3);padding:6px 15px;min-height:36px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s} .ds-seg button:hover{color:var(--ink)} .ds-seg button.an{background:var(--ink);color:var(--on);font-weight:600} .ds-seg button:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-seg{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:inline-flex;gap:2px;padding:2px;background:var(--bg3);border:1px solid var(--line);border-radius:6px} .ds-seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink3);padding:6px 15px;min-height:36px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s} .ds-seg button:hover{color:var(--ink)} .ds-seg button.an{background:var(--ink);color:var(--auf-ink);font-weight:600} .ds-seg button:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "nav-link-active",
-      "description": "Header nav; active view underlined in its note colour.",
+      "description": "Header nav; active view underlined in its note colour's light reading.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"an\">Heute</a><a href=\"#\">Alle Werte</a><a href=\"#\">Unterbewertet</a><a href=\"#\">Screener</a><a href=\"#\">Watchlist <span class=\"ds-zahl\">3</span></a></nav>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-nav{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:flex;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 8px} .ds-nav a{position:relative;padding:10px;font-size:14.5px;color:var(--ink3);text-decoration:none} .ds-nav a:hover{color:var(--ink)} .ds-nav a.an{color:var(--ink);font-weight:500} .ds-nav a.an::after{content:\"\";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:var(--sonne)} .ds-nav a:focus-visible{outline:2px solid var(--sonne);outline-offset:2px;border-radius:6px} .ds-zahl{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--ink);color:var(--on);font-size:12px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-nav{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:flex;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 8px} .ds-nav a{position:relative;padding:10px;font-size:14.5px;color:var(--ink3);text-decoration:none} .ds-nav a:hover{color:var(--ink)} .ds-nav a.an{color:var(--ink);font-weight:500} .ds-nav a.an::after{content:\"\";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:var(--sonne2)} .ds-nav a:focus-visible{outline:2px solid var(--sonne);outline-offset:2px;border-radius:6px} .ds-zahl{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--ink);color:var(--auf-ink);font-size:12px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}"
     },
     {
       "name": "Input Field",
@@ -577,7 +682,7 @@
       "refersTo": "input-field",
       "description": "Text and number fields in filters, Sparplan and alarm.",
       "html": "<label class=\"ds-feld\">Monatlicher Betrag<input type=\"text\" value=\"100 €\"></label>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-feld{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--ink3)} .ds-feld input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;transition:border-color .2s} .ds-feld input:hover{border-color:var(--ink3)} .ds-feld input:focus{outline:0;border-color:var(--sonne)}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-feld{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--ink3)} .ds-feld input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;transition:border-color .2s} .ds-feld input:hover{border-color:var(--ink3)} .ds-feld input:focus{outline:0;border-color:var(--sonne)}"
     },
     {
       "name": "Note Field",
@@ -585,44 +690,49 @@
       "refersTo": "note-field",
       "description": "Full-bleed head of every view: note colour, guilloche waves, white type, microtext line. In the build the waves are guilloche.svg (white strokes at 13 % opacity, stretched 100% 100%); the snippet inlines a short sample of them.",
       "html": "<section class=\"ds-schein\"><h1>Freundlich</h1><p>62 % der Aktien steigen heute.</p></section>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-schein{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);position:relative;color:var(--on);background:var(--sonne);padding:32px 28px 40px;overflow:hidden;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 100%27 preserveAspectRatio=%27none%27%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-opacity=%27.13%27 stroke-width=%27.8%27%3E%3Cpath d=%27M0 20C50 5 100 35 150 20S250 5 300 20S380 30 400 18%27/%3E%3Cpath d=%27M0 40C50 25 100 55 150 40S250 25 300 40S380 50 400 38%27/%3E%3Cpath d=%27M0 60C50 45 100 75 150 60S250 45 300 60S380 70 400 58%27/%3E%3Cpath d=%27M0 80C50 65 100 95 150 80S250 65 300 80S380 90 400 78%27/%3E%3C/g%3E%3C/svg%3E\");background-size:100% 100%} .ds-schein h1{margin:0;font-size:56px;font-weight:800;line-height:.92;letter-spacing:-.04em} .ds-schein p{margin:10px 0 0;font-size:18px;line-height:1.45;color:#fffffff0;max-width:36ch} .ds-schein::after{content:\"MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100 · MÄRKTE · AKTIEN · ETFS · FONDS\" / \"\";position:absolute;left:0;right:0;bottom:10px;font-size:6.5px;font-weight:600;line-height:1;letter-spacing:.32em;white-space:nowrap;overflow:hidden;color:#ffffff8c;pointer-events:none}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-schein{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);position:relative;color:var(--on);background:var(--sonne);padding:32px 28px 40px;overflow:hidden;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 100%27 preserveAspectRatio=%27none%27%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-opacity=%27.13%27 stroke-width=%27.8%27%3E%3Cpath d=%27M0 20C50 5 100 35 150 20S250 5 300 20S380 30 400 18%27/%3E%3Cpath d=%27M0 40C50 25 100 55 150 40S250 25 300 40S380 50 400 38%27/%3E%3Cpath d=%27M0 60C50 45 100 75 150 60S250 45 300 60S380 70 400 58%27/%3E%3Cpath d=%27M0 80C50 65 100 95 150 80S250 65 300 80S380 90 400 78%27/%3E%3C/g%3E%3C/svg%3E\");background-size:100% 100%} .ds-schein h1{margin:0;font-size:56px;font-weight:800;line-height:.92;letter-spacing:-.04em} .ds-schein p{margin:10px 0 0;font-size:18px;line-height:1.45;color:#fffffff0;max-width:36ch} .ds-schein::after{content:\"MÄRKTE · AKTIEN · ETFS · FONDS · DAX · MDAX · EURO STOXX 50 · S&P 500 · NASDAQ 100 · MÄRKTE · AKTIEN · ETFS · FONDS\" / \"\";position:absolute;left:0;right:0;bottom:10px;font-size:6.5px;font-weight:600;line-height:1;letter-spacing:.32em;white-space:nowrap;overflow:hidden;color:#ffffff8c;pointer-events:none}"
     },
     {
       "name": "Hairline Section with Movers",
       "kind": "custom",
       "refersTo": "heat-tile",
-      "description": "Section on paper under a 1.5px ink rule, rows divided by hairlines, signed tabular changes.",
+      "description": "Section on the night ground under a 1.5px cream rule, rows divided by hairlines, signed tabular changes.",
       "html": "<section class=\"ds-board\"><h2>Gewinner</h2><ol><li><b>1</b><span>Rheinmetall</span><em class=\"up\">+4,2 %</em></li><li><b>2</b><span>SAP</span><em class=\"up\">+2,8 %</em></li><li><b>3</b><span>Bayer</span><em class=\"down\">−1,9 %</em></li></ol></section>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-board{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);border-top:1.5px solid var(--ink);padding:16px 0 6px;color:var(--ink)} .ds-board h2{margin:0 0 6px;font-size:28px;font-weight:750;letter-spacing:-.008em;line-height:1.04} .ds-board ol{list-style:none;margin:0;padding:0} .ds-board li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 6px;border-top:1px solid var(--haar);cursor:pointer} .ds-board li:hover{background:#16202c06} .ds-board b{font-size:15px;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums} .ds-board span{font-weight:500} .ds-board em{font-style:normal;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums} .up{color:var(--up)} .down{color:var(--down)}"
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-board{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);border-top:1.5px solid var(--ink);padding:16px 0 6px;color:var(--ink)} .ds-board h2{margin:0 0 6px;font-size:28px;font-weight:750;letter-spacing:-.008em;line-height:1.04} .ds-board ol{list-style:none;margin:0;padding:0} .ds-board li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 6px;border-top:1px solid var(--haar);cursor:pointer} .ds-board li:hover{background:#efe9dc0a} .ds-board b{font-size:15px;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums} .ds-board span{font-weight:500} .ds-board em{font-style:normal;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums} .up{color:var(--up)} .down{color:var(--down)}"
     },
     {
       "name": "Heat Tile",
       "kind": "custom",
       "refersTo": "heat-tile",
-      "description": "Treemap tile filled from the diverging heat scale, white seam, ink ring when selected.",
-      "html": "<div class=\"ds-hm\"><button class=\"ds-hm-k\" style=\"background:#62a87d\"><span>Industrie</span><b>+1,4 %</b></button><button class=\"ds-hm-k an\" style=\"background:#e3e6e1\"><span>Versorger</span><b>+0,1 %</b></button><button class=\"ds-hm-k\" style=\"background:#d27565\"><span>Chemie</span><b>−1,1 %</b></button></div>",
-      "css": ":host{--bg:#f6f7f4;--bg2:#ffffff;--bg3:#eceee9;--line:#dde1dc;--line2:#c4cac3;--haar:#16202c17;--ink:#16202c;--ink2:#46515c;--ink3:#5d6770;--on:#ffffff;--sonne:#2f6fa8;--up:#2e7d4f;--down:#c2412f;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-hm{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg3)} .ds-hm-k{font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:96px;padding:12px 14px;border:0;border-radius:3px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 2px #fff;transition:filter .25s,box-shadow .25s} .ds-hm-k span{font-size:14px;font-weight:500} .ds-hm-k b{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums} .ds-hm-k:hover{filter:brightness(.95) saturate(1.1)} .ds-hm-k.an{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--ink)} .ds-hm-k:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
+      "description": "Treemap tile filled from the diverging heat scale, seam of ground, cream ring when selected; dark text on bright stops, white on dark ones.",
+      "html": "<div class=\"ds-hm\"><button class=\"ds-hm-k\" style=\"background:#3d9a62\"><span>Industrie</span><b>+2,6 %</b></button><button class=\"ds-hm-k ds-hell an\" style=\"background:#272e39\"><span>Versorger</span><b>+0,1 %</b></button><button class=\"ds-hm-k ds-hell\" style=\"background:#c2412f\"><span>Chemie</span><b>−2,4 %</b></button></div>",
+      "css": ":host{--bg:#10151d;--bg2:#161c26;--bg3:#1c2330;--line:#283140;--line2:#38414f;--haar:#efe9dc1c;--ink:#efe9dc;--ink2:#c9c3b6;--ink3:#9d998f;--on:#ffffff;--auf-ink:#10151d;--sonne:#2f6fa8;--sonne2:#8dbbe6;--up:#5cc28a;--down:#ff806c;--sans:\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif} .ds-hm{font-family:var(--sans,\"Hanken Grotesk\",\"Helvetica Neue\",Arial,sans-serif);display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg)} .ds-hm-k{font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:96px;padding:12px 14px;border:0;border-radius:3px;text-align:left;color:#10151d;cursor:pointer;box-shadow:inset 0 0 0 2px var(--bg);transition:filter .25s,box-shadow .25s} .ds-hm-k span{font-size:14px;font-weight:500} .ds-hm-k b{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums} .ds-hm-k:hover{filter:brightness(.95) saturate(1.1)} .ds-hm-k.ds-hell{color:#fff} .ds-hm-k.an{box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 4px var(--ink)} .ds-hm-k:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}"
     }
   ],
   "narrative": {
     "northStar": "The Printed Note",
-    "overview": "Märkte is printed like money. The page is cool paper white with dark ink, ruled by hairlines the way a security print is ruled by fine lines, and every view carries the colour of one Euro note: Heute and Erklärungen are the 20 € blue, Alle Werte and Screener the 5 € grey, Unterbewertet and Wissen the 200 € ochre, Vergleich the 50 € orange, Sparplan the 100 € green, Watchlist the 500 € violet. That colour lives in one place per view: a full-bleed note field at the top, filled with faint white guilloche waves and closed by a line of microtext, plus the small marks of selection (nav underline, checked box, sorted column, focus ring).\n\nThe signature is the daily rosette on the Heute field: a guilloche rosette of interlaced hypotrochoid bands drawn from the day's real market data. Its lobe count comes from the share of stocks that are up, its depth from the spread between the strongest and weakest sector, its rotation from the average move. Everything below the field is print, not app: sections sit directly on paper under a 1.5px ink rule, lists and tables are separated by hairlines, numbers are set in tabular figures, and nothing rests on a card, a shadow or a decorative gradient.\n\nOne typeface, Hanken Grotesk (self-hosted), carries brand, headings, prose, labels and every figure. Density is calm and editorial for reading views and tighter for tables and the screener; the note field is the only loud surface on any screen.",
+    "overview": "Märkte is printed like money, at night: the \"Nachtdruck\" palette. The ground is a deep intaglio blue-black (not paper white) with warm cream ink like banknote paper, ruled by hairlines the way a security print is ruled by fine lines, and a faint guilloche texture lies over the whole page. Every view carries the colour of one Euro note: Heute and Erklärungen are the 20 € blue, Alle Werte and Screener the 5 € grey, Unterbewertet and Wissen the 200 € ochre, Vergleich the 50 € orange, Sparplan the 100 € green, Watchlist the 500 € violet. That colour lives in one place per view at its printed shade: a full-bleed note field at the top, filled with faint white guilloche waves and closed by a line of microtext, plus the fills of selection (checked box, focus ring, text selection). Where the note colour has to read as text or a thin line on the dark ground (nav underline, sorted column, chips, quiet links), it switches to its light reading.\n\nThe signature is the daily rosette on the Heute field: a guilloche rosette of interlaced hypotrochoid bands drawn from the day's real market data. Its lobe count comes from the share of stocks that are up, its depth from the spread between the strongest and weakest sector, its rotation from the average move. Everything below the field is print, not app: sections sit directly on the ground under a 1.5px cream rule, lists and tables are separated by hairlines, numbers are set in tabular figures, and nothing rests on a card, a shadow or a decorative gradient.\n\nOne typeface, Hanken Grotesk (self-hosted), carries brand, headings, prose, labels and every figure. Density is calm and editorial for reading views and tighter for tables and the screener; the note field is the only loud surface on any screen.",
     "keyCharacteristics": [
-      "Cool paper (#f6f7f4, not cream) with ink (#16202c) and two hairline weights.",
-      "One Euro-note colour per view, carried by the full-bleed note field and the selection marks only.",
+      "Night ground (#10151d) with cream ink (#efe9dc), two hairline weights and a fixed guilloche texture at opacity .32.",
+      "One Euro-note colour per view: printed shade for the note field and selection fills, light reading for text and thin lines.",
       "Data-drawn guilloche rosette as the signature; static guilloche waves and microtext as the field's texture.",
       "Hanken Grotesk for everything; tabular figures for every number.",
-      "Print structure: 1.5px ink top rules and hairline dividers instead of cards; flat charts."
+      "Print structure: 1.5px cream top rules and hairline dividers instead of cards; flat charts."
     ],
     "rules": [
       {
         "name": "The One Note Rule",
-        "body": "Each view shows exactly one note colour, and only in the note field and the marks of selection. It never appears on badges, rank numbers, links or general emphasis.",
+        "body": "Each view shows exactly one note colour, and only in the note field and the marks of selection. It never appears on badges, rank numbers or general emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Reading Rule",
+        "body": "On the night ground a note colour is never set as text or a thin line at its printed shade; it uses its light reading (`--sonne2`). The printed shade is kept for fields and fills.",
         "section": "colors"
       },
       {
         "name": "The Contrast Before Fidelity Rule",
-        "body": "A note colour that cannot carry white text at 4.5:1 is darkened (50 € and 100 €) or switches its field text to ink (200 € ochre). Legibility wins over the exact printed shade.",
+        "body": "A note colour that cannot carry white text at 4.5:1 is darkened (50 € and 100 €) or switches its field text to dark ink #16202c (200 € ochre). Legibility wins over the exact printed shade.",
         "section": "colors"
       },
       {
@@ -652,22 +762,23 @@
       }
     ],
     "dos": [
-      "Do give each view exactly one Euro-note colour through `body[data-v]` overriding `--sonne`, and use it only for the note field and selection marks.",
-      "Do open every view with the full-bleed note field: guilloche waves, white type (ink on 200 € ochre), microtext line with empty alt text.",
+      "Do give each view exactly one Euro-note colour through `body[data-v]` overriding `--sonne` and `--sonne2`, and use it only for the note field and selection marks.",
+      "Do use the light reading (`--sonne2`) whenever the note colour is text or a thin line on the night ground.",
+      "Do open every view with the full-bleed note field: guilloche waves, white type (dark ink #16202c on 200 € ochre), microtext line with empty alt text.",
       "Do draw the Heute rosette from the data: lobes from the share up, depth from the sector spread, rotation from the average.",
-      "Do separate sections with a 1.5px ink top rule and rows with hairlines, directly on paper.",
+      "Do separate sections with a 1.5px cream top rule and rows with hairlines, directly on the ground.",
       "Do set every number in Hanken Grotesk 600 with tabular figures, and give every change a sign (+ / −).",
-      "Do keep primary buttons ink with white text and controls at 6px radius.",
+      "Do keep primary buttons cream with night-ground text and controls at 6px radius.",
       "Do end every view with the source, delay and \"Keine Anlageberatung\" footnote."
     ],
     "donts": [
       "Don't put sections, filters or list items on cards with fills, borders all round or shadows.",
       "Don't use gradients as decoration; chart areas are flat at fill-opacity .07, and the heat legend bar is the only gradient.",
-      "Don't use a note colour for badges, links, rank numbers or as a direction signal.",
-      "Don't bring back the night weather world: dark ground, sun yellow, weather icons, Newsreader, IBM Plex.",
+      "Don't use a note colour for badges, rank numbers or as a direction signal.",
+      "Don't bring back the old weather world: sun yellow, weather icons, Newsreader, IBM Plex.",
       "Don't add a second typeface.",
       "Don't put a small upper-case label above a headline as a kicker; labels name data columns and groups only.",
-      "Don't use a note colour at its printed shade where white text on it falls under 4.5:1; darken it or switch the field text to ink."
+      "Don't use a note colour at its printed shade where white text on it falls under 4.5:1; darken it or switch the field text to dark ink."
     ]
   }
 }

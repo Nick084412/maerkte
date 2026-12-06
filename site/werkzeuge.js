@@ -194,7 +194,7 @@ async function reihe(s, jahre) {
   return v;
 }
 const tagMs = iso => Date.parse(iso + 'T12:00:00Z');
-const FARB = ['#16202c', '#2f6fa8', '#b85d1c', '#6a4f8f'];
+const FARB = ['#efe9dc', '#5b9ad6', '#f0a066', '#b9a2dc'];
 
 /* ---------- Vergleich ---------- */
 let vg = store.get('vergleich', { l: ['EUNL.DE', 'SXR8.DE'], j: 3 }), vgInit = false, vgRO;
@@ -340,10 +340,10 @@ function spZeichnen(svg, v, cur) {
   let jahre = ''; for (let j = j0 + 1; j <= j1; j += js) jahre += `<text x="${X(Date.UTC(j, 0, 1))}" y="${H - 8}" fill="var(--ink3)" font-size="12" text-anchor="middle">${j}</text>`;
   const wert = v.map(x => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
   const gez = v.map(x => `${X(x[0]).toFixed(1)},${Y(x[2]).toFixed(1)}`).join(' ');
-  svg.innerHTML = `${ticks}${jahre}<polygon points="${X(t0)},${B} ${wert} ${X(t1)},${B}" fill="var(--sonne)" fill-opacity=".07"/>
-    <polyline points="${wert}" fill="none" stroke="var(--sonne)" stroke-width="2.2" stroke-linejoin="round"/>
+  svg.innerHTML = `${ticks}${jahre}<polygon points="${X(t0)},${B} ${wert} ${X(t1)},${B}" fill="var(--sonne2)" fill-opacity=".07"/>
+    <polyline points="${wert}" fill="none" stroke="var(--sonne2)" stroke-width="2.2" stroke-linejoin="round"/>
     <polyline points="${gez}" fill="none" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <g font-size="13" font-weight="600"><rect x="${L + 6}" y="${T}" width="12" height="3" fill="var(--sonne)"/><text x="${L + 24}" y="${T + 5}" fill="var(--ink)">Wert des Depots</text>
+    <g font-size="13" font-weight="600"><rect x="${L + 6}" y="${T}" width="12" height="3" fill="var(--sonne2)"/><text x="${L + 24}" y="${T + 5}" fill="var(--ink)">Wert des Depots</text>
     <rect x="${L + 150}" y="${T}" width="12" height="3" fill="var(--ink2)"/><text x="${L + 168}" y="${T + 5}" fill="var(--ink2)">Eingezahlt</text></g>
     <line id="sp-hl" y1="${T + 12}" y2="${B}" stroke="var(--ink3)" stroke-dasharray="3 3" visibility="hidden"/><g id="sp-tip" visibility="hidden"></g>`;
   svg.onpointermove = ev => {

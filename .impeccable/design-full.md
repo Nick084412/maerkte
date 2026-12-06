@@ -3,30 +3,37 @@ name: Märkte
 description: Banknote. An explanatory market site printed like money, each view in the colour of a Euro note.
 colors:
   note-20-blue: "#2f6fa8"
-  note-20-blue-deep: "#24578a"
   note-5-grey: "#5f6e76"
   note-200-ochre: "#b4862b"
   note-50-orange: "#b85d1c"
   note-100-green: "#2f7a4c"
   note-500-violet: "#6a4f8f"
-  up: "#2e7d4f"
-  down: "#c2412f"
-  heat-minus-3: "#b23a2c"
-  heat-minus-2: "#d27565"
-  heat-minus-1: "#ecc3ba"
-  heat-zero: "#e3e6e1"
-  heat-plus-1: "#b9dcc4"
-  heat-plus-2: "#62a87d"
-  heat-plus-3: "#2e7d4f"
-  paper: "#f6f7f4"
-  paper-white: "#ffffff"
-  paper-shade: "#eceee9"
-  ink: "#16202c"
-  ink-soft: "#46515c"
-  ink-muted: "#5d6770"
-  hairline: "#dde1dc"
-  hairline-strong: "#c4cac3"
-  hairline-ink: "#16202c17"
+  note-20-blue-light: "#8dbbe6"
+  note-5-grey-light: "#b4c0c6"
+  note-200-ochre-light: "#e0b65e"
+  note-50-orange-light: "#f0a066"
+  note-100-green-light: "#7cc99a"
+  note-500-violet-light: "#b9a2dc"
+  up: "#5cc28a"
+  down: "#ff806c"
+  heat-minus-3: "#c2412f"
+  heat-minus-2: "#8e3b31"
+  heat-minus-1: "#4a2b2b"
+  heat-zero: "#272e39"
+  heat-plus-1: "#22412f"
+  heat-plus-2: "#2b6a45"
+  heat-plus-3: "#3d9a62"
+  ground: "#10151d"
+  ground-raised: "#161c26"
+  ground-shade: "#1c2330"
+  ink: "#efe9dc"
+  ink-soft: "#c9c3b6"
+  ink-muted: "#9d998f"
+  hairline: "#283140"
+  hairline-strong: "#38414f"
+  hairline-cream: "#efe9dc1c"
+  field-white: "#ffffff"
+  field-ink: "#16202c"
 typography:
   display:
     fontFamily: "Hanken Grotesk, Helvetica Neue, Arial, sans-serif"
@@ -130,12 +137,12 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-white}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.control}"
     padding: "10px 18px"
     height: "44px"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.ground-raised}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
     padding: "10px 18px"
@@ -148,7 +155,7 @@ components:
     height: "36px"
   seg-option-active:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper-white}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.control}"
   nav-link:
     textColor: "{colors.ink-muted}"
@@ -156,30 +163,30 @@ components:
   nav-link-active:
     textColor: "{colors.ink}"
   input-field:
-    backgroundColor: "{colors.paper-white}"
+    backgroundColor: "{colors.ground-raised}"
     textColor: "{colors.ink}"
     rounded: "{rounded.field}"
     padding: "10px 12px"
     height: "44px"
   search-trigger:
-    backgroundColor: "{colors.paper-white}"
+    backgroundColor: "{colors.ground-raised}"
     textColor: "{colors.ink-muted}"
     rounded: "{rounded.pill}"
     height: "40px"
   checkbox-checked:
     backgroundColor: "{colors.note-20-blue}"
-    textColor: "{colors.paper-white}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.check}"
     size: "18px"
   note-field:
     backgroundColor: "{colors.note-20-blue}"
-    textColor: "{colors.paper-white}"
+    textColor: "{colors.field-white}"
     padding: "clamp(26px, 3.4vw, 44px) 0 clamp(34px, 3.8vw, 50px)"
   note-field-ochre:
     backgroundColor: "{colors.note-200-ochre}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.field-ink}"
   heat-tile:
-    textColor: "{colors.ink}"
+    textColor: "{colors.ground}"
     typography: "{typography.figure-tile}"
     rounded: "{rounded.tile}"
     padding: "12px 14px"
@@ -191,49 +198,53 @@ components:
 
 **Creative North Star: "The Printed Note"**
 
-Märkte is printed like money. The page is cool paper white with dark ink, ruled by hairlines the way a security print is ruled by fine lines, and every view carries the colour of one Euro note: Heute and Erklärungen are the 20 € blue, Alle Werte and Screener the 5 € grey, Unterbewertet and Wissen the 200 € ochre, Vergleich the 50 € orange, Sparplan the 100 € green, Watchlist the 500 € violet. That colour lives in one place per view: a full-bleed note field at the top, filled with faint white guilloche waves and closed by a line of microtext, plus the small marks of selection (nav underline, checked box, sorted column, focus ring).
+Märkte is printed like money, at night: the "Nachtdruck" palette. The ground is a deep intaglio blue-black (not paper white) with warm cream ink like banknote paper, ruled by hairlines the way a security print is ruled by fine lines, and a faint guilloche texture lies over the whole page. Every view carries the colour of one Euro note: Heute and Erklärungen are the 20 € blue, Alle Werte and Screener the 5 € grey, Unterbewertet and Wissen the 200 € ochre, Vergleich the 50 € orange, Sparplan the 100 € green, Watchlist the 500 € violet. That colour lives in one place per view at its printed shade: a full-bleed note field at the top, filled with faint white guilloche waves and closed by a line of microtext, plus the fills of selection (checked box, focus ring, text selection). Where the note colour has to read as text or a thin line on the dark ground (nav underline, sorted column, chips, quiet links), it switches to its light reading.
 
-The signature is the daily rosette on the Heute field: a guilloche rosette of interlaced hypotrochoid bands drawn from the day's real market data. Its lobe count comes from the share of stocks that are up, its depth from the spread between the strongest and weakest sector, its rotation from the average move. Everything below the field is print, not app: sections sit directly on paper under a 1.5px ink rule, lists and tables are separated by hairlines, numbers are set in tabular figures, and nothing rests on a card, a shadow or a decorative gradient.
+The signature is the daily rosette on the Heute field: a guilloche rosette of interlaced hypotrochoid bands drawn from the day's real market data. Its lobe count comes from the share of stocks that are up, its depth from the spread between the strongest and weakest sector, its rotation from the average move. Everything below the field is print, not app: sections sit directly on the ground under a 1.5px cream rule, lists and tables are separated by hairlines, numbers are set in tabular figures, and nothing rests on a card, a shadow or a decorative gradient.
 
 One typeface, Hanken Grotesk (self-hosted), carries brand, headings, prose, labels and every figure. Density is calm and editorial for reading views and tighter for tables and the screener; the note field is the only loud surface on any screen.
 
 **Key Characteristics:**
-- Cool paper (#f6f7f4, not cream) with ink (#16202c) and two hairline weights.
-- One Euro-note colour per view, carried by the full-bleed note field and the selection marks only.
+- Night ground (#10151d) with cream ink (#efe9dc), two hairline weights and a fixed guilloche texture at opacity .32.
+- One Euro-note colour per view: printed shade for the note field and selection fills, light reading for text and thin lines.
 - Data-drawn guilloche rosette as the signature; static guilloche waves and microtext as the field's texture.
 - Hanken Grotesk for everything; tabular figures for every number.
-- Print structure: 1.5px ink top rules and hairline dividers instead of cards; flat charts.
+- Print structure: 1.5px cream top rules and hairline dividers instead of cards; flat charts.
 
 ## Colors
 
-Paper and ink carry the page; one note colour per view marks where you are; green and red are reserved for direction.
+Night ground and cream ink carry the page; one note colour per view marks where you are; green and red are reserved for direction.
 
 ### Primary
-- **20 € Blue** (note-20-blue): the default note colour and the value of `--sonne` on Heute and Erklärungen. Fills the note field, underlines the active nav link, fills checked boxes, colours the sorted column, focus ring, selection, the chart line of the visitor's own series. Its deep step (note-20-blue-deep) is used for hover and chip text.
-- **The per-view note colours** override `--sonne` (and its deep and 10 % soft steps) via `body[data-v]`: **5 € Grey** (note-5-grey) for Alle Werte and Screener; **200 € Ochre** (note-200-ochre) for Unterbewertet and Wissen; **50 € Orange** (note-50-orange) for Vergleich, a contrast adaptation of the note's #d0702a so white text holds 4.5:1; **100 € Green** (note-100-green) for Sparplan, a contrast adaptation of #3d8a58; **500 € Violet** (note-500-violet) for Watchlist.
+- **20 € Blue** (note-20-blue): the default note colour and the value of `--sonne` on Heute and Erklärungen. Fills the note field, checked boxes, the focus ring and text selection, and borders toasts.
+- **The per-view note colours** override `--sonne` via `body[data-v]`: **5 € Grey** (note-5-grey) for Alle Werte and Screener; **200 € Ochre** (note-200-ochre) for Unterbewertet and Wissen; **50 € Orange** (note-50-orange) for Vergleich, a contrast adaptation of the note's #d0702a so white text holds 4.5:1; **100 € Green** (note-100-green) for Sparplan, a contrast adaptation of #3d8a58; **500 € Violet** (note-500-violet) for Watchlist. The printed shades are unchanged from the light print.
+- **Light readings** (note-20-blue-light, note-5-grey-light, note-200-ochre-light, note-50-orange-light, note-100-green-light, note-500-violet-light): the value of `--sonne2` per view. They carry the note colour as text and thin lines on the night ground: the 3px active-nav underline, the sorted table column, chips, filter summaries, quiet link buttons and hover text.
 
 ### Secondary
-- **Rising Green** (up): positive changes, always with a "+" sign; also the heat scale's strongest plus step and the Termine dividend tag.
-- **Falling Red** (down): negative changes, always with a typographic minus.
+- **Rising Green** (up): positive changes, always with a "+" sign; also the Termine dividend tag. Its 12 % tint (#5cc28a1f) is the soft fill.
+- **Falling Red** (down): negative changes, always with a typographic minus; soft fill #ff806c1f.
 
 ### Tertiary: the heat scale
-- **Seven flat stops** (heat-minus-3 through heat-plus-3) form a diverging red, grey, green scale for the sector and country map. Tile fills are interpolated between stops on a 0.55 power curve, scaled to the selected period. The only gradient on the site is the small legend bar under the map that shows this scale.
+- **Seven flat stops** (heat-minus-3 through heat-plus-3) form a diverging scale for the sector and country map that runs from a saturated red through dark, desaturated tiles near zero to a saturated green, so the strongest moves glow and calm sectors sink into the ground. Tile fills are interpolated between stops on a 0.55 power curve, scaled to the selected period. The only gradient on the site is the small legend bar under the map that shows this scale.
 
 ### Comparison series
-- Vergleich draws up to four series in ink, 20 € blue, 50 € orange and 500 € violet (in that order). Series colours never signal direction.
+- Vergleich draws up to four series in cream #efe9dc, blue #5b9ad6, orange #f0a066 and violet #b9a2dc (in that order); line-end dots carry a ground-raised ring. Series colours never signal direction.
 
 ### Neutral
-- **Cool Paper** (paper): page ground, header (at 95 % with blur), detail drawer.
-- **Paper White** (paper-white): inputs, search trigger, toasts, and every piece of text set on a note field.
-- **Paper Shade** (paper-shade): segment track, heat-map ground.
-- **Ink** (ink): text, the 1.5px section rule, primary buttons, active segment, nav badge.
-- **Ink Soft** (ink-soft) and **Ink Muted** (ink-muted): secondary prose; labels, inactive nav, captions, footnotes (5.4:1 on paper).
-- **Hairline** (hairline), **Hairline Strong** (hairline-strong), **Ink Hairline** (hairline-ink, 9 % ink): dividers between rows, filter bands and table heads; header and drawer edges.
+- **Night Ground** (ground): page ground, detail drawer, heat-map ground and tile seams; also the text on ink-filled controls (`--auf-ink`). The sticky header is this ground at 94 % (#10151df0) with blur.
+- **Raised Ground** (ground-raised): inputs, selects, secondary buttons, "mehr", search trigger, popovers and toasts.
+- **Shade Ground** (ground-shade): segment track.
+- **Cream Ink** (ink): text, the 1.5px section rule, primary buttons, active segment, nav badge, selected-tile ring. Link underlines are cream at 30 % (#efe9dc4d); row hover is a cream wash at 4 % (#efe9dc0a).
+- **Ink Soft** (ink-soft) and **Ink Muted** (ink-muted): secondary prose; labels, inactive nav, captions, footnotes.
+- **Hairline** (hairline), **Hairline Strong** (hairline-strong), **Cream Hairline** (hairline-cream, 11 % cream): dividers between rows, filter bands and table heads; field borders; header and drawer edges.
+- **Field White** (field-white) and **Field Ink** (field-ink): text set on a note field. White on every field except the 200 € ochre, which keeps the dark #16202c it had in the light print.
 
 ### Named Rules
-**The One Note Rule.** Each view shows exactly one note colour, and only in the note field and the marks of selection. It never appears on badges, rank numbers, links or general emphasis.
+**The One Note Rule.** Each view shows exactly one note colour, and only in the note field and the marks of selection. It never appears on badges, rank numbers or general emphasis.
 
-**The Contrast Before Fidelity Rule.** A note colour that cannot carry white text at 4.5:1 is darkened (50 € and 100 €) or switches its field text to ink (200 € ochre). Legibility wins over the exact printed shade.
+**The Light Reading Rule.** On the night ground a note colour is never set as text or a thin line at its printed shade; it uses its light reading (`--sonne2`). The printed shade is kept for fields and fills.
+
+**The Contrast Before Fidelity Rule.** A note colour that cannot carry white text at 4.5:1 is darkened (50 € and 100 €) or switches its field text to dark ink #16202c (200 € ochre). Legibility wins over the exact printed shade.
 
 **The Sign-First Rule.** Direction is carried by the sign (+ / −) first; green and red only reinforce it. Inside a note field, changes are set in white with their sign, not in green or red.
 
@@ -263,19 +274,19 @@ Paper and ink carry the page; one note colour per view marks where you are; gree
 
 ## Layout
 
-Centred container of 1320px with gutters of max(3.5vw, 16px). The header is sticky (brand, horizontally scrolling nav, search) with the index band below it. The first block of each view is the note field: it breaks out to full bleed, sits flush under the header and is followed by 22 to 28px of paper. On Heute the field is a three-column grid (text, key figures behind a white 25 % rule, rosette at 160 to 210px); the start grid below is map (1.55fr) beside movers (1fr), stacking under 1060px. Sections are separated by a 1.5px ink rule with 16px above their content; rows use 12px vertical padding, Erklärungen 26px.
+Centred container of 1320px with gutters of max(3.5vw, 16px). The header is sticky (brand, horizontally scrolling nav, search) with the index band below it. The first block of each view is the note field: it breaks out to full bleed, sits flush under the header and is followed by 22 to 28px of ground. On Heute the field is a three-column grid (text, key figures behind a white 25 % rule, rosette at 160 to 210px); the start grid below is map (1.55fr) beside movers (1fr), stacking under 1060px. Sections are separated by a 1.5px cream rule with 16px above their content; rows use 12px vertical padding, Erklärungen 26px.
 
 Responsive: at 900px and below the field becomes one column, the rosette moves into a row with its caption to its right (110px, 92px under 520px), and the three key figures move under a white rule, top-aligned in three columns. Tables drop optional columns under 760 and 700px; Termine drop the type column under 520px.
 
 ## Elevation & Depth
 
-Flat print. Nothing resting in the layout has a shadow; depth is conveyed by the ink rule, hairlines and the one coloured field. Shadows appear only on things that float over the page.
+Flat print on a night ground. Nothing resting in the layout has a shadow; depth is conveyed by the cream rule, hairlines, the one coloured field and a single fixed texture: `guilloche.svg` repeated down the page (100% × 46vh) behind everything at opacity .32. Floating layers (drawer, popovers, toasts) separate from the page mainly by the raised ground and a hairline border; their casts are kept as shipped.
 
 ### Shadow Vocabulary
-- **Drawer cast** (`box-shadow: -24px 0 60px -20px #16202c33`): the detail drawer over the dimmed page (#16202c66 scrim).
+- **Drawer cast** (`box-shadow: -24px 0 60px -20px #16202c33`): the detail drawer over the #16202c66 scrim.
 - **Popover cast** (`box-shadow: 0 24px 50px -18px #16202c33`): search results and suggestion lists.
 - **Toast cast** (`box-shadow: 0 18px 40px -14px #16202c33`): alarm toasts.
-- **Tile seam** (`box-shadow: inset 0 0 0 2px #ffffff`), selected tile adds `inset 0 0 0 4px #16202c`.
+- **Tile seam** (`box-shadow: inset 0 0 0 2px #10151d`): the ground showing between heat tiles; the selected tile adds `inset 0 0 0 4px #efe9dc`.
 
 ### Named Rules
 **The Flat Print Rule.** Resting sections, lists, rows and filters get no shadow and no card fill.
@@ -290,32 +301,32 @@ Mostly square print geometry: sections and lists have no radius, the heat map ha
 
 ### Buttons
 - **Shape:** gently rounded (6px).
-- **Primary:** ink fill with white text, 600 weight, at least 44px tall. Primary is ink in every view, never the note colour.
-- **Secondary:** transparent with a hairline-strong border and ink text.
+- **Primary:** cream ink fill with night-ground text, 600 weight, at least 44px tall. Primary is ink in every view, never the note colour.
+- **Secondary:** raised ground with a hairline-strong border and cream text.
 - **Hover / Focus:** focus ring is 2px in the view's note colour, offset 2px.
 
 ### Segment switches
-- Paper-shade track with a hairline border and 2px padding; options ink-muted 400; active option ink fill, white, 600. Small variant 32px tall.
+- Shade-ground track with a hairline border and 2px padding; options ink-muted 400; active option cream fill, night-ground text, 600. Small variant 32px tall.
 
 ### Navigation
-- Text links in ink-muted 14.5px; active link turns ink 500 with a 3px underline in the view's note colour. Watchlist count is a small ink badge. On narrow screens the nav scrolls horizontally and the search trigger collapses to its icon.
+- Text links in ink-muted 14.5px; active link turns cream 500 with a 3px underline in the view's light reading. Watchlist count is a small cream badge with night-ground figures. On narrow screens the nav scrolls horizontally and the search trigger collapses to its icon.
 
 ### Inputs / Fields
-- **Style:** paper-white fill, hairline-strong border, 10px radius, 44px tall; selects carry an ink-muted chevron.
+- **Style:** raised-ground fill, hairline-strong border, 10px radius, 44px tall; selects carry a chevron.
 - **Focus:** border turns the note colour.
-- **Checkbox:** 18px, 5px radius; checked fills the note colour with a white tick.
+- **Checkbox:** 18px, 5px radius; checked fills the note colour with a night-ground tick.
 
 ### Note field (signature)
-The full-bleed head of every view (the Heute "Lage" and each view's first title row): note colour with `guilloche.svg` (white waves at 13 % opacity, stretched to fit), white headline and text, and a microtext line along the bottom edge in white at 55 % opacity (ink in the ochre field). The microtext is a CSS `::after` with empty alt text so screen readers skip it.
+The full-bleed head of every view (the Heute "Lage" and each view's first title row): note colour at its printed shade with `guilloche.svg` (white waves at 13 % opacity, stretched to fit), white headline and text, and a microtext line along the bottom edge in white at 55 % opacity (dark ink #16202c in the ochre field). The microtext is a CSS `::after` with empty alt text so screen readers skip it.
 
 ### Daily rosette (signature)
 An SVG of two counter-rotating sets of seven hypotrochoid bands plus an inner six-band ring, white 0.55px strokes at 82 % opacity inside two thin rings. Lobes = round(4 + share up / 7), clamped 5 to 17; depth from the sector spread, clamped .18 to .62; rotation = average change × 40°. A short white caption under it (beside it on mobile) explains how it is drawn.
 
 ### Heat map
-Treemap of sectors or countries on paper-shade, tiles filled by the heat scale, separated by a 2px white seam; selected tile gets an inner ink ring. Flat tiles place name and value side by side. Tile text follows the contrast test in `farbe()` (ink on light fills, white where ink falls under 3:1); white on the deepest stops passes 4.5:1.
+Treemap of sectors or countries on the night ground, tiles filled by the heat scale, separated by a 2px seam of ground; selected tile gets an inner cream ring. Flat tiles place name and value side by side. Tile text follows the contrast test in `farbe()`: night-ground text (#10151d) on the bright stops, white on the dark stops near zero.
 
 ### Hairline lists and tables
-Movers, Termine, Erklärungen, detail facts and tables are open rows on paper divided by hairlines, with a faint ink wash (#16202c06) on hover. Table heads use the label style above a hairline-strong rule.
+Movers, Termine, Erklärungen, detail facts and tables are open rows on the ground divided by hairlines, with a faint cream wash (#efe9dc0a) on hover. Table heads use the label style above a hairline-strong rule; the sorted column is set in the light reading.
 
 ### Footnote
 Every view ends with an ink-muted 13px footnote naming the source, the delay and "Keine Anlageberatung".
@@ -323,19 +334,20 @@ Every view ends with an ink-muted 13px footnote naming the source, the delay and
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give each view exactly one Euro-note colour through `body[data-v]` overriding `--sonne`, and use it only for the note field and selection marks.
-- **Do** open every view with the full-bleed note field: guilloche waves, white type (ink on 200 € ochre), microtext line with empty alt text.
+- **Do** give each view exactly one Euro-note colour through `body[data-v]` overriding `--sonne` and `--sonne2`, and use it only for the note field and selection marks.
+- **Do** use the light reading (`--sonne2`) whenever the note colour is text or a thin line on the night ground.
+- **Do** open every view with the full-bleed note field: guilloche waves, white type (dark ink #16202c on 200 € ochre), microtext line with empty alt text.
 - **Do** draw the Heute rosette from the data: lobes from the share up, depth from the sector spread, rotation from the average.
-- **Do** separate sections with a 1.5px ink top rule and rows with hairlines, directly on paper.
+- **Do** separate sections with a 1.5px cream top rule and rows with hairlines, directly on the ground.
 - **Do** set every number in Hanken Grotesk 600 with tabular figures, and give every change a sign (+ / −).
-- **Do** keep primary buttons ink with white text and controls at 6px radius.
+- **Do** keep primary buttons cream with night-ground text and controls at 6px radius.
 - **Do** end every view with the source, delay and "Keine Anlageberatung" footnote.
 
 ### Don't:
 - **Don't** put sections, filters or list items on cards with fills, borders all round or shadows.
 - **Don't** use gradients as decoration; chart areas are flat at fill-opacity .07, and the heat legend bar is the only gradient.
-- **Don't** use a note colour for badges, links, rank numbers or as a direction signal.
-- **Don't** bring back the night weather world: dark ground, sun yellow, weather icons, Newsreader, IBM Plex.
+- **Don't** use a note colour for badges, rank numbers or as a direction signal.
+- **Don't** bring back the old weather world: sun yellow, weather icons, Newsreader, IBM Plex.
 - **Don't** add a second typeface.
 - **Don't** put a small upper-case label above a headline as a kicker; labels name data columns and groups only.
-- **Don't** use a note colour at its printed shade where white text on it falls under 4.5:1; darken it or switch the field text to ink.
+- **Don't** use a note colour at its printed shade where white text on it falls under 4.5:1; darken it or switch the field text to dark ink.
