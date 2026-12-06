@@ -328,7 +328,7 @@ function sucheTreffer() {
 function ansicht() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('wert-')) { detail(h.slice(5)); return }
-  const v = ['start', 'alle', 'unterbewertet', 'screener', 'vergleich', 'sparplan', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
+  const v = ['start', 'alle', 'unterbewertet', 'screener', 'vergleich', 'sparplan', 'depots', 'watchlist', 'erklaerungen', 'wissen'].includes(h) ? h : 'start';
   store.set('view', v);
   $$('.view').forEach(x => x.hidden = x.id !== 'v-' + v);
   document.body.dataset.v = v;
@@ -338,6 +338,7 @@ function ansicht() {
   if (v === 'unterbewertet') window.MK.unterbewertet?.();
   if (v === 'vergleich') window.MK.vergleich?.();
   if (v === 'sparplan') window.MK.sparplan?.();
+  if (v === 'depots') window.MK.depots?.();
   window.scrollTo({ top: 0 });
 }
 function alles() {

@@ -405,7 +405,7 @@ function termineDetail(s) {
   return `<section class="d-sek"><h3>Termine &amp; Dividende</h3><dl class="fakten">${f.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`;
 }
 
-Object.assign(M, { wetter, vergleich, sparplan, termine, termineDetail });
+Object.assign(M, { wetter, vergleich, sparplan, termine, termineDetail, vorschlag, reihe, statistik, linien });
 M.bereit?.then(() => { M.kzLaden?.().then(() => { termine() }); });
 if (location.hash === '#vergleich') M.bereit?.then(vergleich);
 if (location.hash === '#sparplan') M.bereit?.then(sparplan);

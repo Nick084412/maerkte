@@ -1,0 +1,256 @@
+{
+/* Depots vergleichen: bis zu drei Depots (z. B. Kundendepot, Vorschlag, eigener Vorschlag),
+   Rückblick auf die Wertentwicklung, Streuung nach Anlageklasse und Region, kurzes Feedback.
+   Alles bleibt in diesem Browser (localStorage), nichts wird übertragen. */
+const M = window.MK;
+const { $, $$, esc, pc, kl } = M;
+const nf0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const proz = x => nf0.format(Math.round(x)) + ' %';
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('maerkte:' + k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem('maerkte:' + k, JSON.stringify(v)) } catch { } }
+};
+const X_ICON = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+const NAMEN = ['Kundendepot', 'Vorschlag', 'Eigener Vorschlag'];
+const FARB = ['var(--v0)', 'var(--v1)', 'var(--v2)'];
+const leer = () => NAMEN.map(n => ({ name: n, m: 'eur', pos: [] }));
+let dp = store.get('depots', null);
+if (!dp || !Array.isArray(dp.l)) dp = { l: leer(), j: 5 };
+let dpInit = false, dpRO, timer;
+
+/* ---------- Einordnung der Werte ---------- */
+const EUROPA = ['Frankreich', 'Niederlande', 'Irland', 'Italien', 'Spanien', 'Luxemburg', 'Belgien', 'Finnland', 'Österreich', 'Dänemark', 'Schweden', 'Norwegen', 'Portugal', 'Jersey', 'Großbritannien', 'Schweiz'];
+const WELT = { USA: 72, Europa: 13, Deutschland: 2, 'Asien-Pazifik': 9, Sonstige: 4 };
+const ALLWELT = { USA: 63, Europa: 11, Deutschland: 2, 'Schwellenländer': 11, 'Asien-Pazifik': 8, Sonstige: 5 };
+const MISCH = /Kaldemorgen|Value Event/i;
+function klasse(u) {
+  if (u.t === 'aktie') return 'Aktien';
+  if (/Geldmarkt|Overnight/i.test(u.n)) return 'Geldmarkt';
+  if (u.g === 'Anleihen') return 'Anleihen';
+  if (u.g === 'Rohstoffe') return 'Gold';
+  if (u.g === 'Krypto') return 'Krypto';
+  if (MISCH.test(u.n)) return 'Mischfonds';
+  return 'Aktien';
+}
+function regionen(u, stb) {
+  if (u.t === 'aktie') {
+    const la = stb?.la || u.r;
+    return { [la === 'Deutschland' ? 'Deutschland' : la === 'USA' ? 'USA' : EUROPA.includes(la) ? 'Europa' : 'Sonstige']: 100 };
+  }
+  if (/DAX|MDAX/.test(u.n)) return { Deutschland: 100 };
+  if (u.g === 'USA' || /^SPDR US/.test(u.n)) return { USA: 100 };
+  if (/Euro Stoxx 50|EMU/.test(u.n)) return { Deutschland: 28, Europa: 72 };
+  if (u.g === 'Europa' || /Europe/.test(u.n)) return { Deutschland: 13, Europa: 87 };
+  if (u.g === 'Schwellenländer') return { 'Schwellenländer': 100 };
+  if (u.g === 'Asien') return { 'Asien-Pazifik': 100 };
+  if (/ACWI|All-World|IMI/.test(u.n)) return ALLWELT;
+  return WELT;
+}
+const BREIT = u => u.t !== 'aktie' && klasse(u) === 'Aktien' && u.g !== 'Themen' && !/Technology|Semiconductor/i.test(u.n);
+const THEMA = u => u.g === 'Themen' || u.g === 'Krypto' || /Technology/i.test(u.n);
+
+/* ---------- Gewichte ---------- */
+function gewichte(d) {
+  const U = M.UNI();
+  const p = d.pos.filter(x => U[x.s] && x.b > 0);
+  const sum = p.reduce((a, x) => a + x.b, 0);
+  return sum ? p.map(x => ({ s: x.s, w: x.b / sum, u: U[x.s] })) : [];
+}
+
+/* ---------- Aufbau ---------- */
+function depots() {
+  if (!dpInit) {
+    dpInit = true;
+    $('#dp-liste').innerHTML = dp.l.map((d, i) => `<div class="dp-depot" data-i="${i}">
+      <div class="dp-kopf"><i class="farbe" style="background:${FARB[i]}"></i><input class="dp-name" value="${esc(d.name)}" aria-label="Name von Depot ${i + 1}" maxlength="40"></div>
+      <div class="seg klein dp-modus" role="group" aria-label="Eingabe als"><button type="button" data-m="eur">Betrag in €</button><button type="button" data-m="pct">Anteil in %</button></div>
+      <ul class="dp-pos"></ul>
+      <div class="vg-add"><input type="search" class="dp-q" autocomplete="off" placeholder="Wert hinzufügen, z. B. „MSCI World“" aria-label="Wert zu ${esc(d.name)} hinzufügen"><ul class="vorschlag"></ul></div>
+      <p class="dp-summe"></p>
+      <div class="dp-aktion"><select class="dp-kopie" aria-label="Positionen aus anderem Depot übernehmen"></select><button type="button" class="link dp-leeren">Leeren</button></div>
+    </div>`).join('');
+    $$('.dp-depot').forEach(el => {
+      const i = +el.dataset.i;
+      M.vorschlag($('.dp-q', el), $('.vorschlag', el), s => {
+        const d = dp.l[i];
+        if (!d.pos.some(x => x.s === s)) d.pos.push({ s, b: d.m === 'pct' ? 10 : 1000 });
+        speichern(); positionen(i); setTimeout(() => $(`.dp-pos li[data-s="${CSS.escape(s)}"] input`, el)?.select(), 0);
+      });
+    });
+    const liste = $('#dp-liste');
+    liste.addEventListener('input', e => {
+      const el = e.target.closest('.dp-depot'); if (!el) return; const i = +el.dataset.i, d = dp.l[i];
+      if (e.target.classList.contains('dp-name')) { d.name = e.target.value.trim() || NAMEN[i]; speichern(true); kopieListen(); return }
+      const li = e.target.closest('li[data-s]');
+      if (li && e.target.matches('input[type=number]')) { const p = d.pos.find(x => x.s === li.dataset.s); if (p) { p.b = Math.max(0, +e.target.value || 0); summe(i); speichern(true) } }
+    });
+    liste.addEventListener('click', e => {
+      const el = e.target.closest('.dp-depot'); if (!el) return; const i = +el.dataset.i, d = dp.l[i];
+      const m = e.target.closest('[data-m]');
+      if (m && m.dataset.m !== d.m) {
+        // Umrechnen, damit die Gewichte gleich bleiben
+        const sum = d.pos.reduce((a, x) => a + x.b, 0) || 1;
+        d.pos.forEach(x => x.b = m.dataset.m === 'pct' ? Math.round(x.b / sum * 1000) / 10 : Math.round(x.b / sum * 10000));
+        d.m = m.dataset.m; speichern(); positionen(i); return;
+      }
+      const weg = e.target.closest('[data-weg]');
+      if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
+      if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; speichern(); positionen(i) }
+    });
+    liste.addEventListener('change', e => {
+      if (!e.target.classList.contains('dp-kopie') || e.target.value === '') return;
+      const i = +e.target.closest('.dp-depot').dataset.i, von = dp.l[+e.target.value];
+      dp.l[i].pos = von.pos.map(x => ({ ...x })); dp.l[i].m = von.m;
+      e.target.value = ''; speichern(); positionen(i);
+    });
+    $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
+  }
+  dp.l.forEach((_, i) => positionen(i));
+  kopieListen();
+  auswerten();
+}
+function speichern(spaeter) {
+  store.set('depots', dp);
+  clearTimeout(timer);
+  if (spaeter) timer = setTimeout(auswerten, 450); else auswerten();
+}
+function kopieListen() {
+  $$('.dp-depot').forEach(el => {
+    const i = +el.dataset.i;
+    $('.dp-kopie', el).innerHTML = '<option value="">Übernehmen aus …</option>' + dp.l.map((d, k) => k === i ? '' : `<option value="${k}">${esc(d.name)}</option>`).join('');
+  });
+}
+function positionen(i) {
+  const el = $(`.dp-depot[data-i="${i}"]`), d = dp.l[i], U = M.UNI();
+  $$('.dp-modus button', el).forEach(b => b.classList.toggle('an', b.dataset.m === d.m));
+  $('.dp-pos', el).innerHTML = d.pos.filter(x => U[x.s]).map(x => { const u = U[x.s]; return `<li data-s="${esc(x.s)}">
+    <span class="nm">${esc(u.n)}<small>${esc(M.TYP[u.t])}${u.g && u.g !== M.TYP[u.t] ? ' · ' + esc(u.g) : ''}</small></span>
+    <span class="ein"><input type="number" min="0" step="${d.m === 'pct' ? '0.5' : '100'}" value="${x.b}" inputmode="decimal" aria-label="${d.m === 'pct' ? 'Anteil' : 'Betrag'} ${esc(u.n)}"><i>${d.m === 'pct' ? '%' : '€'}</i></span>
+    <button type="button" data-weg="${esc(x.s)}" aria-label="${esc(u.n)} entfernen">${X_ICON}</button></li>` }).join('');
+  summe(i);
+}
+function summe(i) {
+  const el = $(`.dp-depot[data-i="${i}"]`), d = dp.l[i];
+  const s = d.pos.reduce((a, x) => a + x.b, 0), n = d.pos.length;
+  $('.dp-summe', el).innerHTML = !n ? 'Noch leer.' : d.m === 'pct'
+    ? `${n} ${n === 1 ? 'Position' : 'Positionen'} · Summe ${nf1.format(s)} %${Math.abs(s - 100) > 0.5 ? ' <span class="hin">(wird auf 100 % umgerechnet)</span>' : ''}`
+    : `${n} ${n === 1 ? 'Position' : 'Positionen'} · ${nf0.format(s)} €`;
+}
+
+/* ---------- Auswertung ---------- */
+function verteilung(w) {
+  const STB = M.STB(), kl = {}, reg = {};
+  let aktien = 0;
+  for (const x of w) {
+    const k = klasse(x.u); kl[k] = (kl[k] || 0) + x.w * 100;
+    if (k === 'Aktien' || k === 'Mischfonds') {
+      const f = k === 'Mischfonds' ? 0.5 : 1; aktien += x.w * f;
+      for (const [r, p] of Object.entries(regionen(x.u, STB[x.s]))) reg[r] = (reg[r] || 0) + x.w * f * p;
+    }
+  }
+  for (const r in reg) reg[r] /= aktien || 1;
+  return { kl, reg, aktien: aktien * 100 };
+}
+function streuung(w) {
+  const einzel = w.filter(x => x.u.t === 'aktie'), breit = w.filter(x => BREIT(x.u)).reduce((a, x) => a + x.w, 0);
+  const maxE = Math.max(0, ...einzel.map(x => x.w));
+  const eff = 1 / w.reduce((a, x) => a + (BREIT(x.u) ? x.w * x.w / 20 : x.w * x.w), 0);
+  if (maxE > 0.25 || eff < 4) return ['eng', 'Eng gestreut'];
+  if (breit >= 0.5 || eff >= 15) return ['breit', 'Breit gestreut'];
+  return ['mittel', 'Mittel gestreut'];
+}
+function feedback(d, w, st, vt, ref, refName) {
+  const f = [], U = M.UNI();
+  if (st) {
+    f.push(`${st.pa != null ? `Im Rückblick ${pc(st.pa)} pro Jahr` : `Im Rückblick ${pc(st.ges)}`}; der größte Rückgang lag bei ${pc(st.dd)}.`);
+    if (ref) {
+      const dPa = (st.pa ?? st.ges) - (ref.pa ?? ref.ges), dVol = st.vol - ref.vol;
+      const vol = Math.abs(dVol) < 1.5 ? 'ähnlicher Schwankung' : dVol > 0 ? `mehr Schwankung (${nf1.format(dVol)} Punkte)` : `weniger Schwankung (${nf1.format(-dVol)} Punkte)`;
+      f.push(`Gegenüber „${refName}“: ${Math.abs(dPa) < 0.3 ? 'etwa gleiche Rendite' : `${nf1.format(Math.abs(dPa))} Punkte ${dPa > 0 ? 'mehr' : 'weniger'} Rendite${st.pa != null ? ' pro Jahr' : ''}`} bei ${vol}.`);
+    }
+  }
+  const sort = [...w].sort((a, b) => b.w - a.w), top = sort[0];
+  const einzel = sort.filter(x => x.u.t === 'aktie');
+  if (einzel[0] && einzel[0].w > 0.1) f.push(`Klumpen: ${M.kurzName ? M.kurzName(einzel[0].u.n) : einzel[0].u.n} macht allein ${proz(einzel[0].w * 100)} aus, viel hängt an einer Firma.`);
+  else if (top && BREIT(top.u) && top.w >= 0.4) f.push(`Breite Basis: ${proz(top.w * 100)} in ${top.u.n}.`);
+  const usa = vt.reg.USA || 0, de = vt.reg.Deutschland || 0, sl = vt.reg['Schwellenländer'] || 0;
+  if (vt.aktien > 0) {
+    if (usa >= 60) f.push(`Rund ${proz(usa)} des Aktienanteils stecken in US-Firmen.`);
+    if (de >= 40) f.push(`Starker Heimatfokus: ${proz(de)} des Aktienanteils in Deutschland.`);
+    if (sl < 1 && vt.aktien >= 50) f.push('Schwellenländer wie China oder Indien sind nicht dabei.');
+  }
+  const puffer = (vt.kl.Anleihen || 0) + (vt.kl.Geldmarkt || 0), gold = vt.kl.Gold || 0;
+  if (puffer + gold < 1 && vt.aktien >= 95) f.push('Reines Aktiendepot: kein Puffer aus Anleihen, Geldmarkt oder Gold.');
+  else if (puffer + gold >= 1) f.push(`Puffer: ${proz(puffer)} Anleihen und Geldmarkt${gold >= 1 ? `, ${proz(gold)} Gold` : ''}.`);
+  const thema = w.filter(x => THEMA(x.u)).reduce((a, x) => a + x.w, 0) * 100;
+  if (thema >= 10) f.push(`${proz(thema)} in Themen-ETFs, Technologie-Fonds oder Krypto: der schwankungsreichere Teil.`);
+  const welt = w.filter(x => x.u.t !== 'aktie' && BREIT(x.u) && (x.u.g === 'Welt' || x.u.g === 'USA' || x.u.g === 'Dividende'));
+  if (welt.length >= 2) f.push(`Überschneidung: ${welt.slice(0, 2).map(x => x.u.n).join(' und ')} enthalten zu einem großen Teil dieselben Firmen.`);
+  if (welt.length && einzel.some(x => /S&P 500|DAX|Euro Stoxx/.test(x.u.g))) f.push('Die Einzelaktien sind großenteils auch schon in den Welt- oder Index-ETFs enthalten.');
+  const fonds = w.filter(x => x.u.t === 'fonds').reduce((a, x) => a + x.w, 0) * 100;
+  if (fonds >= 1) f.push(`${proz(fonds)} in aktiven Fonds: die laufenden Kosten sind meist deutlich höher als bei ETFs (hier nicht eingerechnet).`);
+  return f;
+}
+function balken(obj, reihenfolge) {
+  return reihenfolge.filter(k => (obj[k] || 0) >= 0.5).map(k => `<li><span>${esc(k)}</span><b>${proz(obj[k])}</b><i style="width:${Math.min(100, obj[k]).toFixed(1)}%"></i></li>`).join('');
+}
+async function auswerten() {
+  $$('#dp-zr button').forEach(b => b.classList.toggle('an', +b.dataset.j === dp.j));
+  const aktiv = dp.l.map((d, i) => ({ d, i, w: gewichte(d) })).filter(x => x.w.length);
+  const box = $('#dp-ausw');
+  if (!aktiv.length) { box.hidden = true; $('#dp-hinweis').hidden = false; return }
+  box.hidden = false; $('#dp-hinweis').hidden = true;
+  const U = M.UNI(), syms = [...new Set(aktiv.flatMap(x => x.w.map(p => p.s)))];
+  const R = Object.fromEntries(await Promise.all(syms.map(async s => [s, await M.reihe(s, dp.j)])));
+  const mit = syms.filter(s => R[s].length > 1), ohne = syms.filter(s => R[s].length <= 1);
+  let start = '', grund = '';
+  for (const s of mit) if (R[s][0][0] > start) { start = R[s][0][0]; grund = s }
+  const soll = new Date(); soll.setFullYear(soll.getFullYear() - dp.j);
+  const verkuerzt = mit.length && Date.parse(start) - soll.getTime() > 60 * 864e5;
+  // gemeinsames Raster: letzter Kurs je Monat (bis 1 Jahr: je Woche)
+  const schluessel = iso => dp.j <= 1 ? Math.floor(Date.parse(iso) / (7 * 864e5)) : iso.slice(0, 7);
+  const tage = [...new Set(mit.flatMap(s => R[s].map(x => x[0])))].filter(t => t >= start).sort();
+  const raster = []; tage.forEach((t, k) => { if (k === tage.length - 1 || schluessel(tage[k + 1]) !== schluessel(t)) raster.push(t) });
+  if (raster[0] !== start && start) raster.unshift(start);
+  const preise = {};
+  for (const s of mit) { const r = R[s]; let k = 0; preise[s] = raster.map(t => { while (k < r.length - 1 && r[k + 1][0] <= t) k++; return r[k][1] }) }
+  const norm = [], stats = [];
+  dp.l.forEach((d, i) => {
+    const a = aktiv.find(x => x.i === i); if (!a) { norm[i] = []; return }
+    const w = a.w.filter(x => preise[x.s]), sw = w.reduce((q, x) => q + x.w, 0);
+    if (!w.length || raster.length < 2) { norm[i] = []; return }
+    let v = 100; const r = [[Date.parse(raster[0] + 'T12:00:00Z'), 100, raster[0]]];
+    for (let k = 1; k < raster.length; k++) { v *= w.reduce((q, x) => q + x.w / sw * preise[x.s][k] / preise[x.s][k - 1], 0); r.push([Date.parse(raster[k] + 'T12:00:00Z'), v, raster[k]]) }
+    norm[i] = r; stats[i] = M.statistik(r);
+  });
+  const svg = $('#dp-fig');
+  const draw = () => M.linien(svg, norm, start);
+  dpRO?.disconnect(); dpRO = new ResizeObserver(draw); dpRO.observe(svg);
+  const jahre = raster.length > 1 ? (Date.parse(raster[raster.length - 1]) - Date.parse(raster[0])) / 3.156e10 : 0;
+  $('#dp-zeit').innerHTML = !mit.length ? 'Für diese Werte gibt es keinen Kursverlauf.'
+    : `Gerechnet ab ${M.datumDE(start)} (${jahre >= 1 ? nf1.format(jahre).replace(',0', '') + ' Jahre' : Math.round(jahre * 12) + ' Monate'})${verkuerzt ? `, weil ${esc(U[grund].n)} erst seitdem Kurse hat` : ''}.${ohne.length ? ` Ohne Kursverlauf und darum nicht eingerechnet: ${ohne.map(s => esc(U[s].n)).join(', ')}.` : ''}`;
+  const V = aktiv.map(a => ({ ...a, vt: verteilung(a.w), sg: streuung(a.w) }));
+  const zelle = (f, cls) => V.map(a => { const st = stats[a.i]; const x = st ? f(st, a) : null; return `<td class="n ${cls ? cls(x) : ''}">${x == null ? '–' : x}</td>` }).join('');
+  $('#dp-tab').innerHTML = `<thead><tr><th class="l"></th>${V.map(a => `<th><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td class="l">Entwicklung gesamt</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st ? kl(st.ges) : ''}">${st ? pc(st.ges) : '–'}</td>` }).join('')}</tr>
+    <tr><td class="l">pro Jahr</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st?.pa != null ? kl(st.pa) : ''}">${st?.pa != null ? pc(st.pa) : '–'}</td>` }).join('')}</tr>
+    <tr><td class="l">Schwankung pro Jahr</td>${zelle(st => nf1.format(st.vol) + ' %')}</tr>
+    <tr><td class="l">Größter Rückgang</td>${V.map(a => { const st = stats[a.i]; return `<td class="n down">${st ? pc(st.dd) : '–'}</td>` }).join('')}</tr>
+    <tr><td class="l">Positionen</td>${V.map(a => `<td class="n">${a.w.length}</td>`).join('')}</tr>
+    <tr><td class="l">Größte Position</td>${V.map(a => `<td class="n">${proz(Math.max(...a.w.map(x => x.w)) * 100)}</td>`).join('')}</tr>
+    <tr><td class="l">Aktienanteil</td>${V.map(a => `<td class="n">${proz(a.vt.aktien)}</td>`).join('')}</tr>
+    <tr><td class="l">Streuung</td>${V.map(a => `<td class="n"><span class="dp-marke ${a.sg[0]}">${a.sg[0][0].toUpperCase() + a.sg[0].slice(1)}</span></td>`).join('')}</tr></tbody>`;
+  const ref = V[0];
+  $('#dp-feedback').innerHTML = V.map((a, n) => `<article class="dp-fb">
+    <h3><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</h3>
+    <p class="dp-marke ${a.sg[0]}">${a.sg[1]}</p>
+    <ul class="dp-punkte">${feedback(a.d, a.w, stats[a.i], a.vt, n ? stats[ref.i] : null, ref.d.name).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <h4>Anlageklassen</h4><ul class="dp-balken">${balken(a.vt.kl, ['Aktien', 'Mischfonds', 'Anleihen', 'Geldmarkt', 'Gold', 'Krypto'])}</ul>
+    ${a.vt.aktien > 0 ? `<h4>Aktienanteil nach Region <small>(ETFs geschätzt)</small></h4><ul class="dp-balken">${balken(a.vt.reg, ['USA', 'Deutschland', 'Europa', 'Schwellenländer', 'Asien-Pazifik', 'Sonstige'])}</ul>` : ''}
+  </article>`).join('');
+}
+
+Object.assign(M, { depots });
+if (location.hash === '#depots') M.bereit?.then(depots);
+}

@@ -196,7 +196,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Märkte
-Colors: note-20-blue #2f6fa8, note-5-grey #5f6e76, note-200-ochre #b4862b, note-50-orange #b85d1c, note-100-green #2f7a4c, note-500-violet #6a4f8f, ground #10151d, ground-raised #161c26, ink #efe9dc, ink-muted #9d998f (+22 more in the frontmatter: light readings, up/down, heat scale, hairlines, field text)
+Colors: note-10-carmine #a3364b (Depots; light reading #ee95a5, paper reading #86293b), note-20-blue #2f6fa8, note-5-grey #5f6e76, note-200-ochre #b4862b, note-50-orange #b85d1c, note-100-green #2f7a4c, note-500-violet #6a4f8f, ground #10151d, ground-raised #161c26, ink #efe9dc, ink-muted #9d998f (+22 more in the frontmatter: light readings, up/down, heat scale, hairlines, field text)
 Fonts: Hanken Grotesk (display, headline, title, story-title, brand, lead, body, label, microtext, figure-lead, figure-large, figure-tile, drawer-price, figure)
 Spacing: row 12px, rule-gap 16px, gap 22px, story-row 26px, field-block clamp(22px, 2.4vw, 32px), gutter max(3.5vw, 16px), container 1320px
 Radius: tile 3px, check 5px, control 6px, field 10px, overlay 14px, pill 999px
