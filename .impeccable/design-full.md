@@ -361,3 +361,8 @@ Nachtdruck is the default. The header button `#thema` (sun/moon, aria-pressed) t
 ## Appendix: Depots view
 
 The Depots view (site/depots.js, #v-depots) takes the 10 € note: field #a3364b, light reading #ee95a5 (paper theme #86293b). Up to three portfolio columns ruled by a 1.5px ink top line, inline-editable name, Betrag/Anteil segment, position rows on hairlines, then Auswertung: shared line chart (series colours --v0..--v2, same as Vergleich), a metrics table with one column per depot, and per-depot feedback columns with bullet points (6px dot in the light reading), a "Streuung" mark (eng = down colour, breit = up colour, outlined, never filled) and 4px proportion bars in the light reading. All data stays in localStorage (maerkte:depots).
+
+
+## Appendix: Depotauszüge einlesen
+
+Each depot column has a drop field (.dp-ablage: 1.5px dashed hairline, radius 10, upload icon in the light reading; solid border and wash tint while dragging). Files are read in the browser only: PDFs via self-hosted pdf.js (site/lib), scanned pages and images via self-hosted tesseract.js with German data, both loaded lazily. A review list (.dp-import) follows between hairlines: checkbox, matched name with source name, ISIN and file in small muted text, unmatched rows in the down colour with a search field to replace, editable amount; actions "Ins Depot übernehmen" (ink button), "Bisherige Positionen ersetzen", "Verwerfen". ISIN/WKN map: site/isin.json from isin_bauen.py (Xetra instrument list).

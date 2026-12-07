@@ -410,3 +410,33 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-balken i{grid-column:1/-1;height:4px;background:var(--sonne2);border-radius:2px;display:block}
 @media(max-width:980px){.dp-liste{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.dp-pos li{grid-template-columns:minmax(0,1fr) 104px 32px}.dp-tab{font-size:13.5px}.dp-tab td,.dp-tab th{padding:8px 4px}.dp-tab th{white-space:normal;letter-spacing:.02em;vertical-align:bottom;font-size:10.5px}.dp-tab th .farbe{display:block;margin:0 0 4px auto}.dp-tab td.l{min-width:0;max-width:96px}.dp-tab .dp-marke{padding:1px 5px;font-size:11.5px}}
+
+/* Depotauszüge einlesen */
+.dp-ablage{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border:1.5px dashed var(--line2);border-radius:10px;cursor:pointer;color:var(--ink2);font-size:14px;line-height:1.35;transition:border-color .2s,background .2s}
+.dp-ablage:hover,.dp-depot.zieh .dp-ablage{border-color:var(--sonne2);background:rgb(var(--wash) / .04)}
+.dp-depot.zieh .dp-ablage{border-style:solid}
+.dp-ablage input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dp-ablage:focus-within{outline:2px solid var(--sonne2);outline-offset:2px}
+.dp-ablage svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--sonne2)}
+.dp-ablage b{color:var(--ink);font-weight:600}
+.dp-ablage small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+.dp-import{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:12px 0;display:flex;flex-direction:column;gap:10px}
+.dp-imp-status{margin:0;display:flex;gap:10px;align-items:center;color:var(--ink2);font-size:14px}
+.dp-lade{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--sonne2);animation:dreh .9s linear infinite;flex:none}
+@keyframes dreh{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dp-lade{animation:none}}
+.dp-imp-kopf{margin:0;font-size:14px;color:var(--ink2)}.dp-imp-kopf b{color:var(--ink)}
+.dp-imp-fehler{margin:0;font-size:13px;color:var(--down)}
+.dp-imp-liste{list-style:none;margin:0;padding:0}
+.dp-imp-liste li{display:grid;grid-template-columns:20px minmax(0,1fr) 112px;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.dp-imp-liste li>input{margin-top:3px}
+.dp-imp-liste .nm{font-weight:600;font-size:14px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.dp-imp-liste .nm i{font-style:normal;color:var(--down)}
+.dp-imp-liste small{display:block;font-weight:400;font-size:12px;color:var(--ink3);margin-top:2px}
+.dp-imp-liste .vg-add{display:block;margin-top:6px;max-width:none}
+.dp-imp-liste .vg-add input{font-size:14px;min-height:36px;padding:6px 10px}
+.dp-imp-liste .ein{display:flex;align-items:center;gap:5px}.dp-imp-liste .ein i{font-style:normal;color:var(--ink3);font-size:13px}
+.dp-imp-liste .ein input{width:100%;min-width:0;text-align:right;font-variant-numeric:tabular-nums;padding:6px 8px;min-height:34px}
+.dp-imp-aktion{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:13.5px}
+.dp-imp-aktion .haken{display:flex;gap:8px;align-items:center;color:var(--ink2)}
+.dp-imp-aktion .knopf[disabled]{opacity:.45;cursor:not-allowed}

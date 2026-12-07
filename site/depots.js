@@ -18,6 +18,7 @@ const leer = () => NAMEN.map(n => ({ name: n, m: 'eur', pos: [] }));
 let dp = store.get('depots', null);
 if (!dp || !Array.isArray(dp.l)) dp = { l: leer(), j: 5 };
 let dpInit = false, dpRO, timer;
+const imp = [];
 
 /* ---------- Einordnung der Werte ---------- */
 const EUROPA = ['Frankreich', 'Niederlande', 'Irland', 'Italien', 'Spanien', 'Luxemburg', 'Belgien', 'Finnland', 'Österreich', 'Dänemark', 'Schweden', 'Norwegen', 'Portugal', 'Jersey', 'Großbritannien', 'Schweiz'];
@@ -68,6 +69,12 @@ function depots() {
       <ul class="dp-pos"></ul>
       <div class="vg-add"><input type="search" class="dp-q" autocomplete="off" placeholder="Wert hinzufügen, z. B. „MSCI World“" aria-label="Wert zu ${esc(d.name)} hinzufügen"><ul class="vorschlag"></ul></div>
       <p class="dp-summe"></p>
+      <label class="dp-ablage">
+        <input type="file" class="dp-datei" multiple accept=".pdf,application/pdf,image/*">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M3.5 13.5v3h13v-3"/></svg>
+        <span><b>Depotauszüge hierher ziehen</b> oder auswählen<small>PDF oder Bild, auch mehrere. Wird nur in diesem Browser gelesen.</small></span>
+      </label>
+      <div class="dp-import" hidden></div>
       <div class="dp-aktion"><select class="dp-kopie" aria-label="Positionen aus anderem Depot übernehmen"></select><button type="button" class="link dp-leeren">Leeren</button></div>
     </div>`).join('');
     $$('.dp-depot').forEach(el => {
@@ -81,6 +88,7 @@ function depots() {
     const liste = $('#dp-liste');
     liste.addEventListener('input', e => {
       const el = e.target.closest('.dp-depot'); if (!el) return; const i = +el.dataset.i, d = dp.l[i];
+      if (e.target.classList.contains('dp-imp-b')) { const k = +e.target.closest('li').dataset.k; imp[i].pos[k].betrag = Math.max(0, +e.target.value || 0); return }
       if (e.target.classList.contains('dp-name')) { d.name = e.target.value.trim() || NAMEN[i]; speichern(true); kopieListen(); return }
       const li = e.target.closest('li[data-s]');
       if (li && e.target.matches('input[type=number]')) { const p = d.pos.find(x => x.s === li.dataset.s); if (p) { p.b = Math.max(0, +e.target.value || 0); summe(i); speichern(true) } }
@@ -96,19 +104,68 @@ function depots() {
       }
       const weg = e.target.closest('[data-weg]');
       if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
+      if (e.target.closest('.dp-imp-weg')) { imp[i] = null; importZeigen(i); return }
+      if (e.target.closest('.dp-imp-ok')) { importUebernehmen(i, $('.dp-imp-ersetzen', el).checked); return }
       if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; speichern(); positionen(i) }
     });
     liste.addEventListener('change', e => {
+      const de = e.target.closest('.dp-depot'); if (!de) return;
+      if (e.target.classList.contains('dp-datei')) { const f = [...e.target.files]; e.target.value = ''; if (f.length) dateienLesen(+de.dataset.i, f); return }
+      if (e.target.matches('.dp-imp-liste input[type=checkbox]')) { imp[+de.dataset.i].pos[+e.target.closest('li').dataset.k].on = e.target.checked; return }
       if (!e.target.classList.contains('dp-kopie') || e.target.value === '') return;
       const i = +e.target.closest('.dp-depot').dataset.i, von = dp.l[+e.target.value];
       dp.l[i].pos = von.pos.map(x => ({ ...x })); dp.l[i].m = von.m;
       e.target.value = ''; speichern(); positionen(i);
     });
+    // Dateien per Ziehen und Ablegen
+    liste.addEventListener('dragover', e => { const el = e.target.closest('.dp-depot'); if (!el || !e.dataTransfer?.types?.includes('Files')) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; el.classList.add('zieh') });
+    liste.addEventListener('dragleave', e => { const el = e.target.closest('.dp-depot'); if (el && !el.contains(e.relatedTarget)) el.classList.remove('zieh') });
+    liste.addEventListener('drop', e => { const el = e.target.closest('.dp-depot'); if (!el) return; e.preventDefault(); el.classList.remove('zieh'); const f = [...(e.dataTransfer?.files || [])]; if (f.length) dateienLesen(+el.dataset.i, f) });
+    // daneben abgelegte Dateien nicht im Browser öffnen
+    window.addEventListener('dragover', e => { if (document.body.dataset.v === 'depots' && e.dataTransfer?.types?.includes('Files')) e.preventDefault() });
+    window.addEventListener('drop', e => { if (document.body.dataset.v === 'depots') e.preventDefault() });
     $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
   }
   dp.l.forEach((_, i) => positionen(i));
   kopieListen();
   auswerten();
+}
+/* ---------- Depotauszüge einlesen ---------- */
+async function dateienLesen(i, dateien) {
+  imp[i] = { laeuft: true, text: 'Dateien werden gelesen …' }; importZeigen(i);
+  try {
+    const r = await M.einlesen(dateien, t => { if (imp[i]?.laeuft) { imp[i].text = t; importZeigen(i) } });
+    imp[i] = { pos: r.pos.map(p => ({ ...p, on: !!p.s && p.betrag > 0 })), fehler: r.fehler };
+  } catch { imp[i] = { pos: [], fehler: ['Die Dateien konnten nicht gelesen werden.'] } }
+  importZeigen(i);
+}
+function importZeigen(i) {
+  const el = $(`.dp-depot[data-i="${i}"]`), box = $('.dp-import', el), st = imp[i];
+  if (!st) { box.hidden = true; box.innerHTML = ''; return }
+  box.hidden = false;
+  if (st.laeuft) { box.innerHTML = `<p class="dp-imp-status" role="status"><span class="dp-lade" aria-hidden="true"></span>${esc(st.text)}</p>`; return }
+  const U = M.UNI(), erkannt = st.pos.filter(p => p.s).length;
+  box.innerHTML = `<p class="dp-imp-kopf" role="status"><b>${st.pos.length ? `${st.pos.length} ${st.pos.length === 1 ? 'Position' : 'Positionen'} gefunden` : 'Keine Positionen gefunden'}</b>${st.pos.length - erkannt ? `, davon ${st.pos.length - erkannt} nicht zugeordnet` : ''}. Bitte Beträge prüfen.</p>
+    ${st.fehler.length ? `<p class="dp-imp-fehler">${st.fehler.map(esc).join('<br>')}</p>` : ''}
+    ${st.pos.length ? `<ul class="dp-imp-liste">${st.pos.map((p, k) => `<li data-k="${k}" class="${p.s ? 'ok' : 'offen'}">
+      <input type="checkbox" ${p.on ? 'checked' : ''} ${p.s ? '' : 'disabled'} aria-label="${esc(p.s ? U[p.s].n : p.name)} übernehmen">
+      <span class="nm">${p.s ? esc(U[p.s].n) : '<i>Nicht zugeordnet</i>'}<small>${esc(p.name || '–')}${p.isin ? ' · ' + esc(p.isin) : ''} · ${esc(p.datei)}</small>
+        ${p.s ? '' : `<span class="vg-add"><input type="search" class="dp-imp-q" placeholder="Ersetzen durch …" autocomplete="off" aria-label="Wert für ${esc(p.name || 'Position')} suchen"><ul class="vorschlag"></ul></span>`}</span>
+      <span class="ein"><input type="number" class="dp-imp-b" min="0" step="1" value="${p.betrag != null ? Math.round(p.betrag) : ''}" inputmode="decimal" aria-label="Betrag"><i>€</i></span></li>`).join('')}</ul>
+    <div class="dp-imp-aktion"><button type="button" class="knopf dp-imp-ok"${erkannt ? '' : ' disabled'}>Ins Depot übernehmen</button><label class="haken"><input type="checkbox" class="dp-imp-ersetzen"${dp.l[i].pos.length ? '' : ' checked'}> Bisherige Positionen ersetzen</label><button type="button" class="link dp-imp-weg">Verwerfen</button></div>` : '<div class="dp-imp-aktion"><button type="button" class="link dp-imp-weg">Schließen</button></div>'}`;
+  $$('li.offen', box).forEach(li => { const k = +li.dataset.k; M.vorschlag($('.dp-imp-q', li), $('.vorschlag', li), s => { st.pos[k].s = s; st.pos[k].on = st.pos[k].betrag > 0; importZeigen(i) }) });
+}
+function importUebernehmen(i, ersetzen) {
+  const st = imp[i], d = dp.l[i]; if (!st) return;
+  const neu = new Map();
+  for (const p of st.pos) if (p.on && p.s && p.betrag > 0) neu.set(p.s, (neu.get(p.s) || 0) + p.betrag);
+  if (!neu.size) return;
+  if (ersetzen) d.pos = [];
+  else if (d.m === 'pct') { const ges = [...neu.values()].reduce((a, b) => a + b, 0); d.pos.forEach(x => x.b = Math.round(x.b / 100 * ges)) }
+  d.m = 'eur';
+  for (const [s, b] of neu) { const alt = d.pos.find(x => x.s === s); if (alt) alt.b = Math.round(alt.b + b); else d.pos.push({ s, b: Math.round(b) }) }
+  imp[i] = null; importZeigen(i); speichern(); positionen(i);
+  M.toast?.(`${neu.size} ${neu.size === 1 ? 'Position' : 'Positionen'} in „${d.name}“ übernommen`);
 }
 function speichern(spaeter) {
   store.set('depots', dp);
@@ -182,7 +239,7 @@ function feedback(d, w, st, vt, ref, refName) {
   }
   const puffer = (vt.kl.Anleihen || 0) + (vt.kl.Geldmarkt || 0), gold = vt.kl.Gold || 0;
   if (puffer + gold < 1 && vt.aktien >= 95) f.push('Reines Aktiendepot: kein Puffer aus Anleihen, Geldmarkt oder Gold.');
-  else if (puffer + gold >= 1) f.push(`Puffer: ${proz(puffer)} Anleihen und Geldmarkt${gold >= 1 ? `, ${proz(gold)} Gold` : ''}.`);
+  else if (puffer + gold >= 1) f.push(`Puffer: ${[puffer >= 1 ? `${proz(puffer)} Anleihen und Geldmarkt` : '', gold >= 1 ? `${proz(gold)} Gold` : ''].filter(Boolean).join(', ')}.`);
   const thema = w.filter(x => THEMA(x.u)).reduce((a, x) => a + x.w, 0) * 100;
   if (thema >= 10) f.push(`${proz(thema)} in Themen-ETFs, Technologie-Fonds oder Krypto: der schwankungsreichere Teil.`);
   const welt = w.filter(x => x.u.t !== 'aktie' && BREIT(x.u) && (x.u.g === 'Welt' || x.u.g === 'USA' || x.u.g === 'Dividende'));
