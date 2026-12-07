@@ -1,5 +1,53 @@
 [
  {
+  "s": "RDC.DE",
+  "n": "Redcare Pharmacy",
+  "datum": "2026-12-04",
+  "zeit": "07:10",
+  "d": 6.68,
+  "titel": "Online-Apotheke Redcare setzt Erholung fort",
+  "text": "Die Aktie der Online-Apotheke stieg den dritten Tag in Folge und kletterte über ihre 100-Tage-Linie (der Durchschnittskurs der letzten 100 Handelstage, ein oft beachtetes Signal). Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Börsenberichte sprechen ausdrücklich von keiner neuen Unternehmensmeldung. Allgemein flossen in dieser Woche viele Anleger aus Technologiewerten in Gesundheitswerte, wovon auch Redcare profitiert haben könnte. Für langfristige Anleger: Auf einen Monat gesehen lag die Aktie trotzdem noch rund 10 % im Minus, ein Tag macht daraus keinen Trend.",
+  "quellen": [
+   {
+    "t": "Redcare Pharmacy: Kurssprung setzt Gewinnserie fort",
+    "u": "https://www.wallstreet-online.de/nachricht/21794498-rueckenwind-redcare-pharmacy-kurssprung-gewinnserie-fort",
+    "q": "wallstreet-online.de"
+   }
+  ]
+ },
+ {
+  "s": "XDWH.DE",
+  "n": "Xtrackers MSCI World Health Care",
+  "datum": "2026-12-04",
+  "zeit": "07:10",
+  "d": 1.74,
+  "titel": "Gesundheitswerte gefragt, während Chipaktien fallen",
+  "text": "Dieser ETF bündelt Gesundheitsfirmen aus aller Welt (Pharma, Medizintechnik, Biotech). Er stieg, weil viele Anleger Geld aus den zuletzt stark gefallenen KI- und Chipaktien in Gesundheitswerte umschichten. Laut Reuters sind Gesundheitsaktien in den USA und Europa seit dem Chip-Hoch im Juni der beste Sektor und liegen etwa 20 % im Plus, auf Rekordständen. Chipaktien sind im selben Zeitraum um rund 30 % gefallen. Einordnung: Gesundheitsaktien sind inzwischen deutlich teurer bewertet als im Zehnjahresschnitt, die Umschichtung ist also keine Einbahnstraße. Ein breit gestreuter Weltportfolio-Anleger hält solche Werte ohnehin schon mit.",
+  "quellen": [
+   {
+    "t": "Healthcare stocks prove an antidote to tech tremors",
+    "u": "https://www.globalbankingandfinance.com/healthcare-stocks-prove-antidote-tech-tremors/",
+    "q": "Reuters / GBAF"
+   }
+  ]
+ },
+ {
+  "s": "BTCE.DE",
+  "n": "Bitwise Physical Bitcoin ETC",
+  "datum": "2026-12-04",
+  "zeit": "07:10",
+  "d": -6.7,
+  "titel": "Bitcoin-ETC fällt mit Bitcoin auf Mehrjahrestief",
+  "text": "Dieses Papier bildet den Bitcoin-Preis ab und fiel deshalb fast genauso stark wie das ähnliche Produkt VBTC (siehe dort). Auslöser war ein Gerücht, OpenAI habe einen Durchbruch bei Quantencomputern erzielt, der Verschlüsselung knacken könnte. OpenAI dementierte, der Kurs fiel trotzdem weiter. Dazu kommt die Sorge, dass Bitcoin nicht schnell genug auf quantensichere Verschlüsselung umstellt, und ein breiter Ausverkauf am Kryptomarkt. Für Anleger: Bitcoin schwankt extrem stark, solche Ausschläge sind bei dieser Anlageklasse normal.",
+  "quellen": [
+   {
+    "t": "Bitcoin crashes below $42,000 as quantum stocks' big week runs into an OpenAI rumor",
+    "u": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
   "s": "ARM",
   "titel": "Bericht über schwächere OpenAI-Umsätze trifft Chip-Entwickler",
   "text": "Laut einem Bericht liegt der Umsatz von OpenAI bei rund 50 Milliarden Dollar und damit fast 20 % unter dem eigenen Ziel. Das weckte Zweifel, ob die riesigen Ausgaben für KI-Rechenzentren so weitergehen. Arm verdient an Lizenzen für Chip-Baupläne, die auch in KI-Servern stecken, und gilt deshalb als direkter KI-Profiteur. Zusätzlich wurde bekannt, dass der Leerverkäufer Hunterbrook auf fallende Arm-Kurse wettet.",
