@@ -1,5 +1,143 @@
 [
  {
+  "s": "TSLA",
+  "n": "Tesla, Inc.",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": -10.66,
+  "titel": "Tesla bricht ein: Fusionsgespräche mit SpaceX geplatzt",
+  "text": "Tesla und SpaceX haben am Montag mitgeteilt, dass ihre Gespräche über einen Zusammenschluss gescheitert sind, weil man sich nicht auf Preis und Bedingungen einigen konnte. Tesla-Anleger hatten auf einen Übernahmeaufschlag gehofft; Analysten hatten laut Bloomberg rund 15 % erwartet. Dieser Traum ist nun geplatzt, die Aktie fiel um gut 10 %. Für langfristige Anleger zeigt das, wie stark Kurse manchmal von Spekulation getragen werden. Das eigentliche Geschäft von Tesla hat sich durch die Meldung nicht verändert.",
+  "quellen": [
+   {
+    "t": "Tesla drops 10% as SpaceX merger talks collapse: Winners and losers",
+    "u": "https://finance.yahoo.com/technology/article/tesla-drops-10-as-spacex-merger-talks-collapse-winners-and-losers-160233369.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "SNDK",
+  "n": "Sandisk",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": -10.97,
+  "titel": "Sandisk fällt: Speicherchip-Preise könnten bald ihren Gipfel erreichen",
+  "text": "Der Analyst Mark Li von Bernstein warnte, dass die Preise für Speicherchips (NAND und DRAM) in sechs bis zwölf Monaten ihren Höhepunkt erreichen und bis 2028 wieder sinken könnten. Sandisk verdient fast nur mit NAND-Speicher und reagierte entsprechend stark. Dazu kam ein allgemeiner Verkauf bei Chip- und KI-Aktien. Die Aktie ist trotzdem noch gut doppelt so hoch wie vor einem Jahr; solche Ausschläge sind bei Speicherchips typisch, weil die Preise stark schwanken. Langfristige Anleger sollten das als Warnung vor großen Kursschwankungen verstehen, nicht als Urteil über das Geschäft.",
+  "quellen": [
+   {
+    "t": "Sandisk Shares Tumble as Wall Street Warns NAND Prices Could Peak by 2027",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-shares-tumble-wall-street-174242841.html",
+    "q": "GuruFocus / Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "BE",
+  "n": "Bloom Energy",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": -9.55,
+  "titel": "Bloom Energy fällt: Zweifel an den KI-Investitionen kehren zurück",
+  "text": "Bloom Energy baut Brennstoffzellen, die unter anderem Rechenzentren mit Strom versorgen. Bloomberg Intelligence hat seine Prognose für die Investitionen der neuen KI-Cloud-Anbieter von 2027 bis 2030 um etwa 40 % gesenkt. Außerdem hatte Nvidia am Freitag seinen Quartalsbericht verschoben, nachdem eine Prüfung Schwächen in den internen Kontrollen gefunden hatte. Morningstar nannte die Aktie nach dem starken Anstieg der Vorwoche „bestenfalls perfekt bewertet“. Wer langfristig investiert, sollte wissen: Kurse, die viel Zukunft vorwegnehmen, reagieren heftig auf jede Dämpfung.",
+  "quellen": [
+   {
+    "t": "Bloom Energy Sinks 9% as AI Spending Fears Return",
+    "u": "https://www.tikr.com/blog/bloom-energy-sinks-9-as-ai-spending-fears-return-morningstar-calls-it-at-best-priced-to-perfection",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "VRT",
+  "n": "Vertiv",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": -8.47,
+  "titel": "Vertiv fällt mit den KI-Zulieferern: Ausgabenprognose gesenkt",
+  "text": "Vertiv liefert Strom- und Kühltechnik für Rechenzentren und hängt damit an den KI-Investitionen. Am Montag gaben solche Zulieferer insgesamt nach: Bloomberg Intelligence senkte seine Prognose für die Investitionen der KI-Cloud-Anbieter deutlich, und Nvidia verschob seinen Quartalsbericht. Zu Vertiv selbst nennt die Quelle keine eigene Meldung; der Kursrückgang passt zur Bewegung bei Bloom Energy und GE Vernova am selben Tag. Nach dem starken Lauf der letzten Monate sind solche Rücksetzer nicht ungewöhnlich.",
+  "quellen": [
+   {
+    "t": "Bloom Energy Sinks 9% as AI Spending Fears Return",
+    "u": "https://www.tikr.com/blog/bloom-energy-sinks-9-as-ai-spending-fears-return-morningstar-calls-it-at-best-priced-to-perfection",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "STM.DE",
+  "n": "Stabilus",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": 14.06,
+  "titel": "Stabilus erholt sich: Ausblick fällt weniger schlecht aus als befürcht",
+  "text": "Der Antriebs- und Dämpfer-Hersteller legte seinen Jahresbericht vor: Der Umsatz sank, doch die Zahlen lagen im Rahmen der vorab genannten Werte. Für das neue Geschäftsjahr erwartet Stabilus 1,1 bis 1,3 Milliarden Euro Umsatz und 10 bis 11 % operative Marge. Ein Händler sagte, das erfülle die Erwartungen – nach dem starken Absturz der Aktie reichte das für eine kräftige Gegenbewegung. Die Aktie hatte zuvor ein Rekordtief erreicht, der Anstieg ist also eine Erholung, kein Trendwechsel.",
+  "quellen": [
+   {
+    "t": "Aktie im Fokus: Stabilus holt Schwung auf Erholung",
+    "u": "https://www.ariva.de/news/aktie-im-fokus-stabilus-holt-schwung-auf-erholung-12232301",
+    "q": "ARIVA.DE"
+   },
+   {
+    "t": "Stabilus SE Q4 2026 Earnings Call Highlights",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/stabilus-se-siuaf-q4-2026-112022635.html",
+    "q": "GuruFocus / Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "COIN",
+  "n": "Coinbase",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": 7.19,
+  "titel": "Coinbase erholt sich von Tief: Hochstufung durch Analysten",
+  "text": "Die Analysten von Monness Crespi & Hardt stuften Coinbase von „Verkaufen“ auf „Neutral“ hoch. Die Aktie war zuvor auf den tiefsten Stand seit Ende 2023 gefallen und erholte sich nun um gut 6 %. Das Handelsvolumen war ungewöhnlich niedrig, die Bewegung ist also eher ein kleiner Rückprall. Coinbase verdient stark am Handel mit Kryptowährungen und schwankt deshalb mit deren Kursen. Für langfristige Anleger bleibt das Geschäft sehr konjunktur- und stimmungsabhängig.",
+  "quellen": [
+   {
+    "t": "Coinbase Stock Jumps 6.3% After Analyst Upgrade",
+    "u": "https://www.marketbeat.com/instant-alerts/price-coinbase-global-nasdaq-coin-stock-jumps-63-after-analyst-upgrade-2026-12-07/",
+    "q": "MarketBeat"
+   }
+  ]
+ },
+ {
+  "s": "CHTR",
+  "n": "Charter Communications",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": 6.43,
+  "titel": "Charter steigt: Chef verspricht kräftig mehr freien Geldzufluss",
+  "text": "Auf einer Investorenkonferenz von UBS sagte Charter-Chef Chris Winfrey, der Bau im ländlichen Netz sei weitgehend abgeschlossen. Deshalb sinken ab 2027 die Investitionen und der freie Geldzufluss (das Geld, das nach allen Ausgaben übrig bleibt) soll deutlich steigen. Außerdem plant Charter Einsparungen von 2 Milliarden Dollar. Starlink spüre man bisher kaum. Die Aktie hat sich nach einem schwachen Jahr erholt, Analysten sind gespalten; Winfrey räumte selbst ein, dass die Kundenzahlen im Breitband erst besser werden müssen.",
+  "quellen": [
+   {
+    "t": "Charter shares jump 6% as CEO touts broadband turnaround",
+    "u": "https://www.tradingview.com/news/seekingalpha:b90c39ea2094b:0-charter-shares-jump-6-as-ceo-touts-broadband-turnaround-free-cash-flow-explosion/",
+    "q": "TradingView / Seeking Alpha"
+   },
+   {
+    "t": "Charter Communications stock jumps 5.7%",
+    "u": "https://www.marketbeat.com/instant-alerts/price-charter-communications-nasdaq-chtr-stock-jumps-57-whats-next-2026-12-07/",
+    "q": "MarketBeat"
+   }
+  ]
+ },
+ {
+  "s": "VVSM.DE",
+  "n": "VanEck Semiconductor",
+  "datum": "2026-12-07",
+  "zeit": "07:30",
+  "d": -5.22,
+  "titel": "Halbleiter-ETF fällt: Verkauf bei Chip- und KI-Aktien",
+  "text": "Der ETF auf große Chiphersteller gab deutlich nach, weil Chip- und KI-Aktien am Montag allgemein verkauft wurden. Gründe laut Berichten: Zweifel an den Umsatzaussichten von OpenAI, Nvidias verschobener Quartalsbericht und die Warnung, dass Speicherchip-Preise ihren Höhepunkt erreichen könnten (siehe Sandisk). Dazu waren Anleger vor der Fed-Sitzung und den Inflationsdaten vorsichtig. Der ETF ist über ein Jahr noch klar im Plus; ein Breitenfonds mit vielen Chipwerten schwankt aber stärker als der Gesamtmarkt.",
+  "quellen": [
+   {
+    "t": "Sandisk Shares Tumble as Wall Street Warns NAND Prices Could Peak by 2027",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/sandisk-shares-tumble-wall-street-174242841.html",
+    "q": "GuruFocus / Yahoo Finance"
+   }
+  ]
+ },
+ {
   "s": "RDC.DE",
   "n": "Redcare Pharmacy",
   "datum": "2026-12-04",
