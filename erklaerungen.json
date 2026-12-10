@@ -1,5 +1,170 @@
 [
  {
+  "s": "MU",
+  "n": "Micron Technology",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 11.11,
+  "titel": "Micron springt: Aktienrückkäufe wieder erlaubt",
+  "text": "Die Aktie des Speicherchip-Herstellers stieg am 9. Dezember um rund 11 % auf etwa 739 $. Laut Motley Fool lief eine zweijährige Sperre aus, die an staatliche Förderung (CHIPS Act) geknüpft war und Rückkäufe eigener Aktien verbot. Nun kann Micron sein im Oktober auf über 35 Mrd. $ erweitertes Rückkaufprogramm nutzen. Rückkäufe stützen den Kurs, weil weniger Aktien im Umlauf sind. Zudem gelten die KI-Speicherchips (HBM) für 2027 als fast ausverkauft; am 17. Dezember kommen neue Quartalszahlen. Nach so einem Sprung kann der Kurs schwanken, Analysten sind uneinig (Sorge vor zu viel Angebot).",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 9: Micron Jumps as CHIPS Act Buyback Restriction Expires",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-micron-jumps-as-chips-act-buyback-restriction-expires/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "TUI1.DE",
+  "n": "TUI",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 9.25,
+  "titel": "TUI steigt: Gewinnprognose und 80 % mehr Dividende",
+  "text": "Der Reisekonzern gab am 9. Dezember seinen Ausblick fürs Geschäftsjahr 2027 bekannt: Der bereinigte Gewinn vor Zinsen und Steuern (EBIT) soll bei 1,3 bis 1,5 Mrd. € liegen, also wieder wachsen. Die Dividende soll von 0,10 auf 0,18 € je Aktie steigen, und das Sparprogramm wurde auf über 300 Mio. € erhöht. Das abgelaufene Jahr war dagegen schwächer (1,28 Mrd. € nach 1,41 Mrd. €), vor allem wegen Treibstoffkosten und Preisdruck im Reisegeschäft. Für Anleger zählt: Die Erwartung einer Erholung ist nun ausgesprochen, muss sich aber noch beweisen.",
+  "quellen": [
+   {
+    "t": "TUI shares hit one-month high as FY27 outlook and 80% dividend hike drive rally",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/tui-forecasts-higher-2027-profit-073223442.html",
+    "q": "Investing.com"
+   }
+  ]
+ },
+ {
+  "s": "SNPS",
+  "n": "Synopsys",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 8.94,
+  "titel": "Synopsys steigt nach Rekordquartal und vollem Auftragsbuch",
+  "text": "Der Anbieter von Software für den Chip-Entwurf meldete am 9. Dezember einen Rekordumsatz von 2,61 Mrd. $ im Quartal und einen Gewinn je Aktie über den Erwartungen (4,42 statt 4,12 $). Der Auftragsbestand (Backlog, also bereits verkaufte, noch nicht abgerechnete Leistungen) stieg auf rund 14 Mrd. $. Für 2027 peilt die Firma 11,1 bis 11,2 Mrd. $ Umsatz an. Zu beachten: Das Wachstum soll mit etwa 14 % langsamer sein als zuletzt, und das Unternehmen hat rund 10 Mrd. $ Schulden.",
+  "quellen": [
+   {
+    "t": "Synopsys Stocks Jump 5.4% After Record $2.61 Billion Quarter and $14 Billion Backlog",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/synopsys-stocks-jump-5-4-181206950.html",
+    "q": "GuruFocus"
+   }
+  ]
+ },
+ {
+  "s": "MSTR",
+  "n": "Strategy (MicroStrategy)",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 8.85,
+  "titel": "Strategy springt mit Bitcoin-Erholung",
+  "text": "Strategy hält sehr viele Bitcoin, daher folgt die Aktie dem Bitcoin-Preis meist verstärkt. Bitcoin war in der Vorwoche wegen Sorgen über Quantencomputer (die Verschlüsselung knacken könnten) unter 41.000 $ gefallen und stieg am 9. Dezember wieder über 50.000 $. Auch Coinbase und Robinhood legten kräftig zu. Laut Yahoo Finance nutzte Strategy die Schwäche nicht für große Bitcoin-Käufe. Am Nachmittag fiel Bitcoin nach der Fed-Zinsentscheidung wieder knapp unter 50.000 $. Die Schwankungen bei diesen Werten sind extrem hoch.",
+  "quellen": [
+   {
+    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
+    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "OKTA",
+  "n": "Okta, Inc.",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": -6.67,
+  "titel": "Okta fällt: Sorgen um Cybersecurity-Aktien nach Burry-Bericht",
+  "text": "Die Aktie des Sicherheitssoftware-Anbieters gab am 9. Dezember deutlich nach, nachdem sie am Vortag stark gestiegen war. Laut einem Bericht (Finexus) soll der Investor Michael Burry gegen Cybersecurity-Aktien wie Palo Alto und CrowdStrike wetten; die ganze Branche fiel. Der Bericht verweist selbst auf nötige Überprüfung der Angaben. Hinzu kommt: Okta hatte am 1. Dezember zwar die Erwartungen übertroffen, der Ausblick fürs Schlussquartal lag aber leicht darunter, und die Aktie war seit Jahresbeginn um rund 158 % gestiegen. Nach so einem Lauf reichen oft kleine Anlässe für Gewinnmitnahmen.",
+  "quellen": [
+   {
+    "t": "Okta Slumps as Michael Burry’s Cybersecurity Short Sparks Sector-Wide Retreat",
+    "u": "https://api.finexus.net/api/news/earnings/135514/html",
+    "q": "Finexus"
+   }
+  ]
+ },
+ {
+  "s": "RDC.DE",
+  "n": "Redcare Pharmacy",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": -6.66,
+  "titel": "Redcare fällt nach dm-Urteil zu Online-Arzneimitteln",
+  "text": "Die Online-Apotheke verlor am 9. Dezember über 5 % (Xetra-Schluss 62,70 €, laut aktiencheck.de). Anlass war ein Urteil des Landgerichts Karlsruhe: dm darf weiter rezeptfreie Medikamente aus Tschechien nach Deutschland verschicken; Redcare war am Verfahren nicht beteiligt. Anleger fürchten offenbar mehr Konkurrenz im Geschäft mit rezeptfreien Mitteln (zuletzt 489 Mio. € Umsatz im Quartal). Das Urteil ist nicht rechtskräftig, das E-Rezept-Geschäft ist nicht betroffen. Eine ausdrückliche Begründung des Kursrutschs nennt die Quelle nicht.",
+  "quellen": [
+   {
+    "t": "Redcare Pharmacy Aktie nach dem dm-Urteil: Die Online-Apotheke rutscht über 5 Prozent ab",
+    "u": "https://aktiencheck.de/artikel/redcare-pharmacy-aktie-sdax-verlierer-des-tages-2026-12-09",
+    "q": "aktiencheck.de"
+   }
+  ]
+ },
+ {
+  "s": "NTRS",
+  "n": "Northern Trust",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": -6.49,
+  "titel": "Northern Trust sinkt: Umsatzprognose gesenkt",
+  "text": "Die US-Bank, die auf Vermögensverwaltung und Verwahrung spezialisiert ist, senkte laut Finexus am 9. Dezember auf einer Goldman-Sachs-Konferenz ihre Umsatzprognose für 2026 auf 5 bis 6 % Wachstum (vorher 6 bis 7 %). Als Gründe nannte das Management schwächere Aktienmärkte und ungünstige Wechselkurse, die Gebühren drücken. Beim Zinsüberschuss rechnet sie eher mit dem unteren Ende der Spanne. Eine gesenkte Prognose löst oft schnelle Kursrutsche aus, sagt aber wenig über die langfristige Stärke aus. Eine andere Quelle fand keine Unternehmensnachricht, die Quellenlage ist also nicht ganz einheitlich.",
+  "quellen": [
+   {
+    "t": "Northern Trust Shares Tumble as Management Trims 2026 Revenue Outlook at Goldman Sachs Conference",
+    "u": "https://api.finexus.net/api/news/earnings/135585/html",
+    "q": "Finexus"
+   }
+  ]
+ },
+ {
+  "s": "ADBE",
+  "n": "Adobe Inc.",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": -5.66,
+  "titel": "Adobe fällt: Umsatzprognose für 2027 enttäuscht",
+  "text": "Adobe legte nach Börsenschluss am 9. Dezember Zahlen vor: Das Quartal übertraf die Erwartungen (6,87 Mrd. $ Umsatz), doch die Prognose für 2027 (27,9 bis 28,1 Mrd. $) liegt klar unter den erwarteten rund 29 Mrd. $. Die Finanzchefin räumte ein, dass die Gewinnung neuer Privatkunden hinter dem Ziel blieb. Die Aktie ist dieses Jahr schon fast 40 % gefallen, weil Anleger fürchten, dass KI klassische Software verdrängt. Der Kursverlust in unseren Daten passt zur Reaktion nach Börsenschluss.",
+  "quellen": [
+   {
+    "t": "Adobe forecast disappoints despite strong Q4 results",
+    "u": "https://www.proactiveinvestors.com/companies/news/1103275/adobe-forecast-disappoints-despite-strong-q4-results-1103275.html",
+    "q": "Proactive Investors"
+   },
+   {
+    "t": "Adobe stock sinks as 2027 revenue forecast disappoints",
+    "u": "https://finance.yahoo.com/markets/stocks/article/adobe-to-report-quarterly-results-as-software-stock-lags-amid-ai-disruption-worries-211236418.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "VBTC.DE",
+  "n": "VanEck Bitcoin",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 9.44,
+  "titel": "Bitcoin-ETN springt mit Bitcoin-Erholung",
+  "text": "Dieser Fonds (ein Wertpapier, das den Bitcoin-Preis abbildet) stieg am 9. Dezember um gut 9 %, weil Bitcoin nach dem Absturz unter 41.000 $ in der Vorwoche (Sorgen über Quantencomputer) wieder über 50.000 $ sprang. Die Aktienkurse von Strategy, Coinbase und Robinhood zogen ebenfalls an. Am Nachmittag gab Bitcoin nach der Fed-Zinsentscheidung wieder etwas nach. Solche Fonds schwanken so stark wie Bitcoin selbst.",
+  "quellen": [
+   {
+    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
+    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "BTCE.DE",
+  "n": "Bitwise Physical Bitcoin ETC",
+  "datum": "2026-12-09",
+  "zeit": "07:05",
+  "d": 9.32,
+  "titel": "Bitcoin-ETC steigt wie VanEck Bitcoin",
+  "text": "Auch dieses Bitcoin-Wertpapier legte am 9. Dezember um gut 9 % zu, aus demselben Grund wie VBTC: Bitcoin erholte sich über 50.000 $ nach dem Einbruch der Vorwoche. Details siehe Eintrag VanEck Bitcoin.",
+  "quellen": [
+   {
+    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
+    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
   "s": "CHTR",
   "n": "Charter Communications",
   "datum": "2026-12-08",
