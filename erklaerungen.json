@@ -1,5 +1,138 @@
 [
  {
+  "s": "CIEN",
+  "n": "Ciena",
+  "d": -11.61,
+  "titel": "Ciena: Einmalige Lagerkosten drücken die Marge",
+  "text": "Ciena (Netzwerktechnik für Rechenzentren) hat am Mittwochabend Quartalszahlen vorgelegt. Der Umsatz stieg um rund 33 % auf etwa 1,8 Mrd. US-Dollar, aber eine Abschreibung auf Lagerbestände von rund 128 Mio. Dollar drückte die Bruttomarge (Anteil des Umsatzes, der nach den Herstellungskosten übrig bleibt) auf etwa 41,5 %. Der bereinigte Gewinn je Aktie lag unter den Erwartungen. Da die Aktie zuvor stark gelaufen war, reichte das für einen kräftigen Abschlag; zusätzlich belastete der allgemeine Marktrückgang. Für Anleger ist die Frage, ob die Abschreibung ein Ausrutscher war – Auftragsbestand (ca. 10,9 Mrd. Dollar) und angehobene Ziele sprechen eher dafür.",
+  "quellen": [
+   {
+    "t": "Ciena (CIEN) Stock Sinks As Q4 Results Expose Margin Strain",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/ciena-cien-stock-sinks-q4-232536321.html",
+    "q": "Simply Wall St."
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "URI",
+  "n": "United Rentals",
+  "d": -10.24,
+  "titel": "United Rentals: Breiter Ausverkauf, kein klarer Firmengrund",
+  "text": "Die Aktie des Baumaschinenvermieters verlor gut 10 %. Eine Firmenmeldung vom 10. Dezember, die das erklärt, war nicht zu finden. Einzelne Kommentare sprechen von Gewinnmitnahmen, nachdem die Aktie nahe ihrem Jahreshoch stand. Am selben Tag fielen US-Aktien insgesamt deutlich, weil die Notenbank Fed die Zinsen angehoben hat und weitere Erhöhungen für 2027 in Aussicht stellte. Höhere Zinsen verteuern Kredite und treffen konjunkturabhängige Firmen wie Baumaschinenvermieter besonders. Für langfristige Anleger ist das eher eine Marktbewegung als eine Nachricht über das Geschäft selbst.",
+  "quellen": [
+   {
+    "t": "Which Stocks Are Getting Hit the Hardest Today?",
+    "u": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026/card/which-stocks-are-getting-hit-the-hardest-today--6vuFmI3jg6dwbdvUfhAD",
+    "q": "The Wall Street Journal"
+   },
+   {
+    "t": "Applied Materials Sinks 7%, Lam Research Down 6% as Fed Hike Deepens Chip Selloff",
+    "u": "https://www.tikr.com/blog/applied-materials-sinks-7-lam-research-down-6-as-fed-hike-deepens-chip-selloff",
+    "q": "TIKR"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "AMAT",
+  "n": "Applied Materials",
+  "d": -8.92,
+  "titel": "Chip-Ausrüster fallen nach Zinserhöhung der Fed",
+  "text": "Die Fed hat die Leitzinsen um 0,25 Prozentpunkte angehoben und weitere Erhöhungen für 2027 angedeutet. Höhere Zinsen lassen Gewinne, die erst in einigen Jahren erwartet werden, heute weniger wert erscheinen – das trifft Wachstumsbranchen wie Chips besonders. Dazu kamen Sorgen um die Finanzierung der KI-Investitionen; der US-Index S&P 500 fiel um rund 3 %. Applied Materials, Lam Research und KLA gaben deutlich nach, obwohl die Umsätze weiter wachsen. Die Aktie ist jetzt gemessen am erwarteten Gewinn (ca. 17-fach) günstiger als im Fünfjahresschnitt, langfristig kann das für Anleger eine Einordnung sein.",
+  "quellen": [
+   {
+    "t": "Applied Materials Sinks 7%, Lam Research Down 6% as Fed Hike Deepens Chip Selloff",
+    "u": "https://www.tikr.com/blog/applied-materials-sinks-7-lam-research-down-6-as-fed-hike-deepens-chip-selloff",
+    "q": "TIKR"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "PFG",
+  "n": "Principal Financial Group",
+  "d": -8.71,
+  "titel": "Principal: Tagelange Störung bei Betriebsrenten-Konten",
+  "text": "Der Finanzkonzern Principal hat am 2. Dezember wegen verdächtiger Aktivitäten zentrale Systeme abgeschaltet. Seitdem ist der Online-Zugang zu 401(k)-Konten (US-Betriebsrente) für rund 11 Mio. Menschen eingeschränkt. Laut Bericht gibt es bisher keine Hinweise, dass Kundendaten oder Guthaben betroffen sind. Anleger sorgen sich, wie lange die Störung dauert und ob Kunden das Vertrauen verlieren. Hinzu kam der allgemeine Marktrückgang. Für langfristige Anleger zählt vor allem, ob der Zugang bald wieder normal läuft und keine Daten abgeflossen sind.",
+  "quellen": [
+   {
+    "t": "Principal Financial Group Stock Is Down 8.3% What's Changed After Retirement System Outage",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/principal-financial-group-stock-down-201022609.html",
+    "q": "Simply Wall St."
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "VBTC.DE",
+  "n": "VanEck Bitcoin ETN",
+  "d": -5.47,
+  "titel": "Bitcoin fällt unter 48.000 Dollar nach Fed-Zinserhöhung",
+  "text": "Die Fed hat die Zinsen auf 4,00–4,25 % angehoben und weitere Schritte 2027 in Aussicht gestellt. Die Inflation lag bei 3,7 %, die Kernrate (ohne Energie und Lebensmittel) bei 2,9 %. Bitcoin rutschte unter die Marke von 50.000 Dollar auf rund 47.600 Dollar, erzwungene Verkäufe von Wetten auf steigende Kurse verstärkten den Rückgang. Bitcoin-ETNs (Wertpapiere, die den Bitcoin-Preis nachbilden) folgen dem direkt. Für Anleger bleibt Bitcoin sehr schwankungsanfällig; Zinserhöhungen belasten solche riskanten Anlagen oft.",
+  "quellen": [
+   {
+    "t": "Bitcoin Price Falls Below $48K as Fed Rate Hike and 3.7% CPI Weigh on Markets",
+    "u": "https://news.bitcoin.com/market-updates/bitcoin-price-falls-below-48k-fed-rate-hike-cpi-weigh-markets/",
+    "q": "Bitcoin.com News"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "BTCE.DE",
+  "n": "Bitwise Physical Bitcoin ETC",
+  "d": -5.36,
+  "titel": "Wie VanEck: Bitcoin-Kurs fällt nach Fed-Entscheidung",
+  "text": "Dieses Wertpapier bildet wie der VanEck-Bitcoin-ETN den Bitcoin-Preis nach und fiel aus demselben Grund: Die Fed-Zinserhöhung und Sorgen vor weiteren Erhöhungen schickten Bitcoin unter 48.000 Dollar. Siehe Eintrag zu VBTC.DE. Kurzfristig bleibt die Schwankung hoch, langfristig ist das Risiko dieser Anlageklasse unverändert hoch.",
+  "quellen": [
+   {
+    "t": "Bitcoin Price Falls Below $48K as Fed Rate Hike and 3.7% CPI Weigh on Markets",
+    "u": "https://news.bitcoin.com/market-updates/bitcoin-price-falls-below-48k-fed-rate-hike-cpi-weigh-markets/",
+    "q": "Bitcoin.com News"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "CPRT",
+  "n": "Copart",
+  "d": 4.48,
+  "titel": "Copart gewinnt im schwachen Markt",
+  "text": "Copart (Online-Auktionen für Unfallfahrzeuge) stieg um gut 4 %, während der Gesamtmarkt deutlich fiel. Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Ein Marktbericht ordnet den Gewinn als „defensiv“ ein: Anleger wichen im Ausverkauf auf Firmen aus, die weniger von der Konjunktur abhängen. Die Aktie lag zuvor rund 29 % unter ihrem Hoch. Für Anleger ist das eher ein Tagesausschlag als ein neuer Trend.",
+  "quellen": [
+   {
+    "t": "Large-cap US stocks holding gains as broader market sells off",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/large-cap-us-stocks-holding-195622565.html",
+    "q": "Investing.com"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
+  "s": "SKYD",
+  "n": "Skydance",
+  "d": 7.44,
+  "titel": "Skydance steigt gegen den Markttrend",
+  "text": "Die Aktie legte um gut 7 % zu, während der Markt fiel. Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Im Umfeld: Der Konzern (nach der Übernahme von Warner Bros. Discovery) will laut Co-Chef Kreiz in drei Jahren 6 Mrd. Dollar Kosten sparen und 2027 rund 30 Mrd. Dollar in Inhalte stecken. Er trägt aber mehr als 80 Mrd. Dollar Schulden. Für Anleger bleibt das eine Wette auf gelingende Sparpläne.",
+  "quellen": [
+   {
+    "t": "Skydance still planning to cut $6 billion in costs over 3 years, co-CEO Ynon Kreiz says",
+    "u": "https://finance.yahoo.com/markets/stocks/article/skydance-still-planning-to-cut-6-billion-in-costs-over-3-years-co-ceo-ynon-kreiz-says-182136949.html",
+    "q": "Yahoo Finance"
+   }
+  ],
+  "datum": "2026-12-10",
+  "zeit": "07:15"
+ },
+ {
   "s": "MU",
   "n": "Micron Technology",
   "datum": "2026-12-09",
