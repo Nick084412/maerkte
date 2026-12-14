@@ -226,6 +226,9 @@ function depots() {
       <ul class="dp-pos"></ul>
       <div class="vg-add"><input type="search" class="dp-q" autocomplete="off" placeholder="Wert hinzufügen, z. B. „MSCI World“" aria-label="Wert zu ${esc(d.name)} hinzufügen"><ul class="vorschlag"></ul></div>
       <p class="dp-summe"></p>
+      ${i ? `<div class="dp-spar" hidden></div>` : `<div class="dp-spar dp-sp-kunde"><p class="dp-gv-titel">Sparplan des Kunden</p><ul class="dp-pos dp-sp-pos"></ul>
+        <div class="vg-add"><input type="search" class="dp-sp-q" autocomplete="off" placeholder="Sparplan-Position hinzufügen" aria-label="Position zum Sparplan hinzufügen"><ul class="vorschlag"></ul></div>
+        <p class="dp-summe dp-sp-summe"></p></div>`}
       <label class="dp-ablage">
         <input type="file" class="dp-datei" multiple accept=".pdf,application/pdf,image/*">
         <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M3.5 13.5v3h13v-3"/></svg>
@@ -244,9 +247,16 @@ function depots() {
         speichern(); positionen(i); setTimeout(() => $(`.dp-pos li[data-s="${CSS.escape(s)}"] input`, el)?.select(), 0);
       });
     });
+    const el0 = $('.dp-depot[data-i="0"]');
+    M.vorschlag($('.dp-sp-q', el0), $('.dp-sp-kunde .vorschlag', el0), s => {
+      const q = dp.l[0]; q.sp = q.sp || [];
+      if (!q.sp.some(x => x.s === s)) q.sp.push({ s, b: 100 });
+      speichern(); sparZeigen(0); setTimeout(() => $(`.dp-sp-pos li[data-sp="${CSS.escape(s)}"] input`, el0)?.select(), 0);
+    });
     const liste = $('#dp-liste');
     liste.addEventListener('input', e => {
       const el = e.target.closest('.dp-depot'); if (!el) return; const i = +el.dataset.i, d = dp.l[i];
+      if (e.target.classList.contains('dp-sp-b')) { const p = (dp.l[0].sp || []).find(x => x.s === e.target.closest('li').dataset.sp); if (p) { p.b = Math.max(0, +e.target.value || 0); sparSumme(); speichern(true) } return }
       if (e.target.classList.contains('dp-imp-b')) { const k = +e.target.closest('li').dataset.k; imp[i].pos[k].betrag = Math.max(0, +e.target.value || 0); return }
       if (e.target.classList.contains('dp-name')) { d.name = e.target.value.trim() || NAMEN[i]; speichern(true); kopieListen(); return }
       const li = e.target.closest('li[data-s]');
@@ -261,6 +271,11 @@ function depots() {
         d.pos.forEach(x => x.b = m.dataset.m === 'pct' ? Math.round(x.b / sum * 1000) / 10 : Math.round(x.b / sum * 10000));
         d.m = m.dataset.m; speichern(); positionen(i); return;
       }
+      const sw = e.target.closest('[data-spweg]');
+      if (sw) { dp.l[0].sp = (dp.l[0].sp || []).filter(x => x.s !== sw.dataset.spweg); speichern(); sparZeigen(0); return }
+      const sm = e.target.closest('[data-sm]');
+      if (sm) { d.spModus = sm.dataset.sm; speichern(true); sparZeigen(i); return }
+      if (e.target.closest('.dp-sp-zurueck')) { d.spRate = null; speichern(true); sparZeigen(i); return }
       const weg = e.target.closest('[data-weg]');
       if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
       if (e.target.closest('.dp-imp-weg')) { imp[i] = null; importZeigen(i); return }
@@ -274,6 +289,10 @@ function depots() {
     liste.addEventListener('change', e => {
       const de = e.target.closest('.dp-depot'); if (!de) return;
       if (e.target.classList.contains('dp-datei')) { const f = [...e.target.files]; e.target.value = ''; if (f.length) dateienLesen(+de.dataset.i, f); return }
+      if (e.target.classList.contains('dp-sp-rate')) {
+        const i = +de.dataset.i, v = e.target.value.trim();
+        dp.l[i].spRate = v === '' ? null : Math.max(0, Math.round(+v || 0)); speichern(true); sparZeigen(i); return;
+      }
       if (e.target.matches('.dp-tend input')) {
         const d = dp.l[+de.dataset.i], id = e.target.value;
         d.tend = (d.tend || []).filter(x => x !== id); if (e.target.checked) d.tend.push(id);
@@ -300,7 +319,7 @@ function depots() {
     window.addEventListener('drop', e => { if (document.body.dataset.v === 'depots') e.preventDefault() });
     $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
   }
-  dp.l.forEach((_, i) => { positionen(i); regelnZeigen(i); gvZeigen(i) });
+  dp.l.forEach((_, i) => { positionen(i); regelnZeigen(i); gvZeigen(i); sparZeigen(i) });
   kopieListen();
   ausblickLaden().then(() => { dp.l.forEach((_, i) => gvZeigen(i)); ausblickZeigen() });
   auswerten();
@@ -385,8 +404,88 @@ async function ausblickZeigen() {
       <ul>${h.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <a href="${esc(h.url)}" target="_blank" rel="noopener">Zur Quelle</a></article>`).join('')}</div>`;
 }
+/* ---------- Sparplan ----------
+   Kundendepot: Sparplan wie heute. Vorschläge: dieselbe Rate (änderbar), verteilt wie der Vorschlag oder,
+   wenn nichts verkauft wird, zuerst in die Werte, die fehlen oder zu klein sind (Ausgleich über die Sparrate). */
+const AUSGLEICH_GRENZE = 0.05, AUSGLEICH_MAX = 240;
+function verteilen(gew, S) { // [[Wert, Anteil]] → ganze Euro, Summe genau S
+  const out = gew.filter(([, w]) => w > 0).map(([s, w]) => ({ s, b: Math.floor(w * S), f: w * S - Math.floor(w * S) }));
+  let rest = Math.round(S) - out.reduce((a, x) => a + x.b, 0);
+  [...out].sort((a, b) => b.f - a.f).forEach(x => { if (rest > 0) { x.b++; rest-- } });
+  return new Map(out.filter(x => x.b > 0).map(x => [x.s, x.b]));
+}
+function sparPlan(d, q) {
+  const U = M.UNI(), heute = new Map();
+  for (const x of q.sp || []) if (U[x.s] && x.b > 0) heute.set(x.s, (heute.get(x.s) || 0) + x.b);
+  const sH = [...heute.values()].reduce((a, b) => a + b, 0), S = d.spRate ?? sH;
+  const t = new Map(gewichte(d).map(x => [x.s, x.w]));
+  const res = { heute, sH, S, ziel: S > 0 && t.size ? verteilen([...t], S) : new Map() };
+  if (d.spModus !== 'a' || !(S > 0) || !t.size) return res;
+  if (q.m === 'pct') return { ...res, hinweis: 'Für den Ausgleich das Kundendepot in € eintragen, nicht in %.' };
+  const h = new Map();
+  for (const x of q.pos) if (U[x.s] && x.b > 0) h.set(x.s, (h.get(x.s) || 0) + x.b);
+  const V = [...h.values()].reduce((a, b) => a + b, 0); if (!V) return res;
+  const alle = [...new Set([...h.keys(), ...t.keys()])];
+  const abw = (hh, ges) => alle.reduce((a, s) => a + Math.abs((hh.get(s) || 0) / ges - (t.get(s) || 0)), 0) / 2;
+  const d0 = abw(h, V);
+  if (d0 <= AUSGLEICH_GRENZE) return { ...res, ausgleich: { monate: 0, d0 } };
+  let best;
+  for (let m = 1; m <= AUSGLEICH_MAX; m++) {
+    const ges = V + S * m, luecke = [...t].map(([s, w]) => [s, (h.get(s) || 0) / V > w ? 0 : Math.max(0, w * ges - (h.get(s) || 0))]); // heute schon zu groß: kein Geld
+    const G = luecke.reduce((a, [, g]) => a + g, 0); if (!G) break;
+    const a = luecke.map(([s, g]) => [s, g / G]), hh = new Map(h);
+    a.forEach(([s, f]) => hh.set(s, (hh.get(s) || 0) + f * S * m));
+    const dm = abw(hh, ges);
+    if (!best || dm < best.d - 0.0005) best = { monate: m, a, d: dm }; // nicht erreichbar: der Plan mit der kleinsten Abweichung
+    if (dm <= AUSGLEICH_GRENZE) break;
+  }
+  if (!best) return res;
+  return { ...res, ausgleich: { ...best, d0, plan: verteilen(best.a, S), erreicht: best.d <= AUSGLEICH_GRENZE } };
+}
+const eurM = x => nf0.format(x) + ' €';
+function sparSumme() {
+  const q = dp.l[0], U = M.UNI(), l = (q.sp || []).filter(x => U[x.s] && x.b > 0), s = l.reduce((a, x) => a + x.b, 0);
+  const el = $('.dp-depot[data-i="0"] .dp-sp-summe'); if (!el) return;
+  el.innerHTML = !l.length ? 'Noch kein Sparplan eingetragen.' : `${l.length} ${l.length === 1 ? 'Position' : 'Positionen'} · ${eurM(s)} im Monat`;
+}
+function sparZeigen(i) {
+  const el = $(`.dp-depot[data-i="${i}"]`), box = el && $('.dp-spar', el); if (!box) return;
+  const U = M.UNI(), q = dp.l[0];
+  if (!i) {
+    $('.dp-sp-pos', el).innerHTML = (q.sp || []).filter(x => U[x.s]).map(x => `<li data-sp="${esc(x.s)}">
+      <span class="nm">${esc(U[x.s].n)}<small>${esc(M.TYP[U[x.s].t])}</small></span>
+      <span class="ein"><input type="number" class="dp-sp-b" min="0" step="25" value="${x.b}" inputmode="decimal" aria-label="Sparrate ${esc(U[x.s].n)} in € im Monat"><i>€</i></span>
+      <button type="button" data-spweg="${esc(x.s)}" aria-label="${esc(U[x.s].n)} aus dem Sparplan entfernen">${X_ICON}</button></li>`).join('');
+    sparSumme(); return;
+  }
+  const d = dp.l[i];
+  if (!gewichte(d).length) { box.hidden = true; box.innerHTML = ''; return }
+  box.hidden = false;
+  const p = sparPlan(d, q), A = p.ausgleich?.monate > 0 ? p.ausgleich : null;
+  const rate = `<p class="dp-sp-rate-z"><label>Sparrate <input type="number" class="dp-sp-rate" min="0" step="25" value="${p.S || ''}" placeholder="z. B. 300" inputmode="numeric"> € im Monat</label>
+    ${d.spRate == null ? (p.sH ? '<small>wie heute</small>' : '<small>oder beim Kundendepot den Sparplan eintragen</small>') : p.sH ? `<button type="button" class="link dp-sp-zurueck">wie heute (${eurM(p.sH)})</button>` : ''}</p>`;
+  if (!(p.S > 0)) { box.innerHTML = `<p class="dp-gv-titel">Sparplan zum Vorschlag</p>${rate}`; return }
+  const modus = d.spModus === 'a' ? 'a' : 'z';
+  const dauer = m => m < 12 ? `${m} ${m === 1 ? 'Monat' : 'Monaten'}` : `${nf1.format(m / 12).replace(',0', '')} Jahren`;
+  let text;
+  if (modus === 'z') text = 'Die Sparrate verteilt sich wie der Vorschlag.';
+  else if (p.hinweis) text = p.hinweis;
+  else if (!p.ausgleich) text = 'Die Sparrate verteilt sich wie der Vorschlag.';
+  else if (!A) text = `Das Kundendepot liegt schon nah am Vorschlag (Abweichung ${proz(p.ausgleich.d0 * 100)}). Die Sparrate verteilt sich darum wie der Vorschlag.`;
+  else text = `Für den Fall, dass nichts verkauft wird (keine Verkaufskosten, keine Steuern): Die Sparrate fließt erst nur in Werte, die im Depot fehlen oder zu klein sind; Übergewichte wachsen so heraus. Heute weicht das Depot zu ${proz(A.d0 * 100)} vom Vorschlag ab. ${A.erreicht ? `Nach etwa ${dauer(A.monate)} liegt es bis auf 5 % am Vorschlag; dann auf „danach“ umstellen.` : `Ganz ausgleichen lässt es sich so nicht: am besten sinkt die Abweichung nach etwa ${dauer(A.monate)} auf ${proz(A.d * 100)}, dann auf „danach“ umstellen. Der Rest geht nur mit Umschichten, etwa bei Werten, die im Vorschlag nicht mehr vorkommen.`} Gerechnet ohne Kursänderungen.`;
+  const erst = A?.plan, keys = [...new Set([...(erst ? erst.keys() : []), ...p.ziel.keys(), ...p.heute.keys()])]
+    .sort((a, b) => ((erst?.get(b) || 0) + (p.ziel.get(b) || 0)) - ((erst?.get(a) || 0) + (p.ziel.get(a) || 0)) || (p.heute.get(b) || 0) - (p.heute.get(a) || 0));
+  const z = x => x ? eurM(x) : '–';
+  box.innerHTML = `<p class="dp-gv-titel">Sparplan zum Vorschlag</p>${rate}
+    <div class="seg klein dp-sp-modus" role="group" aria-label="Verteilung der Sparrate"><button type="button" data-sm="z" class="${modus === 'z' ? 'an' : ''}">Nach Zielaufteilung</button><button type="button" data-sm="a" class="${modus === 'a' ? 'an' : ''}">Ausgleich über die Sparrate</button></div>
+    <p class="dp-sp-text">${esc(text)}</p>
+    <table class="dp-sp-tab"><caption>€ im Monat</caption><thead><tr><th class="l">Wert</th><th>heute</th>${erst ? `<th>erst (${dauer(A.monate)})</th><th>danach</th>` : '<th>neu</th>'}</tr></thead>
+    <tbody>${keys.map(s => `<tr><td class="l">${esc(U[s]?.n || s)}</td><td class="n">${z(p.heute.get(s))}</td>${erst ? `<td class="n">${z(erst.get(s))}</td>` : ''}<td class="n">${z(p.ziel.get(s))}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td class="l">Summe</td><td class="n">${z(p.sH)}</td>${erst ? `<td class="n">${eurM(p.S)}</td>` : ''}<td class="n">${eurM(p.S)}</td></tr></tfoot></table>`;
+}
 function speichern(spaeter) {
   store.set('depots', dp);
+  if (dpInit) dp.l.forEach((_, k) => { if (k) sparZeigen(k) });
   clearTimeout(timer);
   if (spaeter) timer = setTimeout(auswerten, 450); else auswerten();
 }
@@ -544,6 +643,6 @@ async function auswerten() {
   </article>`).join('');
 }
 
-Object.assign(M, { depots, _gegenvorschlag: gegenvorschlag });
+Object.assign(M, { depots, _gegenvorschlag: gegenvorschlag, _sparPlan: sparPlan });
 if (location.hash === '#depots') M.bereit?.then(depots);
 }

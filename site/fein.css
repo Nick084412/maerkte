@@ -476,3 +476,17 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-regel-liste li.kosten b{color:var(--up)}
 .dp-punkte li.warn{color:var(--ink);background:var(--downsoft);border-radius:6px;padding:8px 10px 8px 24px;margin:4px 0;border-bottom:0}
 .dp-punkte li.warn::before{background:var(--down);left:10px;top:16px}
+/* Sparplan */
+.dp-spar{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2);padding-top:12px}
+.dp-spar[hidden]{display:none}
+.dp-sp-rate-z{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--ink2)}
+.dp-sp-rate-z label{display:flex;align-items:center;gap:6px}
+.dp-sp-rate-z input{width:88px;text-align:right;padding:5px 8px;min-height:34px;font-variant-numeric:tabular-nums}
+.dp-sp-rate-z small{color:var(--ink3);font-size:12.5px}
+.dp-sp-text{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
+.dp-sp-tab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.dp-sp-tab caption{caption-side:top;text-align:right;font-size:11.5px;color:var(--ink3);padding-bottom:2px}
+.dp-sp-tab th{font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);text-align:right;padding:4px 0 4px 8px;white-space:nowrap}
+.dp-sp-tab td{padding:6px 0 6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.dp-sp-tab .l{text-align:left;padding-left:0;white-space:normal;color:var(--ink)}
+.dp-sp-tab tfoot td{font-weight:600;border-top:1px solid var(--line2)}
