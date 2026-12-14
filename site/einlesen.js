@@ -14,7 +14,8 @@ const istIsin = c => {
 };
 const ZAHL = /(?<![\d.,])-?\d{1,3}(?:\.\d{3})+(?:,\d{1,4})?(?![\d,])|(?<![\d.,])-?\d+,\d{1,4}(?![\d,])/g;
 const zahl = t => +t.replace(/\./g, '').replace(',', '.');
-const norm = s => s.toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/&/g, ' ').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/&/g, ' ').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/\bEMERGING MARKETS?\b/g, 'EM').replace(/(^| )SHARES\b/g, '$1ISHARES');
 const LEER = new Set(['INC', 'CORP', 'CORPORATION', 'CO', 'PLC', 'SE', 'AG', 'SA', 'NV', 'LTD', 'THE', 'CLASS', 'UCITS', 'ETF', 'ACC', 'DIST', 'USD', 'EUR', 'AND', 'OF', 'DE', 'THES', 'AUSSCH', 'AKTIV', 'A', 'B', 'C', 'R', 'I', 'D', 'IC', 'TFC', 'CF']);
 const toks = s => norm(s).split(' ').filter(w => w.length > 1 && !LEER.has(w));
 
@@ -130,6 +131,14 @@ function betragAus(zeilen) {
   const zwei = pos.filter(x => x.dez === 2);
   return zwei.length ? Math.max(...zwei.map(x => x.v)) : null;
 }
+// Betrag mit Euro-Zeichen, auch ohne Cent (2.359 €); Gewinne mit +/− davor zählen nicht
+function euroBetrag(z) {
+  for (const m of (z || '').matchAll(/(^|[^\d.,+\-−])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?\s?[^\d\s€]?\s?€/g)) {
+    const v = zahl(m[2] + (m[3] ? ',' + m[3] : ''));
+    if (v > 0) return v;
+  }
+  return null;
+}
 function nameAus(zeilen, isin) {
   let best = '';
   for (const z of zeilen) {
@@ -175,12 +184,27 @@ function positionenAus(zeilen, K) {
       aus.push({ isin: a.isin || '', wkn: a.wkn || '', name, betrag: betragAus(block), s: s || nachName(name) });
     }
   } else {
-    // ohne ISIN (z. B. Screenshot aus einer App): Zeilen mit bekanntem Namen, Betrag in derselben oder nächsten Zeile
+    // ohne ISIN (z. B. Screenshot aus einer App): Name in einer Zeile, Betrag in derselben oder den nächsten Zeilen
+    const buchst = z => /[A-Za-zÄÖÜäöü]{3}/.test(z.replace(ZAHL, ' '));
+    const treffer = [], fremd = [];
     zeilen.forEach((z, i) => {
-      const s = nachName(z.replace(ZAHL, ' ')); if (!s) return;
-      const b = betragAus([z]) ?? betragAus([zeilen[i + 1] || '']);
-      if (b) aus.push({ isin: '', wkn: '', name: z.replace(ZAHL, ' ').replace(/[€$]|\bEUR\b/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80), betrag: b, s });
+      const text = z.replace(ZAHL, ' '), s = nachName(text);
+      let b = euroBetrag(z) ?? (s ? betragAus([z]) : null), abst = 0;
+      for (let k = 1; b == null && k <= 2 && i + k < zeilen.length; k++) {
+        b = euroBetrag(zeilen[i + k]) ?? (s ? betragAus([zeilen[i + k]]) : null); abst = k;
+        if (b == null && buchst(zeilen[i + k])) break; // nächster Name, kein Betrag
+      }
+      if (b == null) return;
+      const name = text.replace(/[€$%]|\bEUR\b/g, ' ').replace(/[^\wÄÖÜäöüß&().\- ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\W*i\s+Shares\b/i, 'iShares').replace(/(\s\d{3,})+$/, '').slice(0, 80);
+      if (s) treffer.push({ i, abst, p: { isin: '', wkn: '', name, betrag: b, s } });
+      else if (!/%/.test(z) && name.split(' ').filter(w => /[A-Za-zÄÖÜäöü]{2}/.test(w)).length >= 2) fremd.push({ i, abst, p: { isin: '', wkn: '', name, betrag: b, s: null } });
     });
+    treffer.forEach(t => aus.push(t.p));
+    // unbekannte Werte nur, wenn sie wie die erkannten aufgebaut sind (Kopfzeilen oben fallen so weg)
+    if (treffer.length) {
+      const erst = treffer[0].i, abst = new Set(treffer.map(t => t.abst)), belegt = new Set(treffer.flatMap(t => [t.i, t.i + t.abst]));
+      fremd.filter(f => f.i > erst && f.abst > 0 && abst.has(f.abst) && !belegt.has(f.i)).forEach(f => aus.push(f.p));
+    }
   }
   // je Datei: gleiche Position nur einmal (größter Betrag)
   const je = new Map();
