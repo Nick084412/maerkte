@@ -223,12 +223,10 @@ function depots() {
     $('#dp-liste').innerHTML = dp.l.map((d, i) => `<div class="dp-depot" data-i="${i}">
       <div class="dp-kopf"><i class="farbe" style="background:${FARB[i]}"></i><input class="dp-name" value="${esc(d.name)}" aria-label="Name von Depot ${i + 1}" maxlength="40"></div>
       <div class="seg klein dp-modus" role="group" aria-label="Eingabe als"><button type="button" data-m="eur">Betrag in €</button><button type="button" data-m="pct">Anteil in %</button></div>
-      <ul class="dp-pos"></ul>
+      <ul class="dp-pos${i ? '' : ' mit-spar'}"></ul>
       <div class="vg-add"><input type="search" class="dp-q" autocomplete="off" placeholder="Wert hinzufügen, z. B. „MSCI World“" aria-label="Wert zu ${esc(d.name)} hinzufügen"><ul class="vorschlag"></ul></div>
       <p class="dp-summe"></p>
-      ${i ? `<div class="dp-spar" hidden></div>` : `<div class="dp-spar dp-sp-kunde"><p class="dp-gv-titel">Sparplan des Kunden</p><ul class="dp-pos dp-sp-pos"></ul>
-        <div class="vg-add"><input type="search" class="dp-sp-q" autocomplete="off" placeholder="Sparplan-Position hinzufügen" aria-label="Position zum Sparplan hinzufügen"><ul class="vorschlag"></ul></div>
-        <p class="dp-summe dp-sp-summe"></p></div>`}
+      ${i ? `<div class="dp-spar" hidden></div>` : ''}
       <label class="dp-ablage">
         <input type="file" class="dp-datei" multiple accept=".pdf,application/pdf,image/*">
         <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M3.5 13.5v3h13v-3"/></svg>
@@ -247,16 +245,14 @@ function depots() {
         speichern(); positionen(i); setTimeout(() => $(`.dp-pos li[data-s="${CSS.escape(s)}"] input`, el)?.select(), 0);
       });
     });
-    const el0 = $('.dp-depot[data-i="0"]');
-    M.vorschlag($('.dp-sp-q', el0), $('.dp-sp-kunde .vorschlag', el0), s => {
-      const q = dp.l[0]; q.sp = q.sp || [];
-      if (!q.sp.some(x => x.s === s)) q.sp.push({ s, b: 100 });
-      speichern(); sparZeigen(0); setTimeout(() => $(`.dp-sp-pos li[data-sp="${CSS.escape(s)}"] input`, el0)?.select(), 0);
-    });
     const liste = $('#dp-liste');
     liste.addEventListener('input', e => {
       const el = e.target.closest('.dp-depot'); if (!el) return; const i = +el.dataset.i, d = dp.l[i];
-      if (e.target.classList.contains('dp-sp-b')) { const p = (dp.l[0].sp || []).find(x => x.s === e.target.closest('li').dataset.sp); if (p) { p.b = Math.max(0, +e.target.value || 0); sparSumme(); speichern(true) } return }
+      if (e.target.classList.contains('dp-sp-b')) {
+        const q = dp.l[0], s = e.target.closest('li').dataset.s, b = Math.max(0, Math.round(+e.target.value || 0));
+        q.sp = (q.sp || []).filter(x => x.s !== s); if (b) q.sp.push({ s, b });
+        summe(0); speichern(true); return;
+      }
       if (e.target.classList.contains('dp-imp-b')) { const k = +e.target.closest('li').dataset.k; imp[i].pos[k].betrag = Math.max(0, +e.target.value || 0); return }
       if (e.target.classList.contains('dp-name')) { d.name = e.target.value.trim() || NAMEN[i]; speichern(true); kopieListen(); return }
       const li = e.target.closest('li[data-s]');
@@ -271,16 +267,14 @@ function depots() {
         d.pos.forEach(x => x.b = m.dataset.m === 'pct' ? Math.round(x.b / sum * 1000) / 10 : Math.round(x.b / sum * 10000));
         d.m = m.dataset.m; speichern(); positionen(i); return;
       }
-      const sw = e.target.closest('[data-spweg]');
-      if (sw) { dp.l[0].sp = (dp.l[0].sp || []).filter(x => x.s !== sw.dataset.spweg); speichern(); sparZeigen(0); return }
       const sm = e.target.closest('[data-sm]');
       if (sm) { d.spModus = sm.dataset.sm; speichern(true); sparZeigen(i); return }
       if (e.target.closest('.dp-sp-zurueck')) { d.spRate = null; speichern(true); sparZeigen(i); return }
       const weg = e.target.closest('[data-weg]');
-      if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
+      if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); if (!i) d.sp = (d.sp || []).filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
       if (e.target.closest('.dp-imp-weg')) { imp[i] = null; importZeigen(i); return }
       if (e.target.closest('.dp-imp-ok')) { importUebernehmen(i, $('.dp-imp-ersetzen', el).checked); return }
-      if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; d.regeln = null; speichern(); positionen(i); regelnZeigen(i) }
+      if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; d.regeln = null; if (!i) d.sp = []; speichern(); positionen(i); regelnZeigen(i) }
       if (e.target.closest('.dp-regeln-weg')) { d.regeln = null; speichern(true); regelnZeigen(i); return }
       if (e.target.closest('.dp-gegen')) { erzeugen(i, true); return }
       const pf = e.target.closest('[data-p]');
@@ -443,21 +437,9 @@ function sparPlan(d, q) {
   return { ...res, ausgleich: { ...best, d0, plan: verteilen(best.a, S), erreicht: best.d <= AUSGLEICH_GRENZE } };
 }
 const eurM = x => nf0.format(x) + ' €';
-function sparSumme() {
-  const q = dp.l[0], U = M.UNI(), l = (q.sp || []).filter(x => U[x.s] && x.b > 0), s = l.reduce((a, x) => a + x.b, 0);
-  const el = $('.dp-depot[data-i="0"] .dp-sp-summe'); if (!el) return;
-  el.innerHTML = !l.length ? 'Noch kein Sparplan eingetragen.' : `${l.length} ${l.length === 1 ? 'Position' : 'Positionen'} · ${eurM(s)} im Monat`;
-}
 function sparZeigen(i) {
-  const el = $(`.dp-depot[data-i="${i}"]`), box = el && $('.dp-spar', el); if (!box) return;
+  const el = $(`.dp-depot[data-i="${i}"]`), box = el && $('.dp-spar', el); if (!box || !i) return;
   const U = M.UNI(), q = dp.l[0];
-  if (!i) {
-    $('.dp-sp-pos', el).innerHTML = (q.sp || []).filter(x => U[x.s]).map(x => `<li data-sp="${esc(x.s)}">
-      <span class="nm">${esc(U[x.s].n)}<small>${esc(M.TYP[U[x.s].t])}</small></span>
-      <span class="ein"><input type="number" class="dp-sp-b" min="0" step="25" value="${x.b}" inputmode="decimal" aria-label="Sparrate ${esc(U[x.s].n)} in € im Monat"><i>€</i></span>
-      <button type="button" data-spweg="${esc(x.s)}" aria-label="${esc(U[x.s].n)} aus dem Sparplan entfernen">${X_ICON}</button></li>`).join('');
-    sparSumme(); return;
-  }
   const d = dp.l[i];
   if (!gewichte(d).length) { box.hidden = true; box.innerHTML = ''; return }
   box.hidden = false;
@@ -499,9 +481,12 @@ function kopieListen() {
 function positionen(i) {
   const el = $(`.dp-depot[data-i="${i}"]`), d = dp.l[i], U = M.UNI();
   $$('.dp-modus button', el).forEach(b => b.classList.toggle('an', b.dataset.m === d.m));
+  if (!i) for (const x of d.sp || []) if (U[x.s] && !d.pos.some(p => p.s === x.s)) d.pos.push({ s: x.s, b: 0 }); // Sparplan ohne Bestand
+  const sp = new Map((i ? [] : d.sp || []).map(x => [x.s, x.b]));
   $('.dp-pos', el).innerHTML = d.pos.filter(x => U[x.s]).map(x => { const u = U[x.s]; return `<li data-s="${esc(x.s)}">
     <span class="nm">${esc(u.n)}<small>${esc(M.TYP[u.t])}${u.g && u.g !== M.TYP[u.t] ? ' · ' + esc(u.g) : ''}</small></span>
     <span class="ein"><input type="number" min="0" step="${d.m === 'pct' ? '0.5' : '100'}" value="${x.b}" inputmode="decimal" aria-label="${d.m === 'pct' ? 'Anteil' : 'Betrag'} ${esc(u.n)}"><i>${d.m === 'pct' ? '%' : '€'}</i></span>
+    ${i ? '' : `<span class="ein sp"><input type="number" class="dp-sp-b" min="0" step="25" value="${sp.get(x.s) || ''}" placeholder="–" inputmode="decimal" aria-label="Sparrate ${esc(u.n)} in € im Monat"><i>€</i></span>`}
     <button type="button" data-weg="${esc(x.s)}" aria-label="${esc(u.n)} entfernen">${X_ICON}</button></li>` }).join('');
   summe(i);
 }
@@ -511,6 +496,8 @@ function summe(i) {
   $('.dp-summe', el).innerHTML = !n ? 'Noch leer.' : d.m === 'pct'
     ? `${n} ${n === 1 ? 'Position' : 'Positionen'} · Summe ${nf1.format(s)} %${Math.abs(s - 100) > 0.5 ? ' <span class="hin">(wird auf 100 % umgerechnet)</span>' : ''}`
     : `${n} ${n === 1 ? 'Position' : 'Positionen'} · ${nf0.format(s)} €`;
+  const spS = i ? 0 : (d.sp || []).reduce((a, x) => a + x.b, 0);
+  if (spS) $('.dp-summe', el).innerHTML += ` · Sparplan ${nf0.format(spS)} € im Monat`;
 }
 
 /* ---------- Auswertung ---------- */

@@ -490,3 +490,9 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-sp-tab td{padding:6px 0 6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .dp-sp-tab .l{text-align:left;padding-left:0;white-space:normal;color:var(--ink)}
 .dp-sp-tab tfoot td{font-weight:600;border-top:1px solid var(--line2)}
+/* Kundendepot: Sparrate je Position (Name oben, darunter Bestand und Sparrate) */
+.dp-pos.mit-spar li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;row-gap:6px}
+.dp-pos.mit-spar .nm{grid-column:1/-1}
+.dp-pos.mit-spar li button{grid-column:3;grid-row:2}
+.dp-pos.mit-spar .ein.sp::before{content:"Sparrate";font-size:11px;color:var(--ink3);margin-right:2px}
+.dp-pos .ein.sp input{background:transparent;border-style:dashed}
