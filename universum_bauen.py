@@ -93,7 +93,7 @@ ETF = [
     ("VGEA.DE", "Vanguard EUR Eurozone Government Bond", "Anleihen"), ("XGLE.DE", "Xtrackers Eurozone Government Bond", "Anleihen"),
      ("XEON.DE", "Xtrackers EUR Overnight Rate (Geldmarkt)", "Anleihen"),
     # Rohstoffe / Krypto (ETC/ETN)
-    ("4GLD.DE", "Xetra-Gold", "Rohstoffe"), ("EWG2.DE", "EUWAX Gold II", "Rohstoffe"), ("PPFB.DE", "iShares Physical Gold", "Rohstoffe"),
+    ("4GLD.DE", "Xetra-Gold", "Rohstoffe"), ("EWG2.SG", "EUWAX Gold II", "Rohstoffe"), ("PPFB.DE", "iShares Physical Gold", "Rohstoffe"),
     ("XAD5.DE", "Xtrackers Physical Gold ETC", "Rohstoffe"), ("BTCE.DE", "Bitwise Physical Bitcoin ETC", "Krypto"), ("VBTC.DE", "VanEck Bitcoin", "Krypto"),
     ("ZETH.DE", "Bitwise Physical Ethereum ETC", "Krypto"),
     # Aktiv gemanagte ETFs

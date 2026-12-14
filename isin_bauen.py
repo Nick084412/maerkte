@@ -55,9 +55,11 @@ for z in AKTIEN: z["_t"] = toks(z["Instrument"])
 uni = json.load(open("universum.json"))
 prof = json.load(open("profile.json"))
 KUERZEL = {"GOOGL": "ABEA", "GOOG": "ABEC", "BRK-B": "BRYN"}  # mehrdeutige Namen
-aus, fehlt = {}, []
+FEST = {"EWG2.SG": ["DE000EWG2LD7", "EWG2LD"]}  # nicht über Xetra-Kürzel auffindbar
+aus, fehlt = dict(FEST), []
 for u in uni:
     s = u["s"]
+    if s in FEST: continue
     z = nach_kuerzel.get(s[:-3]) if s.endswith(".DE") else nach_kuerzel.get(KUERZEL.get(s, "-"))
     if not z and u["t"] == "aktie":
         land = LAND.get((prof.get(s) or {}).get("country", ""), "")

@@ -23,7 +23,7 @@ INDIZES = [("^GDAXI", "DAX"), ("^MDAXI", "MDAX"), ("^STOXX50E", "Euro Stoxx 50")
 def waehrung(s):
     if s.startswith("^") or s.endswith("=X"): return ""
     if s.endswith("-EUR"): return "EUR"
-    if s.endswith((".DE", ".F", ".PA", ".AS", ".MI", ".MC", ".BR", ".HE", ".IR", ".LS", ".VI")): return "EUR"
+    if s.endswith((".DE", ".F", ".PA", ".AS", ".MI", ".MC", ".BR", ".HE", ".IR", ".LS", ".VI", ".SG", ".MU", ".DU")): return "EUR"
     return {".L": "GBp", ".SW": "CHF", ".ST": "SEK", ".CO": "DKK", ".HK": "HKD"}.get("." + s.rsplit(".", 1)[-1], "USD") if "." in s else "USD"
 
 def runden(x):
