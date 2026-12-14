@@ -60,6 +60,16 @@ const PROFIL_NAME = { defensiv: 'Defensiv', ausgewogen: 'Ausgewogen', offensiv: 
 const PROFIL_STD = { defensiv: { a: 40, b: 50, g: 10 }, ausgewogen: { a: 60, b: 30, g: 10 }, offensiv: { a: 80, b: 10, g: 10 } };
 const profilWerte = () => ({ ...PROFIL_STD, ...(dp.profile || {}) });
 const KL_NAME = { a: 'Aktien', b: 'Anleihen', g: 'Gold' };
+const GOLD_ETF = 'PPFB.DE';
+// Laufende Kosten in % pro Jahr: Einzelaktien 0, ETFs und Fonds laut Steckbrief, sonst unbekannt (null)
+function terVon(s) { const u = M.UNI()[s]; if (!u) return null; if (u.t === 'aktie') return 0; const t = M.STB()[s]?.ter; return t == null ? null : t }
+// gewichteter Schnitt über die Positionen mit bekannten Kosten; unb = Positionen ohne Angabe
+function kostenVon(paare) {
+  let k = 0, bek = 0; const unb = [];
+  for (const [s, w] of paare) { const t = terVon(s); if (t == null) { if (w > 0.0005) unb.push(s) } else { k += w * t; bek += w } }
+  return { ter: bek ? k / bek : null, unb };
+}
+const euroJahr = (pkt, summe) => summe ? `${nf0.format(Math.round(summe * pkt / 100))} € im Jahr` : `${nf0.format(Math.round(100 * pkt))} € je 10.000 € im Jahr`;
 const ERSATZ = [
   [/Kaldemorgen|Value Event/i, [[BASIS, .5], ['EUNH.DE', .5]], 'Mischfonds: etwa halb weltweite Aktien, halb Staatsanleihen'],
   [/Europe|Europa/i, [['IQQY.DE', 1]], 'europäische Aktien'],
@@ -84,6 +94,23 @@ function gegenvorschlag(quelle, opt = {}) {
   const pos = new Map(w.map(x => [x.s, x.w])), schritte = [];
   const add = (s, v) => pos.set(s, (pos.get(s) || 0) + v);
   const kern = () => { const k = [...pos.keys()]; return k.find(s => indexVon(U[s]) === 'Aktien weltweit inkl. Schwellenländer') || k.find(s => indexVon(U[s]) === 'MSCI World') || BASIS };
+  // Kostenregel: automatische Schritte dürfen die laufenden Kosten nicht über die des Kundendepots heben
+  const kQ = kostenVon(w.map(x => [x.s, x.w])).ter, kNow = () => kostenVon([...pos]).ter;
+  const teurer = () => kQ != null && kNow() != null && kNow() > kQ + 0.005, teurerDurch = [];
+  const billig = s => {
+    const k = U[s] && indexVon(U[s]); if (!k) return s;
+    const alt = Object.values(U).filter(u => u.t !== 'aktie' && indexVon(u) === k && terVon(u.s) != null).sort((a, b) => terVon(a.s) - terVon(b.s))[0];
+    return alt && (terVon(s) == null || terVon(alt.s) < terVon(s)) ? alt.s : s;
+  };
+  const bewacht = (name, fn) => {
+    const vorher = new Map(pos), n0 = schritte.length; fn();
+    if (schritte.length === n0 || !teurer()) return;
+    for (const s of [...pos.keys()]) if (!vorher.has(s)) { const b = billig(s); if (b !== s) { add(b, pos.get(s)); pos.delete(s); schritte[schritte.length - 1].x += ` Statt ${n(s)} der günstigere ${n(b)}.` } }
+    if (!teurer()) return;
+    pos.clear(); vorher.forEach((x, s) => pos.set(s, x)); schritte.length = n0;
+    schritte.push({ t: `${name}: ausgelassen`, x: `Der Schritt hätte die laufenden Kosten über die des Kundendepots (${nf2.format(kQ)} % im Jahr) gehoben.`, k: 1 });
+  };
+  const gemessen = (name, fn) => { const k0 = kNow(); fn(); const k1 = kNow(); if (k0 != null && k1 != null && k1 > k0 + 0.003) teurerDurch.push(name) };
   // 1. aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen
   for (const x of w.filter(x => x.u.t === 'fonds')) {
     const [, roh, fokus] = ERSATZ.find(([re]) => re.test(x.u.n));
@@ -107,53 +134,53 @@ function gegenvorschlag(quelle, opt = {}) {
   }
   // Profil: Aufteilung zwischen Aktien, Anleihen und Gold, wie Nick sie für den Kunden wählt (Krypto bleibt)
   const P = opt.profil && profilWerte()[opt.profil];
-  if (P) {
+  if (P) gemessen(`Profil „${PROFIL_NAME[opt.profil]}“`, () => {
     const kls = s => { const k = klasse(U[s]); return k === 'Geldmarkt' ? 'Anleihen' : k === 'Mischfonds' ? 'Aktien' : k };
     const ist = { Aktien: 0, Anleihen: 0, Gold: 0, Krypto: 0 };
     for (const [s, x] of pos) ist[kls(s)] += x;
     const rest = 1 - ist.Krypto, zs = (P.a + P.b + P.g) || 1;
     const soll = { Aktien: rest * P.a / zs, Anleihen: rest * P.b / zs, Gold: rest * P.g / zs };
-    const erste = { Aktien: kern(), Anleihen: 'EUNH.DE', Gold: '4GLD.DE' }, neu = [];
+    const erste = { Aktien: kern(), Anleihen: 'EUNH.DE', Gold: GOLD_ETF }, neu = [];
     for (const k of ['Aktien', 'Anleihen', 'Gold']) {
       if (ist[k] > 0.0005) { const f = soll[k] / ist[k]; for (const [s, x] of [...pos]) if (kls(s) === k) pos.set(s, x * f) }
       else if (soll[k] > 0.0005) { add(erste[k], soll[k]); neu.push(n(erste[k])) }
     }
     schritte.push({ t: `Aufteilung nach Profil „${PROFIL_NAME[opt.profil]}“`, x: ['Aktien', 'Anleihen', 'Gold'].map(k => `${k} ${pr(ist[k])} → ${pr(soll[k])}`).join(', ') + '.' + (ist.Krypto > 0.0005 ? ` Krypto (${pr(ist.Krypto)}) bleibt unverändert.` : '') + (neu.length ? ` Neu aufgenommen: ${neu.join(', ')}.` : '') + ' Innerhalb jeder Anlageklasse bleiben die Anteile im Verhältnis gleich.' });
-  }
+  });
   // 3. Einzelaktien auf höchstens 10 % begrenzen
-  for (const [s, v] of [...pos]) if (U[s]?.t === 'aktie' && v > 0.1) {
+  for (const [s, v] of [...pos]) if (U[s]?.t === 'aktie' && v > 0.1) gemessen('die 10-%-Grenze für Einzelaktien', () => {
     const k = kern(); pos.set(s, 0.1); add(k, v - 0.1);
     schritte.push({ t: `${n(s)} auf 10 % begrenzt`, x: `Bisher ${pr(v)} in einer einzigen Firma. Der Rest (${pr(v - 0.1)}) geht in ${n(k)}.` });
-  }
+  });
   // 4. Regionen am Weltmarkt ausrichten (MSCI ACWI: USA rund 63 %, Schwellenländer rund 11 %, Deutschland rund 2 %)
   const vt = () => verteilung([...pos].map(([s, v]) => ({ s, w: v, u: U[s] })));
   const breitNichtSL = () => [...pos.keys()].filter(s => BREIT(U[s]) && !/Schwellen/.test(U[s].g) && klasse(U[s]) === 'Aktien');
   let v = vt();
-  if (v.aktien >= 30 && (v.reg.Deutschland || 0) > 25) {
+  if (v.aktien >= 30 && (v.reg.Deutschland || 0) > 25) bewacht('Deutschland-Anteil verringern', () => {
     const de = [...pos.keys()].filter(s => U[s].t !== 'aktie' && regionen(U[s]).Deutschland === 100);
     if (de.length) {
       const k = kern(); let summe = 0; de.forEach(s => { const h = pos.get(s) / 2; summe += h; pos.set(s, h) }); add(k, summe);
       schritte.push({ t: 'Deutschland-Anteil verringert', x: `Deutschland macht rund 2 % des Weltaktienmarkts aus, im Depot ${proz(v.reg.Deutschland)} des Aktienanteils. Die Hälfte von ${de.map(n).join(', ')} (${pr(summe)}) geht in ${n(k)}.` });
-      v = vt();
     }
-  }
-  if (v.aktien >= 30 && (v.reg.USA || 0) > 80) {
+  });
+  v = vt();
+  if (v.aktien >= 30 && (v.reg.USA || 0) > 80) bewacht('US-Anteil verringern', () => {
     const us = [...pos.keys()].filter(s => U[s].t !== 'aktie' && regionen(U[s]).USA === 100 && BREIT(U[s]));
     if (us.length) {
       const k = kern(); let summe = 0; us.forEach(s => { const h = pos.get(s) / 2; summe += h; pos.set(s, h) }); add(k, summe);
       schritte.push({ t: 'US-Anteil verringert', x: `Die USA machen rund 63 % des Weltaktienmarkts aus, im Depot ${proz(v.reg.USA)} des Aktienanteils. Die Hälfte von ${us.map(n).join(', ')} (${pr(summe)}) geht in ${n(k)}.` });
-      v = vt();
     }
-  }
+  });
+  v = vt();
   const sl = v.reg['Schwellenländer'] || 0;
-  if (v.aktien >= 30 && sl < 5) {
+  if (v.aktien >= 30 && sl < 5) bewacht('Schwellenländer ergänzen', () => {
     const ziel = v.aktien / 100 * 0.11 - v.aktien / 100 * sl / 100, herkunft = breitNichtSL(), vorrat = herkunft.reduce((a, s) => a + pos.get(s), 0);
     if (ziel > 0.005 && vorrat > ziel * 1.5) {
       herkunft.forEach(s => pos.set(s, pos.get(s) - ziel * pos.get(s) / vorrat));
       const slEtf = [...pos.keys()].find(s => U[s].g === 'Schwellenländer' && indexVon(U[s]) === 'Schwellenländer') || SL_ETF; add(slEtf, ziel);
       schritte.push({ t: `${n(slEtf)} ergänzt (${pr(ziel)})`, x: `Schwellenländer wie China, Indien oder Taiwan machen rund 11 % des Weltaktienmarkts aus, im Depot bisher ${proz(sl)} des Aktienanteils. Anteilig aus ${herkunft.map(n).join(', ')} umgeschichtet.` });
     }
-  }
+  });
   // Einschätzungen der Häuser, die Nick zugeschaltet hat: Umschichtung innerhalb der Anlageklasse, das Profil bleibt
   for (const t of (ausblick?.tendenzen || []).filter(t => opt.tend?.includes(t.id))) {
     const ziel = t.nach === 'kern' ? kern() : t.nach;
@@ -163,11 +190,18 @@ function gegenvorschlag(quelle, opt = {}) {
     const pool = [...pos.keys()].filter(s => s !== ziel && passt(s));
     const vorrat = pool.reduce((a, s) => a + pos.get(s), 0), menge = Math.min((t.anteil || 5) / 100, vorrat);
     if (menge < 0.001) { schritte.push({ t: `Einschätzung ${t.haus}: hier nicht anwendbar`, x: `${t.text} Im Depot gibt es dafür nichts umzuschichten.`, u: t.url, q: t.quelle, h: 1 }); continue }
-    pool.forEach(s => pos.set(s, pos.get(s) - menge * pos.get(s) / vorrat)); add(ziel, menge);
+    gemessen(`die Einschätzung von ${t.haus}`, () => { pool.forEach(s => pos.set(s, pos.get(s) - menge * pos.get(s) / vorrat)); add(ziel, menge) });
     schritte.push({ t: `Einschätzung ${t.haus}: +${pr(menge)} ${n(ziel)}`, x: `${t.text} Anteilig umgeschichtet aus ${pool.map(n).join(', ')}.`, u: t.url, q: t.quelle, h: 1 });
   }
   // Ergebnis in derselben Form wie das Kundendepot
   const sum = quelle.pos.reduce((a, x) => a + x.b, 0);
+  const kV = kostenVon([...pos].filter(([, x]) => x > 0.0005));
+  if (kQ != null && kV.ter != null) {
+    const d = kQ - kV.ter, eur = quelle.m === 'pct' ? 0 : sum;
+    const unb = [...new Set([...kostenVon(w.map(x => [x.s, x.w])).unb, ...kV.unb])];
+    schritte.push({ t: d >= 0.005 ? `Laufende Kosten: etwa ${euroJahr(d, eur)} weniger` : d > -0.005 ? 'Laufende Kosten: gleich' : `Laufende Kosten: etwa ${euroJahr(-d, eur)} mehr`,
+      x: `Kundendepot ${nf2.format(kQ)} %, Vorschlag ${nf2.format(kV.ter)} % pro Jahr.${d <= -0.005 ? ` Grund: ${teurerDurch.length ? [...new Set(teurerDurch)].join(', ') : 'die gewählten Einstellungen'}; die automatischen Regeln allein machen das Depot nie teurer.` : ''}${unb.length ? ` Ohne Kostenangabe und darum nicht eingerechnet: ${unb.map(n).join(', ')}.` : ''}`, k: 1 });
+  }
   const out = [...pos].filter(([, x]) => x > 0.0005).sort((a, b) => b[1] - a[1])
     .map(([s, x]) => ({ s, b: quelle.m === 'pct' ? Math.round(x * 1000) / 10 : Math.round(x * sum) }));
   if (quelle.m !== 'pct' && out.length) out[0].b += Math.round(sum) - out.reduce((a, x) => a + x.b, 0); // Rundung
@@ -314,8 +348,8 @@ function regelnZeigen(i) {
   if (!box) return;
   box.hidden = !r; if (!r) { box.innerHTML = ''; return }
   box.innerHTML = `<p class="dp-imp-kopf"><b>Nach festen Regeln aus „${esc(r.von)}“ abgeleitet</b> · ${esc(M.datumDE(r.am))}</p>
-    ${r.schritte.length ? `<ol class="dp-regel-liste">${r.schritte.map(s => `<li${s.h ? ' class="haus"' : ''}><b>${esc(s.t)}</b><span>${esc(s.x)}${s.u ? ` <a href="${esc(s.u)}" target="_blank" rel="noopener">Quelle: ${esc(s.q || 'Ausblick')}</a>` : ''}</span></li>`).join('')}</ol>` : '<p class="dp-regel-leer">Nach diesen Regeln gibt es nichts zu ändern.</p>'}
-    <p class="dp-regel-fuss">Regeln: aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen, ETFs auf denselben Index zusammenlegen, Einzelaktien auf höchstens 10 % begrenzen, Regionen am Weltmarkt ausrichten. ${r.profil ? `Aufteilung nach dem gewählten Profil „${esc(PROFIL_NAME[r.profil] || r.profil)}“.` : 'Die Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot; ein Risikoprofil oben stellt sie ein.'} Einschätzungen der Häuser nur, wo oben angehakt, mit Quelle. Hintergrund unten unter „Was große Häuser aktuell sagen“. Keine Anlageberatung. <button type="button" class="link dp-regeln-weg">Ausblenden</button></p>`;
+    ${r.schritte.length ? `<ol class="dp-regel-liste">${r.schritte.map(s => `<li${s.h ? ' class="haus"' : s.k ? ' class="kosten"' : ''}><b>${esc(s.t)}</b><span>${esc(s.x)}${s.u ? ` <a href="${esc(s.u)}" target="_blank" rel="noopener">Quelle: ${esc(s.q || 'Ausblick')}</a>` : ''}</span></li>`).join('')}</ol>` : '<p class="dp-regel-leer">Nach diesen Regeln gibt es nichts zu ändern.</p>'}
+    <p class="dp-regel-fuss">Regeln: aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen, ETFs auf denselben Index zusammenlegen, Einzelaktien auf höchstens 10 % begrenzen, Regionen am Weltmarkt ausrichten; diese automatischen Schritte nur, wenn die laufenden Kosten nicht über die des Kundendepots steigen. ${r.profil ? `Aufteilung nach dem gewählten Profil „${esc(PROFIL_NAME[r.profil] || r.profil)}“.` : 'Die Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot; ein Risikoprofil oben stellt sie ein.'} Einschätzungen der Häuser nur, wo oben angehakt, mit Quelle. Hintergrund unten unter „Was große Häuser aktuell sagen“. Keine Anlageberatung. <button type="button" class="link dp-regeln-weg">Ausblenden</button></p>`;
 }
 let ausblick, ausblickP, ausblickDa = false;
 const ausblickLaden = () => ausblickP ||= M.json('ausblicke.json').then(a => (ausblick = a)).catch(() => null);
@@ -332,7 +366,7 @@ function gvZeigen(i) {
   const d = dp.l[i], P = d.profil && profilWerte()[d.profil], T = ausblick?.tendenzen || [];
   box.innerHTML = `<p class="dp-gv-titel">Gegenvorschlag einstellen</p>
     <div class="seg klein dp-profil" role="group" aria-label="Risikoprofil für den Gegenvorschlag">${[['', 'Wie heute'], ...Object.entries(PROFIL_NAME)].map(([k, t]) => `<button type="button" data-p="${k}" class="${(d.profil || '') === k ? 'an' : ''}">${t}</button>`).join('')}</div>
-    <p class="dp-gv-werte">${P ? Object.keys(KL_NAME).map(k => `<label>${KL_NAME[k]} <input type="number" min="0" max="100" step="5" data-k="${k}" value="${P[k]}" inputmode="numeric" aria-label="${KL_NAME[k]} in Prozent im Profil ${PROFIL_NAME[d.profil]}"> %</label>`).join('') : 'Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot.'}</p>
+    <p class="dp-gv-werte">${P ? Object.keys(KL_NAME).map(k => `<label>${KL_NAME[k]} <input type="number" min="0" max="100" step="5" data-k="${k}" value="${P[k]}" inputmode="numeric" aria-label="${KL_NAME[k]} in Prozent im Profil ${PROFIL_NAME[d.profil]}"> %</label>`).join('') : 'Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot: gleiches Risiko, darum die fairste Grundlage für den Renditevergleich.'}</p>
     ${T.length ? `<fieldset class="dp-tend"><legend>Einschätzungen der Häuser übernehmen <small>(je ${T[0].anteil || 5} % innerhalb der Anlageklasse)</small></legend>
       ${T.map(t => `<label><input type="checkbox" value="${esc(t.id)}"${(d.tend || []).includes(t.id) ? ' checked' : ''}><span><b>${esc(t.haus)}</b> ${esc(t.text)} <a href="${esc(t.url)}" target="_blank" rel="noopener">Quelle</a></span></label>`).join('')}</fieldset>` : ''}
     <button type="button" class="knopf aus dp-gegen">Gegenvorschlag aus „${esc(dp.l[0].name)}“</button>`;
@@ -402,7 +436,7 @@ function streuung(w) {
   if (breit >= 0.5 || eff >= 15) return ['breit', 'Breit gestreut'];
   return ['mittel', 'Mittel gestreut'];
 }
-function feedback(d, w, st, vt, ref, refName) {
+function feedback(d, w, st, vt, ref, refName, extra = {}) {
   const f = [], U = M.UNI();
   if (st) {
     f.push(`${st.pa != null ? `Im Rückblick ${pc(st.pa)} pro Jahr` : `Im Rückblick ${pc(st.ges)}`}; der größte Rückgang lag bei ${pc(st.dd)}.`);
@@ -410,8 +444,13 @@ function feedback(d, w, st, vt, ref, refName) {
       const dPa = (st.pa ?? st.ges) - (ref.pa ?? ref.ges), dVol = st.vol - ref.vol;
       const vol = Math.abs(dVol) < 1.5 ? 'ähnlicher Schwankung' : dVol > 0 ? `mehr Schwankung (${nf1.format(dVol)} Punkte)` : `weniger Schwankung (${nf1.format(-dVol)} Punkte)`;
       f.push(`Gegenüber „${refName}“: ${Math.abs(dPa) < 0.3 ? 'etwa gleiche Rendite' : `${nf1.format(Math.abs(dPa))} Punkte ${dPa > 0 ? 'mehr' : 'weniger'} Rendite${st.pa != null ? ' pro Jahr' : ''}`} bei ${vol}.`);
+      if (d.regeln && dPa <= -0.3) f.push({ c: 'warn', t: `Im Rückblick schwächer als „${refName}“.${extra.gruende?.length ? ` Gründe: ${extra.gruende.join('; ')}.` : ''} Vergangene Rendite ist keine Zusage für die Zukunft; sicher wirken nur Kosten und Streuung.` });
     }
   }
+  if (extra.k?.ter != null && extra.kRef?.ter != null) {
+    const dk = extra.kRef.ter - extra.k.ter;
+    f.push(`Laufende Kosten etwa ${nf2.format(extra.k.ter)} % im Jahr${Math.abs(dk) < 0.005 ? `, wie „${refName}“` : `, ${euroJahr(Math.abs(dk), extra.summe)} ${dk > 0 ? 'weniger' : 'mehr'} als „${refName}“`}.`);
+  } else if (extra.k?.ter != null && !ref) f.push(`Laufende Kosten etwa ${nf2.format(extra.k.ter)} % im Jahr${extra.summe ? ` (${euroJahr(extra.k.ter, extra.summe).replace(' im Jahr', '')} im Jahr)` : ''}.`);
   const sort = [...w].sort((a, b) => b.w - a.w), top = sort[0];
   const einzel = sort.filter(x => x.u.t === 'aktie');
   if (einzel[0] && einzel[0].w > 0.1) f.push(`Klumpen: ${M.kurzName ? M.kurzName(einzel[0].u.n) : einzel[0].u.n} macht allein ${proz(einzel[0].w * 100)} aus, viel hängt an einer Firma.`);
@@ -431,8 +470,19 @@ function feedback(d, w, st, vt, ref, refName) {
   if (welt.length >= 2) f.push(`Überschneidung: ${welt.slice(0, 2).map(x => x.u.n).join(' und ')} enthalten zu einem großen Teil dieselben Firmen.`);
   if (welt.length && einzel.some(x => /S&P 500|DAX|Euro Stoxx/.test(x.u.g))) f.push('Die Einzelaktien sind großenteils auch schon in den Welt- oder Index-ETFs enthalten.');
   const fonds = w.filter(x => x.u.t === 'fonds').reduce((a, x) => a + x.w, 0) * 100;
-  if (fonds >= 1) f.push(`${proz(fonds)} in aktiven Fonds: die laufenden Kosten sind meist deutlich höher als bei ETFs (hier nicht eingerechnet).`);
+  if (fonds >= 1) f.push(`${proz(fonds)} in aktiven Fonds: die laufenden Kosten sind meist deutlich höher als bei ETFs.`);
   return f;
+}
+// Warum ein Vorschlag im Rückblick hinter dem Kundendepot liegt: weniger Aktien, und welche gut gelaufenen Werte weniger Gewicht haben
+function gruende(a, ref, preise, refGes) {
+  const U = M.UNI(), out = [];
+  const g = s => preise[s] ? preise[s][preise[s].length - 1] / preise[s][0] - 1 : null;
+  const wq = new Map(ref.w.map(x => [x.s, x.w])), wv = new Map(a.w.map(x => [x.s, x.w]));
+  if (ref.vt.aktien - a.vt.aktien >= 5) out.push(`weniger Aktien (${proz(a.vt.aktien)} statt ${proz(ref.vt.aktien)})${a.d.regeln?.profil ? ` wegen Profil „${PROFIL_NAME[a.d.regeln.profil]}“` : ''}`);
+  [...wq.keys()].map(s => ({ s, d: wq.get(s) - (wv.get(s) || 0), r: g(s) }))
+    .filter(x => x.r != null && x.d > 0.01 && x.r * 100 > refGes).sort((p, q) => q.d * q.r - p.d * p.r).slice(0, 2)
+    .forEach(x => out.push(`${U[x.s].n} lief mit ${pc(x.r * 100)} besonders gut und hat hier weniger Gewicht (${proz((wv.get(x.s) || 0) * 100)} statt ${proz(wq.get(x.s) * 100)})`));
+  return out;
 }
 function balken(obj, reihenfolge) {
   return reihenfolge.filter(k => (obj[k] || 0) >= 0.5).map(k => `<li><span>${esc(k)}</span><b>${proz(obj[k])}</b><i style="width:${Math.min(100, obj[k]).toFixed(1)}%"></i></li>`).join('');
@@ -472,13 +522,14 @@ async function auswerten() {
   const jahre = raster.length > 1 ? (Date.parse(raster[raster.length - 1]) - Date.parse(raster[0])) / 3.156e10 : 0;
   $('#dp-zeit').innerHTML = !mit.length ? 'Für diese Werte gibt es keinen Kursverlauf.'
     : `Gerechnet ab ${M.datumDE(start)} (${jahre >= 1 ? nf1.format(jahre).replace(',0', '') + ' Jahre' : Math.round(jahre * 12) + ' Monate'})${verkuerzt ? `, weil ${esc(U[grund].n)} erst seitdem Kurse hat` : ''}.${ohne.length ? ` Ohne Kursverlauf und darum nicht eingerechnet: ${ohne.map(s => esc(U[s].n)).join(', ')}.` : ''}`;
-  const V = aktiv.map(a => ({ ...a, vt: verteilung(a.w), sg: streuung(a.w) }));
+  const V = aktiv.map(a => ({ ...a, vt: verteilung(a.w), sg: streuung(a.w), k: kostenVon(a.w.map(x => [x.s, x.w])), summe: a.d.m === 'pct' ? 0 : a.d.pos.reduce((q, x) => q + x.b, 0) }));
   const zelle = (f, cls) => V.map(a => { const st = stats[a.i]; const x = st ? f(st, a) : null; return `<td class="n ${cls ? cls(x) : ''}">${x == null ? '–' : x}</td>` }).join('');
   $('#dp-tab').innerHTML = `<thead><tr><th class="l"></th>${V.map(a => `<th><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</th>`).join('')}</tr></thead><tbody>
     <tr><td class="l">Entwicklung gesamt</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st ? kl(st.ges) : ''}">${st ? pc(st.ges) : '–'}</td>` }).join('')}</tr>
     <tr><td class="l">pro Jahr</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st?.pa != null ? kl(st.pa) : ''}">${st?.pa != null ? pc(st.pa) : '–'}</td>` }).join('')}</tr>
     <tr><td class="l">Schwankung pro Jahr</td>${zelle(st => nf1.format(st.vol) + ' %')}</tr>
     <tr><td class="l">Größter Rückgang</td>${V.map(a => { const st = stats[a.i]; return `<td class="n down">${st ? pc(st.dd) : '–'}</td>` }).join('')}</tr>
+    <tr><td class="l">Laufende Kosten pro Jahr</td>${V.map(a => `<td class="n">${a.k.ter != null ? nf2.format(a.k.ter) + ' %' : '–'}</td>`).join('')}</tr>
     <tr><td class="l">Positionen</td>${V.map(a => `<td class="n">${a.w.length}</td>`).join('')}</tr>
     <tr><td class="l">Größte Position</td>${V.map(a => `<td class="n">${proz(Math.max(...a.w.map(x => x.w)) * 100)}</td>`).join('')}</tr>
     <tr><td class="l">Aktienanteil</td>${V.map(a => `<td class="n">${proz(a.vt.aktien)}</td>`).join('')}</tr>
@@ -487,7 +538,7 @@ async function auswerten() {
   $('#dp-feedback').innerHTML = V.map((a, n) => `<article class="dp-fb">
     <h3><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</h3>
     <p class="dp-marke ${a.sg[0]}">${a.sg[1]}</p>
-    <ul class="dp-punkte">${feedback(a.d, a.w, stats[a.i], a.vt, n ? stats[ref.i] : null, ref.d.name).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <ul class="dp-punkte">${feedback(a.d, a.w, stats[a.i], a.vt, n ? stats[ref.i] : null, ref.d.name, { k: a.k, kRef: n ? ref.k : null, summe: a.summe, gruende: n && stats[ref.i] ? gruende(a, ref, preise, stats[ref.i].ges) : [] }).map(t => typeof t === 'string' ? `<li>${esc(t)}</li>` : `<li class="${t.c}">${esc(t.t)}</li>`).join('')}</ul>
     <h4>Anlageklassen</h4><ul class="dp-balken">${balken(a.vt.kl, ['Aktien', 'Mischfonds', 'Anleihen', 'Geldmarkt', 'Gold', 'Krypto'])}</ul>
     ${a.vt.aktien > 0 ? `<h4>Aktienanteil nach Region <small>(ETFs geschätzt)</small></h4><ul class="dp-balken">${balken(a.vt.reg, ['USA', 'Deutschland', 'Europa', 'Schwellenländer', 'Asien-Pazifik', 'Sonstige'])}</ul>` : ''}
   </article>`).join('');

@@ -170,6 +170,12 @@ LAND = {"United States": "USA", "Germany": "Deutschland", "France": "Frankreich"
         "Uruguay": "Uruguay", "Argentina": "Argentinien", "Hong Kong": "Hongkong", "Bermuda": "Bermuda", "Jersey": "Jersey",
         "Singapore": "Singapur", "Israel": "Israel", "Austria": "Österreich"}
 
+# Laufende Kosten (% pro Jahr), die Yahoo nicht liefert. Stand 14.12.2026, Quellen: Anbieter-Seiten und justETF
+# (Vanguard FTSE All-World seit 28.07.2026 0,14 %; EUWAX Gold II ohne laufende Kosten). Xetra-Gold bewusst offen.
+TER_FEST = {"VWCE.DE": 0.14, "VGWL.DE": 0.14, "VGVF.DE": 0.12, "VUAA.DE": 0.07, "VUSA.DE": 0.07, "VGEU.DE": 0.10,
+            "VFEM.DE": 0.17, "VGEA.DE": 0.07, "EXS3.DE": 0.51, "EWG2.SG": 0.0, "PPFB.DE": 0.12, "XAD5.DE": 0.25,
+            "BTCE.DE": 2.0, "VBTC.DE": 1.0, "ZETH.DE": 1.49}
+
 def steckbriefe(uni):
     prof = laden(HIER / "profile.json", {})
     beschr = laden(HIER / "beschreibungen.json", {})
@@ -188,6 +194,7 @@ def steckbriefe(uni):
         # netExpenseRatio steht schon in Prozent, annualReportExpenseRatio als Anteil (0,0158 = 1,58 %)
         ter = p.get("netExpenseRatio") or (p["annualReportExpenseRatio"] * 100 if p.get("annualReportExpenseRatio") else None)
         if ter and 0 < ter < 5: e["ter"] = round(ter, 2)
+        elif s in TER_FEST: e["ter"] = TER_FEST[s]
         if p.get("fundFamily"): e["fa"] = p["fundFamily"]
         aus[s] = e
     return aus

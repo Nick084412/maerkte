@@ -472,3 +472,7 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-tend b{color:var(--ink);font-weight:600}
 .dp-tend a,.dp-regel-liste a{color:var(--sonne2)}
 .dp-regel-liste li.haus b{color:var(--sonne2)}
+/* Kostenregel und Rendite-Hinweis im Depotvergleich */
+.dp-regel-liste li.kosten b{color:var(--up)}
+.dp-punkte li.warn{color:var(--ink);background:var(--downsoft);border-radius:6px;padding:8px 10px 8px 24px;margin:4px 0;border-bottom:0}
+.dp-punkte li.warn::before{background:var(--down);left:10px;top:16px}

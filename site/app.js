@@ -239,7 +239,7 @@ function steckbrief(s, u) {
   if (b.la) f.push(['Sitz', (b.ci ? b.ci + ', ' : '') + b.la]);
   if (b.ma) f.push(['Mitarbeiter', nf(b.ma, 0)]);
   if (b.mc) f.push(['Börsenwert', zahlDE(b.mc) + ' ' + (CUR[w.c === 'GBp' ? 'GBP' : w.c] || w.c || '')]);
-  if (b.ter) f.push(['Laufende Kosten', nf(b.ter, 2) + ' % pro Jahr']);
+  if (b.ter != null) f.push(['Laufende Kosten', nf(b.ter, 2) + ' % pro Jahr']);
   if (b.vol) f.push(['Fondsvolumen', zahlDE(b.vol)]);
   if (b.fa) f.push(['Anbieter', b.fa.replace(/ - ETF$/, '')]);
   const web = safeUrl(b.web);
@@ -247,7 +247,7 @@ function steckbrief(s, u) {
   const titel = u.t === 'aktie' ? `Das macht ${u.n.replace(/\s*\(Class [A-Z]\)|, Inc\.| Inc\.| Corporation| plc/g, '')}` : 'Das steckt drin';
   return `<section class="d-sek steck"><h3>${esc(titel)}</h3>${b.b ? `<p class="steck-text">${esc(b.b)}</p>` : ''}
     ${f.length ? `<dl class="fakten">${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-    ${u.t !== 'aktie' && (b.ter || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
+    ${u.t !== 'aktie' && (b.ter != null || b.vol) ? '<p class="hinweis">Kosten und Volumen laut Yahoo Finance bzw. Anbieter, ohne Gewähr. Verbindlich ist das Basisinformationsblatt des Anbieters.</p>' : ''}
     ${web ? `<a class="web" href="${esc(web)}" target="_blank" rel="noopener">Website des Unternehmens</a>` : ''}</section>`;
 }
 /* Lange Kursreihen (6 Jahre Wochen-, davor Monatskurse) in 16 Bündeln, Nummer wie bundle() in historie.py */
