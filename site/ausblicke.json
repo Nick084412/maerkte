@@ -65,5 +65,57 @@
         "Rund 40 % Wahrscheinlichkeit für abweichende Szenarien. Risiken: Engpässe bei der Finanzierung, Lieferprobleme und geopolitische Zuspitzung."
       ]
     }
+  ],
+  "tendenzen": [
+    {
+      "id": "br-usa",
+      "haus": "BlackRock",
+      "text": "Bevorzugt US-Aktien, weil KI zunehmend auch genutzt wird.",
+      "von": "aktien",
+      "nach": "SXR8.DE",
+      "anteil": 5,
+      "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/outlook",
+      "quelle": "2027 Global Investment Outlook, Dezember 2026"
+    },
+    {
+      "id": "vg-europa",
+      "haus": "Vanguard",
+      "text": "Rät zu vernünftig bewerteten Aktien außerhalb der KI-Werte, besonders in Europa.",
+      "von": "aktien",
+      "nach": "IQQY.DE",
+      "anteil": 5,
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/ai-booms-critical-next-phase.html",
+      "quelle": "The AI boom's critical next phase, 19.11.2026"
+    },
+    {
+      "id": "am-dividende",
+      "haus": "Amundi",
+      "text": "Dividendenzahler sollen das Klumpenrisiko bei den großen KI-Werten senken.",
+      "von": "aktien",
+      "nach": "VGWD.DE",
+      "anteil": 5,
+      "url": "https://research-center.amundi.com/article/2027-investment-outlook",
+      "quelle": "2027 Investment Outlook, 19.11.2026"
+    },
+    {
+      "id": "jpm-industrie",
+      "haus": "J.P. Morgan",
+      "text": "Erwartet für Aktien aus Industrieländern erstmals mehr Rendite als für Schwellenländer.",
+      "von": "schwellenlaender",
+      "nach": "kern",
+      "anteil": 5,
+      "url": "https://am.jpmorgan.com/sg/en/asset-management/institutional/insights/portfolio-insights/ltcma/executive-summary/",
+      "quelle": "2027 Long-Term Capital Market Assumptions (Annahmen für 10 bis 15 Jahre), Oktober 2026, Datenstand 30.09.2026"
+    },
+    {
+      "id": "vg-staatsanleihen",
+      "haus": "Vanguard",
+      "text": "Bei Anleihen: gute Staatsanleihen vor Unternehmensanleihen.",
+      "von": "unternehmensanleihen",
+      "nach": "EUNH.DE",
+      "anteil": 5,
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/ai-booms-critical-next-phase.html",
+      "quelle": "The AI boom's critical next phase, 19.11.2026"
+    }
   ]
 }

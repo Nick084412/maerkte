@@ -56,6 +56,10 @@ const THEMA = u => u.g === 'Themen' || u.g === 'Krypto' || /Technology/i.test(u.
    Keine Empfehlung: dieselben sichtbaren Regeln für jedes Depot. Die Aufteilung zwischen Aktien,
    Anleihen, Gold und Krypto bleibt, wie sie ist (das hängt von Ziel und Risikobereitschaft ab). */
 const BASIS = 'EUNL.DE', SL_ETF = 'IS3N.DE';
+const PROFIL_NAME = { defensiv: 'Defensiv', ausgewogen: 'Ausgewogen', offensiv: 'Offensiv' };
+const PROFIL_STD = { defensiv: { a: 40, b: 50, g: 10 }, ausgewogen: { a: 60, b: 30, g: 10 }, offensiv: { a: 80, b: 10, g: 10 } };
+const profilWerte = () => ({ ...PROFIL_STD, ...(dp.profile || {}) });
+const KL_NAME = { a: 'Aktien', b: 'Anleihen', g: 'Gold' };
 const ERSATZ = [
   [/Kaldemorgen|Value Event/i, [[BASIS, .5], ['EUNH.DE', .5]], 'Mischfonds: etwa halb weltweite Aktien, halb Staatsanleihen'],
   [/Europe|Europa/i, [['IQQY.DE', 1]], 'europäische Aktien'],
@@ -73,7 +77,7 @@ const INDEXE = [
   [/Gold(?! Producers)/i, 'Gold'], [/Bitcoin/i, 'Bitcoin']
 ];
 const indexVon = u => u.t === 'aktie' ? null : INDEXE.find(([re]) => re.test(u.n))?.[1] || null;
-function gegenvorschlag(quelle) {
+function gegenvorschlag(quelle, opt = {}) {
   const U = M.UNI(), STB = M.STB(), w = gewichte(quelle);
   const ter = s => STB[s]?.ter, kosten = s => ter(s) != null ? nf2.format(ter(s)) + ' %' : null;
   const n = s => U[s]?.n || s, pr = x => proz(x * 100);
@@ -100,6 +104,21 @@ function gegenvorschlag(quelle) {
   if (welt.length && allw.length) {
     add(allw[0], pos.get(welt[0])); pos.delete(welt[0]);
     schritte.push({ t: `Zusammengelegt in ${n(allw[0])}`, x: `${n(welt[0])} steckt fast vollständig auch in ${n(allw[0])}.` });
+  }
+  // Profil: Aufteilung zwischen Aktien, Anleihen und Gold, wie Nick sie für den Kunden wählt (Krypto bleibt)
+  const P = opt.profil && profilWerte()[opt.profil];
+  if (P) {
+    const kls = s => { const k = klasse(U[s]); return k === 'Geldmarkt' ? 'Anleihen' : k === 'Mischfonds' ? 'Aktien' : k };
+    const ist = { Aktien: 0, Anleihen: 0, Gold: 0, Krypto: 0 };
+    for (const [s, x] of pos) ist[kls(s)] += x;
+    const rest = 1 - ist.Krypto, zs = (P.a + P.b + P.g) || 1;
+    const soll = { Aktien: rest * P.a / zs, Anleihen: rest * P.b / zs, Gold: rest * P.g / zs };
+    const erste = { Aktien: kern(), Anleihen: 'EUNH.DE', Gold: '4GLD.DE' }, neu = [];
+    for (const k of ['Aktien', 'Anleihen', 'Gold']) {
+      if (ist[k] > 0.0005) { const f = soll[k] / ist[k]; for (const [s, x] of [...pos]) if (kls(s) === k) pos.set(s, x * f) }
+      else if (soll[k] > 0.0005) { add(erste[k], soll[k]); neu.push(n(erste[k])) }
+    }
+    schritte.push({ t: `Aufteilung nach Profil „${PROFIL_NAME[opt.profil]}“`, x: ['Aktien', 'Anleihen', 'Gold'].map(k => `${k} ${pr(ist[k])} → ${pr(soll[k])}`).join(', ') + '.' + (ist.Krypto > 0.0005 ? ` Krypto (${pr(ist.Krypto)}) bleibt unverändert.` : '') + (neu.length ? ` Neu aufgenommen: ${neu.join(', ')}.` : '') + ' Innerhalb jeder Anlageklasse bleiben die Anteile im Verhältnis gleich.' });
   }
   // 3. Einzelaktien auf höchstens 10 % begrenzen
   for (const [s, v] of [...pos]) if (U[s]?.t === 'aktie' && v > 0.1) {
@@ -135,6 +154,18 @@ function gegenvorschlag(quelle) {
       schritte.push({ t: `${n(slEtf)} ergänzt (${pr(ziel)})`, x: `Schwellenländer wie China, Indien oder Taiwan machen rund 11 % des Weltaktienmarkts aus, im Depot bisher ${proz(sl)} des Aktienanteils. Anteilig aus ${herkunft.map(n).join(', ')} umgeschichtet.` });
     }
   }
+  // Einschätzungen der Häuser, die Nick zugeschaltet hat: Umschichtung innerhalb der Anlageklasse, das Profil bleibt
+  for (const t of (ausblick?.tendenzen || []).filter(t => opt.tend?.includes(t.id))) {
+    const ziel = t.nach === 'kern' ? kern() : t.nach;
+    if (!U[ziel]) continue;
+    const passt = s => t.von === 'aktien' ? BREIT(U[s]) && klasse(U[s]) === 'Aktien' && U[s].g !== 'Schwellenländer'
+      : t.von === 'schwellenlaender' ? U[s].g === 'Schwellenländer' : t.von === 'unternehmensanleihen' ? /Corporate/i.test(U[s].n) : false;
+    const pool = [...pos.keys()].filter(s => s !== ziel && passt(s));
+    const vorrat = pool.reduce((a, s) => a + pos.get(s), 0), menge = Math.min((t.anteil || 5) / 100, vorrat);
+    if (menge < 0.001) { schritte.push({ t: `Einschätzung ${t.haus}: hier nicht anwendbar`, x: `${t.text} Im Depot gibt es dafür nichts umzuschichten.`, u: t.url, q: t.quelle, h: 1 }); continue }
+    pool.forEach(s => pos.set(s, pos.get(s) - menge * pos.get(s) / vorrat)); add(ziel, menge);
+    schritte.push({ t: `Einschätzung ${t.haus}: +${pr(menge)} ${n(ziel)}`, x: `${t.text} Anteilig umgeschichtet aus ${pool.map(n).join(', ')}.`, u: t.url, q: t.quelle, h: 1 });
+  }
   // Ergebnis in derselben Form wie das Kundendepot
   const sum = quelle.pos.reduce((a, x) => a + x.b, 0);
   const out = [...pos].filter(([, x]) => x > 0.0005).sort((a, b) => b[1] - a[1])
@@ -167,7 +198,7 @@ function depots() {
         <span><b>Depotauszüge hierher ziehen</b> oder auswählen<small>PDF oder Bild, auch mehrere. Wird nur in diesem Browser gelesen.</small></span>
       </label>
       <div class="dp-import" hidden></div>
-      ${i ? `<button type="button" class="knopf aus dp-gegen">Gegenvorschlag aus „${esc(dp.l[0].name)}“</button>` : ''}
+      ${i ? `<div class="dp-gv"></div>` : ''}
       <div class="dp-regeln" hidden></div>
       <div class="dp-aktion"><select class="dp-kopie" aria-label="Positionen aus anderem Depot übernehmen"></select><button type="button" class="link dp-leeren">Leeren</button></div>
     </div>`).join('');
@@ -202,18 +233,24 @@ function depots() {
       if (e.target.closest('.dp-imp-ok')) { importUebernehmen(i, $('.dp-imp-ersetzen', el).checked); return }
       if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; d.regeln = null; speichern(); positionen(i); regelnZeigen(i) }
       if (e.target.closest('.dp-regeln-weg')) { d.regeln = null; speichern(true); regelnZeigen(i); return }
-      if (e.target.closest('.dp-gegen')) {
-        const q = dp.l[0];
-        if (!gewichte(q).length) { M.toast?.(`„${q.name}“ ist noch leer.`); return }
-        if (d.pos.length && !confirm(`„${d.name}“ durch den Gegenvorschlag ersetzen?`)) return;
-        const g = gegenvorschlag(q);
-        d.pos = g.pos; d.m = g.m; d.regeln = { von: q.name, am: new Date().toISOString().slice(0, 10), schritte: g.schritte };
-        speichern(); positionen(i); regelnZeigen(i);
-      }
+      if (e.target.closest('.dp-gegen')) { erzeugen(i, true); return }
+      const pf = e.target.closest('[data-p]');
+      if (pf) { d.profil = pf.dataset.p; gvZeigen(i); if (d.regeln) erzeugen(i); else speichern(true); return }
     });
     liste.addEventListener('change', e => {
       const de = e.target.closest('.dp-depot'); if (!de) return;
       if (e.target.classList.contains('dp-datei')) { const f = [...e.target.files]; e.target.value = ''; if (f.length) dateienLesen(+de.dataset.i, f); return }
+      if (e.target.matches('.dp-tend input')) {
+        const d = dp.l[+de.dataset.i], id = e.target.value;
+        d.tend = (d.tend || []).filter(x => x !== id); if (e.target.checked) d.tend.push(id);
+        if (d.regeln) erzeugen(+de.dataset.i); else speichern(true); return;
+      }
+      if (e.target.matches('.dp-gv-werte input')) {
+        const i = +de.dataset.i, d = dp.l[i], w = { ...profilWerte()[d.profil] };
+        w[e.target.dataset.k] = Math.max(0, Math.min(100, Math.round(+e.target.value || 0)));
+        dp.profile = { ...(dp.profile || {}), [d.profil]: w };
+        dp.l.forEach((x, k) => { if (k && x.profil === d.profil) { gvZeigen(k); if (x.regeln) erzeugen(k) } }); speichern(true); return;
+      }
       if (e.target.matches('.dp-imp-liste input[type=checkbox]')) { imp[+de.dataset.i].pos[+e.target.closest('li').dataset.k].on = e.target.checked; return }
       if (!e.target.classList.contains('dp-kopie') || e.target.value === '') return;
       const i = +e.target.closest('.dp-depot').dataset.i, von = dp.l[+e.target.value];
@@ -229,9 +266,9 @@ function depots() {
     window.addEventListener('drop', e => { if (document.body.dataset.v === 'depots') e.preventDefault() });
     $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
   }
-  dp.l.forEach((_, i) => { positionen(i); regelnZeigen(i) });
+  dp.l.forEach((_, i) => { positionen(i); regelnZeigen(i); gvZeigen(i) });
   kopieListen();
-  ausblickZeigen();
+  ausblickLaden().then(() => { dp.l.forEach((_, i) => gvZeigen(i)); ausblickZeigen() });
   auswerten();
 }
 /* ---------- Depotauszüge einlesen ---------- */
@@ -277,13 +314,32 @@ function regelnZeigen(i) {
   if (!box) return;
   box.hidden = !r; if (!r) { box.innerHTML = ''; return }
   box.innerHTML = `<p class="dp-imp-kopf"><b>Nach festen Regeln aus „${esc(r.von)}“ abgeleitet</b> · ${esc(M.datumDE(r.am))}</p>
-    ${r.schritte.length ? `<ol class="dp-regel-liste">${r.schritte.map(s => `<li><b>${esc(s.t)}</b><span>${esc(s.x)}</span></li>`).join('')}</ol>` : '<p class="dp-regel-leer">Nach diesen Regeln gibt es nichts zu ändern.</p>'}
-    <p class="dp-regel-fuss">Regeln: aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen, ETFs auf denselben Index zusammenlegen, Einzelaktien auf höchstens 10 % begrenzen, Regionen am Weltmarkt ausrichten. Die Aufteilung zwischen Aktien, Anleihen, Gold und Krypto bleibt, wie sie ist, denn sie hängt von Ziel und Risikobereitschaft ab. Hintergrund unten unter „Was große Häuser aktuell sagen“. Keine Anlageberatung. <button type="button" class="link dp-regeln-weg">Ausblenden</button></p>`;
+    ${r.schritte.length ? `<ol class="dp-regel-liste">${r.schritte.map(s => `<li${s.h ? ' class="haus"' : ''}><b>${esc(s.t)}</b><span>${esc(s.x)}${s.u ? ` <a href="${esc(s.u)}" target="_blank" rel="noopener">Quelle: ${esc(s.q || 'Ausblick')}</a>` : ''}</span></li>`).join('')}</ol>` : '<p class="dp-regel-leer">Nach diesen Regeln gibt es nichts zu ändern.</p>'}
+    <p class="dp-regel-fuss">Regeln: aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen, ETFs auf denselben Index zusammenlegen, Einzelaktien auf höchstens 10 % begrenzen, Regionen am Weltmarkt ausrichten. ${r.profil ? `Aufteilung nach dem gewählten Profil „${esc(PROFIL_NAME[r.profil] || r.profil)}“.` : 'Die Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot; ein Risikoprofil oben stellt sie ein.'} Einschätzungen der Häuser nur, wo oben angehakt, mit Quelle. Hintergrund unten unter „Was große Häuser aktuell sagen“. Keine Anlageberatung. <button type="button" class="link dp-regeln-weg">Ausblenden</button></p>`;
 }
-let ausblick;
+let ausblick, ausblickP, ausblickDa = false;
+const ausblickLaden = () => ausblickP ||= M.json('ausblicke.json').then(a => (ausblick = a)).catch(() => null);
+function erzeugen(i, fragen) {
+  const d = dp.l[i], q = dp.l[0];
+  if (!gewichte(q).length) { M.toast?.(`„${q.name}“ ist noch leer.`); return }
+  if (fragen && d.pos.length && !d.regeln && !confirm(`„${d.name}“ durch den Gegenvorschlag ersetzen?`)) return;
+  const g = gegenvorschlag(q, { profil: d.profil, tend: d.tend });
+  d.pos = g.pos; d.m = g.m; d.regeln = { von: q.name, am: new Date().toISOString().slice(0, 10), schritte: g.schritte, profil: d.profil || '' };
+  speichern(); positionen(i); regelnZeigen(i);
+}
+function gvZeigen(i) {
+  const box = $(`.dp-depot[data-i="${i}"] .dp-gv`); if (!box) return;
+  const d = dp.l[i], P = d.profil && profilWerte()[d.profil], T = ausblick?.tendenzen || [];
+  box.innerHTML = `<p class="dp-gv-titel">Gegenvorschlag einstellen</p>
+    <div class="seg klein dp-profil" role="group" aria-label="Risikoprofil für den Gegenvorschlag">${[['', 'Wie heute'], ...Object.entries(PROFIL_NAME)].map(([k, t]) => `<button type="button" data-p="${k}" class="${(d.profil || '') === k ? 'an' : ''}">${t}</button>`).join('')}</div>
+    <p class="dp-gv-werte">${P ? Object.keys(KL_NAME).map(k => `<label>${KL_NAME[k]} <input type="number" min="0" max="100" step="5" data-k="${k}" value="${P[k]}" inputmode="numeric" aria-label="${KL_NAME[k]} in Prozent im Profil ${PROFIL_NAME[d.profil]}"> %</label>`).join('') : 'Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot.'}</p>
+    ${T.length ? `<fieldset class="dp-tend"><legend>Einschätzungen der Häuser übernehmen <small>(je ${T[0].anteil || 5} % innerhalb der Anlageklasse)</small></legend>
+      ${T.map(t => `<label><input type="checkbox" value="${esc(t.id)}"${(d.tend || []).includes(t.id) ? ' checked' : ''}><span><b>${esc(t.haus)}</b> ${esc(t.text)} <a href="${esc(t.url)}" target="_blank" rel="noopener">Quelle</a></span></label>`).join('')}</fieldset>` : ''}
+    <button type="button" class="knopf aus dp-gegen">Gegenvorschlag aus „${esc(dp.l[0].name)}“</button>`;
+}
 async function ausblickZeigen() {
-  const box = $('#dp-ausblick'); if (!box || ausblick) return;
-  ausblick = await M.json('ausblicke.json').catch(() => null);
+  const box = $('#dp-ausblick'); if (!box || ausblickDa) return;
+  await ausblickLaden(); ausblickDa = true;
   if (!ausblick?.haeuser?.length) { box.hidden = true; return }
   const alt = (Date.now() - Date.parse(ausblick.stand)) / 864e5 > 45;
   box.hidden = false;

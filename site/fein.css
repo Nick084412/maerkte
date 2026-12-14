@@ -458,3 +458,17 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-ab-titel{margin:0;font-size:12.5px;color:var(--ink3)}
 .dp-ab ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink2);line-height:1.45}
 .dp-ab a{color:var(--sonne2);font-size:13.5px;margin-top:auto}
+.dp-gv{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2);padding-top:12px}
+.dp-gv-titel{margin:0;font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.dp-profil{flex-wrap:wrap}
+.dp-gv-werte{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--ink2)}
+.dp-gv-werte label{display:flex;align-items:center;gap:5px}
+.dp-gv-werte input{width:58px;text-align:right;padding:4px 6px;min-height:32px;font-variant-numeric:tabular-nums}
+.dp-tend{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.dp-tend legend{padding:0;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.dp-tend legend small{font-weight:400;color:var(--ink3)}
+.dp-tend label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:13px;color:var(--ink2);line-height:1.4;cursor:pointer}
+.dp-tend input{margin-top:2px}
+.dp-tend b{color:var(--ink);font-weight:600}
+.dp-tend a,.dp-regel-liste a{color:var(--sonne2)}
+.dp-regel-liste li.haus b{color:var(--sonne2)}
