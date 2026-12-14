@@ -1,5 +1,200 @@
 [
  {
+  "s": "UAL",
+  "n": "United Airlines",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": 10.81,
+  "titel": "United Airlines: Ölpreis fällt, Fluglinien-Aktien springen",
+  "text": "Der Ölpreis ist am Freitag auf den tiefsten Stand seit vier Monaten gefallen (Brent unter 85 Dollar). Für Fluglinien ist Kerosin einer der größten Kostenposten, deshalb stiegen United, Delta und American Airlines kräftig. Ausgelöst wurde der Ölpreisrutsch laut Berichten durch Hoffnung auf ein Ende des Iran-Kriegs. Ob die Entlastung bleibt, ist offen: Fluglinien kaufen Treibstoff vorausschauend ein, und der Ölpreis schwankt stark. Für langfristige Anleger zeigt der Tag vor allem, wie stark diese Branche an Energiepreisen hängt.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-american-airlines-soars-nearly-10-as-oil-hits-a-four-month-low/",
+    "q": "Motley Fool"
+   },
+   {
+    "t": "Energy Stocks Slide, Airlines Rally as Oil Prices Dip",
+    "u": "https://finance.yahoo.com/energy/articles/energy-stocks-slide-airlines-rally-145154574.html",
+    "q": "Bloomberg"
+   }
+  ]
+ },
+ {
+  "s": "SHOP",
+  "n": "Shopify",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": 10.31,
+  "titel": "Shopify: Erholung am Markt, Analystenlob und Indexaufnahme",
+  "text": "Shopify (Software für Online-Shops) stieg um gut 10 %, ohne dass das Unternehmen etwas Neues meldete. Laut Motley Fool half die allgemeine Erholung der Nasdaq-Börse nach einem schwachen Donnerstag, in dem Shopify rund 5 % verloren hatte. Dazu kam, dass ein Analyst von JPMorgan die Aktie unter seine drei besten Internetwerte für 2027 gezählt haben soll. Außerdem wurde Shopify nach Handelsschluss in den Index Russell 1000 aufgenommen, wodurch Indexfonds die Aktie kaufen mussten. Das Geschäft selbst hat sich dadurch nicht verändert – solche Sprünge sind oft kurzlebig.",
+  "quellen": [
+   {
+    "t": "Is Shopify Stock a Buy After Its Biggest 1-Day Gain Since August?",
+    "u": "https://www.fool.com/investing/2026/12/13/is-shopify-stock-a-buy-after-its-biggest-1-day-gain-since-august/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "AVGO",
+  "n": "Broadcom",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": 8.72,
+  "titel": "Broadcom: Starke KI-Chip-Zahlen und höhere Prognose",
+  "text": "Broadcom hatte am Mittwochabend Quartalszahlen vorgelegt: Der Umsatz fast verdoppelte sich auf 35,4 Mrd. US-Dollar, der Umsatz mit KI-Chips stieg um 245 % auf 22,3 Mrd. Dollar. Für das nächste Quartal erwartet die Firma rund 38,7 Mrd. Dollar und damit mehr als Analysten gedacht hatten; die Dividende wurde um 11 % erhöht. Am Freitag kaufte der Markt die Aktie kräftig, nachdem Chipwerte zuvor unter Druck standen. Die Aktie liegt trotzdem noch mehr als ein Drittel unter ihrem Rekord vom Juni – die Sorge, wie lange der KI-Boom anhält, bleibt für Anleger ein Thema.",
+  "quellen": [
+   {
+    "t": "Broadcom forecasts $38.7B quarter as AI chip revenue more than triples",
+    "u": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+    "q": "StockAnalysis"
+   },
+   {
+    "t": "Stock Market Today, Dec. 11: Broadcom Jumps Nearly 9% as Nasdaq Bounces, but Dow Slips",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "COHR",
+  "n": "Coherent",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": 6.96,
+  "titel": "Coherent: Mitgezogen von Broadcoms starkem KI-Ausblick",
+  "text": "Coherent liefert Bauteile für schnelle Datenverbindungen in KI-Rechenzentren. Am Freitag erholten sich Chipwerte insgesamt, angeführt von Broadcom, dessen KI-Umsatz um 245 % gewachsen ist und dessen Prognose über den Erwartungen lag. Das stärkt die Hoffnung, dass die Ausgaben für KI-Technik weiter steigen, wovon auch Zulieferer wie Coherent profitieren. Eine eigene Nachricht von Coherent habe ich in den Quellen nicht gefunden – es ist eine Sektorbewegung. Solche Zulieferer schwanken oft stärker als der Gesamtmarkt.",
+  "quellen": [
+   {
+    "t": "Broadcom forecasts $38.7B quarter as AI chip revenue more than triples",
+    "u": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+    "q": "StockAnalysis"
+   },
+   {
+    "t": "Stock Market Today, Dec. 11: Broadcom Jumps Nearly 9% as Nasdaq Bounces, but Dow Slips",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "DELL",
+  "n": "Dell Technologies",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": -8.85,
+  "titel": "Dell: Sorgen um klammen KI-Rechenzentrumskunden",
+  "text": "Dell fiel am Freitag um knapp 9 %. Laut TIKR hing das zumindest teilweise mit Sorgen um die Firma Nscale zusammen, die KI-Rechenzentren baut: Sie soll den Bau eines Rechenzentrums in West Virginia für Anthropic pausiert haben, weil Geld knapp wurde. Anleger fürchten, dass kleinere KI-Anbieter Probleme bei der Finanzierung bekommen und Dell damit Aufträge verlieren könnte. Dells KI-Auftragsbestand liegt mit rund 132 Mrd. Dollar auf Rekord, die Verbindung ist also eher indirekt. Ein einzelner Grund ist nicht gesichert; auch die allgemeine Verunsicherung rund um KI-Ausgaben spielt mit.",
+  "quellen": [
+   {
+    "t": "\"Almost 80% or More of the Cuts\" Came From GPU Volumes, per Bloomberg Intelligence",
+    "u": "https://www.tikr.com/blog/almost-80-or-more-of-the-cuts-came-from-gpu-volumes-per-bloomberg-intelligence-nvidia-absorbs-most-of-the-downgrade",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "PFG",
+  "n": "Principal Financial Group",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": -8.63,
+  "titel": "Principal Financial: Cyber-Vorfall sperrt Millionen aus 401(k)",
+  "text": "Der US-Vermögensverwalter und Versicherer Principal hat nach „verdächtigen Aktivitäten“ am 2. Dezember alle Systeme abgeschaltet. Über sieben Millionen Teilnehmer von Altersvorsorgeplänen (in den USA „401(k)“ genannt) kamen tagelang nicht an ihre Konten. Am Freitag fiel die Aktie laut Bericht schon vor Börsenstart um rund 7 % und steuerte auf die schlechteste Woche seit dem Corona-Crash zu. Dazu kommen eine Sammelklage und mögliche Aufsichtsverfahren. Laut Principal sind bisher keine Kundendaten betroffen; wie lange die Sperre dauert, ist unklar. Für Anleger zählt vor allem, wie teuer Folgen und Vertrauensverlust werden.",
+  "quellen": [
+   {
+    "t": "Principal Financial heads for worst week since Covid crash as cyber incident locks millions out of 401(k)s",
+    "u": "https://cryptobriefing.com/principal-financial-cyber-incident-401k-lockout/",
+    "q": "Crypto Briefing"
+   },
+   {
+    "t": "Principal says suspicious activity led it to take all systems offline",
+    "u": "https://stockanalysis.com/news/principal-takes-systems-offline-suspicious-activity/",
+    "q": "StockAnalysis"
+   }
+  ]
+ },
+ {
+  "s": "APA",
+  "n": "APA Corporation",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": -8.26,
+  "titel": "APA: Ölpreis rutscht auf Viermonatstief",
+  "text": "APA ist ein Öl- und Gasförderer, dessen Gewinn direkt vom Ölpreis abhängt. Brent fiel am Freitag um rund 5 % auf etwa 85 Dollar, den tiefsten Stand seit August. Laut Berichten wuchs die Hoffnung auf ein Ende des Iran-Kriegs, nachdem das US-Repräsentantenhaus einen entsprechenden Vorschlag billigte. Auch Exxon und Chevron verloren etwa 5 %. Der Energiesektor ist 2026 trotzdem noch gut 30 % im Plus; kleinere Förderer wie APA schwanken bei Ölpreisbewegungen besonders stark.",
+  "quellen": [
+   {
+    "t": "Energy Stocks Slide, Airlines Rally as Oil Prices Dip",
+    "u": "https://finance.yahoo.com/energy/articles/energy-stocks-slide-airlines-rally-145154574.html",
+    "q": "Bloomberg"
+   },
+   {
+    "t": "Brent Crude Falls 5.05% to $85.63 as Sensex and Nifty Close Higher on Dec. 11",
+    "u": "https://wisevoter.com/world/2026/12/12/brent-crude-falls-sensex-nifty-rise",
+    "q": "Wisevoter"
+   }
+  ]
+ },
+ {
+  "s": "HAL",
+  "n": "Halliburton",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": -7.97,
+  "titel": "Halliburton: Ölpreisrutsch belastet Öl-Dienstleister",
+  "text": "Halliburton liefert Dienstleistungen für Ölbohrungen und leidet, wenn der Ölpreis fällt, weil Förderfirmen dann weniger investieren könnten. Brent sank am Freitag um etwa 5 % auf unter 86 Dollar, nachdem die Hoffnung auf ein Ende des Iran-Kriegs gewachsen war (siehe auch APA). Gleichzeitig zogen Anleger Geld aus riskanteren Anlagen ab. Der Energiesektor liegt 2026 weiter deutlich im Plus, daher ist es für Langfristanleger eher eine Korrektur nach starkem Lauf.",
+  "quellen": [
+   {
+    "t": "Energy Stocks Slide, Airlines Rally as Oil Prices Dip",
+    "u": "https://finance.yahoo.com/energy/articles/energy-stocks-slide-airlines-rally-145154574.html",
+    "q": "Bloomberg"
+   },
+   {
+    "t": "Brent Crude Falls 5.05% to $85.63 as Sensex and Nifty Close Higher on Dec. 11",
+    "u": "https://wisevoter.com/world/2026/12/12/brent-crude-falls-sensex-nifty-rise",
+    "q": "Wisevoter"
+   }
+  ]
+ },
+ {
+  "s": "QDV5.DE",
+  "n": "iShares MSCI India",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": 1.88,
+  "titel": "Indien-ETF: Sinkender Ölpreis stützt Indiens Börse",
+  "text": "Indien importiert den Großteil seines Öls, daher hilft ein sinkender Ölpreis der Wirtschaft und der Börse. Brent fiel am Freitag um rund 5 %; der indische Leitindex Nifty stieg etwa 0,8 %, der Sensex etwa 0,9 %, vor allem Banken- und Autowerte. Ausländische Investoren sollen laut einem Analysten zu den Käufern gehört haben. Der ETF legte etwas stärker zu, vermutlich auch wegen Wechselkurs und Handelszeiten. Während andere asiatische Börsen stark fielen, blieb Indien stabil. Ähnlich bewegte sich der ähnliche Schwellenländer-/Indien-ETF FLXI.",
+  "quellen": [
+   {
+    "t": "Brent Crude Falls 5.05% to $85.63 as Sensex and Nifty Close Higher on Dec. 11",
+    "u": "https://wisevoter.com/world/2026/12/12/brent-crude-falls-sensex-nifty-rise",
+    "q": "Wisevoter"
+   }
+  ]
+ },
+ {
+  "s": "EXH1.DE",
+  "n": "iShares Stoxx Europe 600 Oil & Gas",
+  "datum": "2026-12-11",
+  "zeit": "07:05",
+  "d": -4.23,
+  "titel": "Europas Öl-Aktien-ETF: Brent fällt auf Viermonatstief",
+  "text": "Der ETF bündelt europäische Öl- und Gaskonzerne, deren Gewinne vom Ölpreis abhängen. Brent fiel am Freitag um etwa 5 % auf unter 86 Dollar, so tief wie seit August nicht mehr. Hintergrund sind laut Berichten Hoffnungen auf ein Ende des Iran-Kriegs sowie vorsichtigere Anleger insgesamt; große Ölwerte wie Exxon und Chevron verloren rund 5 %. Der Fonds ist trotzdem im Jahresvergleich noch rund 30 % im Plus, die Bewegung ist daher eher eine Korrektur. Wer breit streut, hat Öl-Konzerne nur in geringem Anteil im Depot.",
+  "quellen": [
+   {
+    "t": "Energy Stocks Slide, Airlines Rally as Oil Prices Dip",
+    "u": "https://finance.yahoo.com/energy/articles/energy-stocks-slide-airlines-rally-145154574.html",
+    "q": "Bloomberg"
+   },
+   {
+    "t": "Brent Crude Falls 5.05% to $85.63 as Sensex and Nifty Close Higher on Dec. 11",
+    "u": "https://wisevoter.com/world/2026/12/12/brent-crude-falls-sensex-nifty-rise",
+    "q": "Wisevoter"
+   }
+  ]
+ },
+ {
   "s": "CIEN",
   "n": "Ciena",
   "d": -11.61,
