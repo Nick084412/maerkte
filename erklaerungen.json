@@ -1,5 +1,154 @@
 [
  {
+  "s": "PUM.DE",
+  "n": "Puma",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": -13.63,
+  "titel": "Puma: Lizenzpartner zahlt nicht, Verlust fällt höher aus",
+  "text": "Puma hat gewarnt, dass der Verlust 2026 größer wird als geplant. Grund: Der nordamerikanische Lizenzpartner United Legwear zahlt Rechnungen nicht, Puma schreibt etwa 30 Millionen Forderungen ab. Der Partner brachte einen großen Teil der Lizenz- und Provisionseinnahmen (2025: 92,4 Mio.). Auch 2027 dürfte betroffen sein, wie stark, sagt Puma noch nicht. Für langfristige Anleger zeigt das, wie wacklig die laufende Sanierung noch ist; ein einzelner Tag sagt aber wenig über die Zukunft.",
+  "quellen": [
+   {
+    "t": "Puma stock sinks as partner turmoil clouds 2027 outlook",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/puma-stock-sinks-partner-turmoil-152042123.html",
+    "q": "GuruFocus"
+   }
+  ]
+ },
+ {
+  "s": "TTWO",
+  "n": "Take-Two Interactive",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": -9.4,
+  "titel": "Take-Two: Angst vor KI und späterem GTA-6-Online",
+  "text": "Der GTA-Hersteller verlor deutlich. Genannt werden Sorgen, dass neue KI-Modelle (OpenAI stellte am 11. Dezember ein Modell mit Video vor) Spiele billiger machen könnten, sowie ein Bericht, wonach GTA 6 Online erst Sommer 2027 kommen könnte. Außerdem war der Gesamtmarkt schwach. Bestätigt ist keiner dieser Gründe; die Quelle nennt sie nur als mögliche Erklärungen. Für Langfristanleger ist wichtig: Ein verspäteter Start verschiebt Einnahmen, streicht sie aber nicht unbedingt.",
+  "quellen": [
+   {
+    "t": "Take-Two Interactive Slides 7% Days After OpenAI Launched an Astra Model With Native Video",
+    "u": "https://247wallst.com/investing/2026/12/14/take-two-interactive-slides-7-days-after-openai-launched-an-astra-model-with-native-video-is-ai-coming-for-video-game-makers/",
+    "q": "24/7 Wall St."
+   }
+  ]
+ },
+ {
+  "s": "BMY",
+  "n": "Bristol Myers Squibb",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": -8.4,
+  "titel": "Bristol Myers: Schlaganfall-Studie verfehlt Ziel",
+  "text": "Der Blutverdünner Milvexian (mit Johnson & Johnson entwickelt) hat in der Studie LIBREXIA-Stroke nicht besser gewirkt als ein Scheinmedikament, wenn es darum ging, erneute Schlaganfälle zu verhindern. Die Blutungsrate war ähnlich wie bei Placebo. Der Wirkstoff wird weiter bei Vorhofflimmern getestet, ein Markt, der laut Analysten etwa zehnmal größer ist; die nächste Studie wird für Anfang 2027 erwartet. Für Anleger heißt das: ein Rückschlag, aber kein Aus für das Mittel.",
+  "quellen": [
+   {
+    "t": "Bristol Myers Squibb stock falls on a stroke trial miss",
+    "u": "https://finance.yahoo.com/markets/stocks/article/bristol-myers-squibb-stock-falls-on-a-stroke-trial-miss-153158898.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "EXPE",
+  "n": "Expedia Group",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": -6.02,
+  "titel": "Expedia: Jefferies stuft auf „Halten“ herab",
+  "text": "Die Investmentbank Jefferies hat Expedia von „Kaufen“ auf „Halten“ gesenkt und das Kursziel von 325 auf 280 US-Dollar gekürzt. Die Aktie fiel dadurch auf rund 243 Dollar. Eine Begründung nennt die Quelle nicht; andere Berichte sprechen von KI-Sorgen in der Reisebranche und schwächerer Prognose, belegt ist das aber nicht. Die letzten Quartalszahlen (November) lagen über den Erwartungen. Analystenurteile bewegen den Kurs oft kurz, sagen aber wenig über das langfristige Geschäft.",
+  "quellen": [
+   {
+    "t": "Expedia Group shares down 5.1% after analyst downgrade",
+    "u": "https://www.marketbeat.com/instant-alerts/price-expedia-group-nasdaq-expe-shares-down-51-after-analyst-downgrade-2026-12-14/",
+    "q": "MarketBeat"
+   }
+  ]
+ },
+ {
+  "s": "GXI.DE",
+  "n": "Gerresheimer",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": 6.46,
+  "titel": "Gerresheimer: Berenberg hebt auf „Kaufen“, Ziel 47 €",
+  "text": "Die Bank Berenberg hat die Aktie des Verpackungsherstellers von „Halten“ auf „Kaufen“ hochgestuft und das Kursziel von 24 auf 47 Euro angehoben. Der Analyst lobt das Management und die Verkäufe der Geschäfte Centor und Kunststoffverpackungen. Ab 2027 sieht er unter dem neuen Chef Michael Quirmbach einen klareren Weg mit Fokus auf margenstarke Systemlösungen. Die Aktie ist nach Jahren der Probleme noch ein Sanierungsfall, ein Analystenlob ist keine Garantie.",
+  "quellen": [
+   {
+    "t": "Berenberg hebt Gerresheimer auf 'Buy' - Ziel hoch auf 47 Euro",
+    "u": "https://www.finanzen.at/nachrichten/aktien/analyse-flash-berenberg-hebt-gerresheimer-auf-buy-ziel-hoch-auf-47-euro-1036839888",
+    "q": "dpa-AFX / finanzen.at"
+   }
+  ]
+ },
+ {
+  "s": "DDOG",
+  "n": "Datadog",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": 6.44,
+  "titel": "Datadog: Software-Aktien erholen sich ohne Firmennews",
+  "text": "Datadog stieg ohne eigene Neuigkeiten. Software-Aktien erholten sich insgesamt von einem Ausverkauf der Vorwoche, den ein Marktbeobachter als „losgelöst von der Wirtschaft“ beschrieb. Zusätzlich beruhigte ein 4,3-Mrd.-Dollar-Kredit für CoreWeave etwas die Sorgen um die Finanzierung der KI-Branche. Solche Erholungen können schnell wieder kippen; wichtig bleibt, wie das Geschäft selbst läuft.",
+  "quellen": [
+   {
+    "t": "Cloudflare Soars 7%, Datadog Up 10% as Software Rebounds From a Sell-Off",
+    "u": "https://www.tikr.com/blog/cloudflare-soars-7-datadog-up-10-as-software-rebounds-from-a-sell-off-divorced-from-economics",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "SKYD",
+  "n": "Skydance",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": 9.63,
+  "titel": "Skydance: Insiderkäufe und Rekord-Vorverkauf",
+  "text": "Skydance stieg weiter und liegt auf Fünf-Tage-Sicht über 20 % im Plus. Berichte nennen als Auslöser den Aktienkauf eines Direktors (Gerald Cardinale) und Vorverkaufszahlen für zwei große Kinofilme am 18. Dezember. Eine einzelne bestätigte Ursache gibt es nicht. Die Aktie steht trotzdem weit unter dem Hoch (14,24 USD), und die geplante Übernahme von Warner Bros. Discovery bringt Schulden- und Integrationsrisiken mit sich.",
+  "quellen": [
+   {
+    "t": "Skydance (SKYD) Stock Jumps 10% as Director Cardinale Buys Shares",
+    "u": "https://www.gurufocus.com/news/9255087/skydance-skyd-stock-jumps-10-as-director-cardinale-buys-shares",
+    "q": "GuruFocus"
+   },
+   {
+    "t": "Skydance Stock Was the S&P 500's Best on a Brutal Day",
+    "u": "https://247wallst.com/investing/2026/12/11/skydance-stock-was-the-sp-500s-best-on-a-brutal-day-and-an-insider-is-buying/",
+    "q": "24/7 Wall St."
+   }
+  ]
+ },
+ {
+  "s": "PCG",
+  "n": "PG&E",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": 6.18,
+  "titel": "PG&E: Erholung nach Versorger-Abschlägen",
+  "text": "Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Ein Bericht beschreibt die Bewegung als Erholung, nachdem Versorgeraktien in der Vorwoche gefallen waren (PG&E am 11. Dezember -2,9 %). Im Hintergrund stehen eine Prüfung der Firmenstrategie und eine im November genehmigte teilweise Strompreiserhöhung für 2027. Für langfristige Anleger sind solche Tagesausschläge bei einem Versorger vor allem Rauschen.",
+  "quellen": [
+   {
+    "t": "PG&E rises as investors appear to buy the dip after a recent utility selloff",
+    "u": "https://www.quiverquant.com/news/PG&E+rises+as+investors+appear+to+buy+the+dip+after+a+recent+utility+selloff",
+    "q": "Quiver Quantitative"
+   }
+  ]
+ },
+ {
+  "s": "IS0E.DE",
+  "n": "iShares Gold Producers",
+  "datum": "2026-12-14",
+  "zeit": "07:05",
+  "d": -3.19,
+  "titel": "Goldminen-ETF: Goldpreis fällt um rund 2 %",
+  "text": "Der Fonds enthält Goldminen-Aktien. Diese schwanken meist stärker als der Goldpreis selbst, weil ihre Kosten fix sind, die Einnahmen aber am Goldpreis hängen. Gold fiel am 14. Dezember um etwa 2 % auf rund 3.660 Dollar je Unze. Warum, nennt die Quelle nicht; andere Berichte verweisen auf einen starken Dollar und Zinserhöhungserwartungen, das ist hier nicht belegt. Gold liegt gut 33 % unter seinem Hoch im Jahresverlauf.",
+  "quellen": [
+   {
+    "t": "Gold Price Today: Gold Falls 1.53% on December 14, 2026",
+    "u": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-gold-falls-111000549.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
   "s": "UAL",
   "n": "United Airlines",
   "datum": "2026-12-11",
