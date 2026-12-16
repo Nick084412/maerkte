@@ -1,5 +1,200 @@
 [
  {
+  "s": "ORCL",
+  "n": "Oracle Corporation",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": 9.9,
+  "titel": "Oracle übertrifft Erwartungen – KI-Geschäft gefragt",
+  "text": "Der Cloud- und Softwarekonzern Oracle hat für das Quartal bis November mehr Umsatz (22,1 Mrd. US-Dollar statt erwarteter 21,3) und mehr Gewinn je Aktie (2,04 statt 1,89 Dollar) gemeldet als Analysten gedacht hatten. Anleger lasen das als Zeichen, dass der Bau von KI-Rechenzentren weitergeht, und kauften gegen den schwachen Gesamtmarkt. Es gibt aber auch Sorgen: Der Ausbau verschlingt viel Geld, und die Finanzierung beunruhigt manche Investoren. Für langfristige Anleger zeigt der Tag, wie stark die Kurse an der KI-Stimmung hängen; einzelne Ausschläge von rund 10 % sind bei so einer Aktie nicht ungewöhnlich.",
+  "quellen": [
+   {
+    "t": "Chip stocks attempt comeback as Oracle earnings beat lifts AI trade",
+    "u": "https://finance.yahoo.com/markets/article/nvidia-edges-higher-as-chip-stocks-attempt-comeback-141649141.html",
+    "q": "Yahoo Finance"
+   },
+   {
+    "t": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "DDOG",
+  "n": "Datadog",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": 6.28,
+  "titel": "Datadog steigt mit Software-Erholung",
+  "text": "Datadog, Anbieter von Überwachungssoftware für Cloud-Systeme, legte kräftig zu. Eine eigene Neuigkeit gab es laut Bericht nicht: Software- und Cloud-Aktien erholten sich den zweiten Tag in Folge, auch weil Oracles starke Zahlen die Stimmung für Cloud-Werte hoben und Cybersicherheitsaktien nach mehreren Firmen-Hackerangriffen gefragt waren. In zwei Tagen kam die Aktie so auf rund 13 % Plus. Solche Erholungen ohne Firmennachricht können schnell wieder drehen – für langfristige Anleger zählt eher die Geschäftsentwicklung als der Tageskurs.",
+  "quellen": [
+   {
+    "t": "Datadog Stocks Jump 5.95% as Software Rebound Extends Into a Second Day",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/datadog-stocks-jump-5-95-195045651.html",
+    "q": "GuruFocus / Yahoo Finance"
+   },
+   {
+    "t": "SPY falls 1.3% as every sector drops; Oracle jumps 9.9%",
+    "u": "https://unusualwhales.com/news/stock-market-close-oracle-cloudflare-nvidia-low-2026-12-15",
+    "q": "Unusual Whales"
+   }
+  ]
+ },
+ {
+  "s": "OKTA",
+  "n": "Okta, Inc.",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": 5.17,
+  "titel": "Okta zieht mit Cybersicherheits-Aktien an",
+  "text": "Okta (Anmelde- und Identitätssicherheit) stieg mit anderen Cybersicherheitsfirmen wie Zscaler, Rubrik und Tenable. Eine Meldung nur zu Okta nennt der Bericht nicht; die Branche war gefragt. Die Aktie ist dieses Jahr schon stark gelaufen, deshalb bewegt sie sich auch kräftig. Für langfristige Anleger gilt: Nach so einem Lauf sind Rücksetzer genauso möglich wie weitere Gewinne.",
+  "quellen": [
+   {
+    "t": "Okta climbs 6% as cybersecurity peers trade higher",
+    "u": "https://seekingalpha.com/news/4682870-okta-climbs-6-percent-as-cybersecurity-peers-trade-higher",
+    "q": "Seeking Alpha"
+   },
+   {
+    "t": "SPY falls 1.3% as every sector drops; Oracle jumps 9.9%",
+    "u": "https://unusualwhales.com/news/stock-market-close-oracle-cloudflare-nvidia-low-2026-12-15",
+    "q": "Unusual Whales"
+   }
+  ]
+ },
+ {
+  "s": "GXI.DE",
+  "n": "Gerresheimer",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": 5.06,
+  "titel": "Gerresheimer: Gespräche über Übernahme",
+  "text": "Der Verpackungshersteller für Medikamente bestätigte, in einem sehr frühen Stadium mit Finanzinvestoren über eine mögliche Übernahme zu sprechen. Laut Bloomberg erwägt die US-Firma One Rock Capital ein Angebot. Ob es zu einem Angebot kommt, ist offen, Preise nannte niemand. Die Aktie steigt, weil Anleger auf einen Aufschlag hoffen. Für langfristige Anleger: Solche Gerüchte können sich auch zerschlagen, dann fällt der Kurs oft wieder zurück.",
+  "quellen": [
+   {
+    "t": "Gerresheimer confirms takeover talks as One Rock Capital weighs bid",
+    "u": "https://finance.yahoo.com/healthcare/articles/gerresheimer-confirms-takeover-talks-one-125845344.html",
+    "q": "Investing.com / Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "HEI.DE",
+  "n": "Heidelberg Materials",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -7.2,
+  "titel": "Heidelberg Materials: vorsichtiger Ton belastet",
+  "text": "Der Baustoffkonzern war größter Verlierer im DAX. Genannt werden Gewinnmitnahmen (die Aktie stand zuvor nahe 190 Euro) und ein überraschend vorsichtiger Ton des Managements im Gespräch mit Analysten vor dem Jahresabschluss; Details dazu sind nicht veröffentlicht. Eine eigene Pressemitteilung gab es nicht. Die Jahresprognose wurde zuletzt bestätigt, die nächsten Zahlen kommen am 25. Februar 2027. Für langfristige Anleger: Nach einem starken Lauf kann so ein Dämpfer normale Kurspflege sein, Klarheit bringen erst die Zahlen.",
+  "quellen": [
+   {
+    "t": "Aktien heute: Heidelberg Materials fällt, Oracle legt kräftig zu",
+    "u": "https://www.wallstreet-online.de/nachricht/21843801-kursbewegungen-aktien-heute-heidelberg-materials-faellt-oracle-legt-kraeftig",
+    "q": "wallstreet-online"
+   }
+  ]
+ },
+ {
+  "s": "AZO",
+  "n": "AutoZone",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -5.78,
+  "titel": "AutoZone fällt im breiten Marktrutsch",
+  "text": "Ein konkreter Auslöser war in den Nachrichten nicht zu finden. AutoZone (Autoteile-Händler) war einer der größten Verlierer in einem schwachen Markt: Der US-Leitindex S&P 500 fiel um rund 1,3 %, alle Branchen gaben nach. Auslöser war die Sorge vor weiteren Zinserhöhungen der US-Notenbank nach hohen Großhandelspreisen. Für langfristige Anleger zählt hier eher das Geschäft (Zahlen kamen Anfang Dezember) als ein einzelner Tag.",
+  "quellen": [
+   {
+    "t": "SPY falls 1.3% as every sector drops; Oracle jumps 9.9%",
+    "u": "https://unusualwhales.com/news/stock-market-close-oracle-cloudflare-nvidia-low-2026-12-15",
+    "q": "Unusual Whales"
+   },
+   {
+    "t": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "JKHY",
+  "n": "Jack Henry & Associates",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -5.36,
+  "titel": "Jack Henry: Herabstufung durch Barclays",
+  "text": "Die Bank Barclays hat die Aktie von „Übergewichten“ auf „Neutral“ gesetzt und das Kursziel von 190 auf 155 Dollar gesenkt. Begründung: Das Verhältnis aus Chance und Risiko sei weniger günstig, weil Cyberrisiken bei kleinen Banken wachsen und diese Kunden mehr für Sicherheit ausgeben müssen. Das Geschäft selbst läuft laut Bericht gut (Umsatz zuletzt +8,8 %). Für langfristige Anleger: Eine Analystenmeinung ist keine Tatsache, sie zeigt aber, dass Anleger weniger für die Aktie zahlen wollen.",
+  "quellen": [
+   {
+    "t": "Jack Henry Stocks Fall 4.04% After Barclays Downgrade on Community Bank Cyber Risks",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/jack-henry-stocks-fall-4-184342200.html",
+    "q": "GuruFocus / Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "ULTA",
+  "n": "Ulta Beauty",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -5.09,
+  "titel": "Ulta Beauty fällt mit schwachem Markt",
+  "text": "Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Die Kosmetikkette fiel um gut 5 %, während der gesamte US-Markt unter Druck stand (S&P 500 rund -1,3 %, alle Branchen im Minus). Hintergrund waren Zinssorgen: Hohe Großhandelspreise nährten die Angst vor einer weiteren Zinserhöhung der US-Notenbank. Für langfristige Anleger gilt: Solche Tage ohne Firmennachricht sagen wenig über den Wert des Unternehmens.",
+  "quellen": [
+   {
+    "t": "SPY falls 1.3% as every sector drops; Oracle jumps 9.9%",
+    "u": "https://unusualwhales.com/news/stock-market-close-oracle-cloudflare-nvidia-low-2026-12-15",
+    "q": "Unusual Whales"
+   },
+   {
+    "t": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "ZETH.DE",
+  "n": "Bitwise Physical Ethereum ETC",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -4.7,
+  "titel": "Ethereum-ETC fällt mit Krypto-Ausverkauf",
+  "text": "Dieser Fonds bildet den Ether-Preis ab. Ether fiel auf ein Wochentief um 1.353 Dollar. Gründe laut Berichten: ein starker US-Dollar (so hoch wie seit März 2025 nicht), die Erwartung weiterer Zinserhöhungen (Märkte sehen 85 % Chance im Januar) und schwache Aktien. Kryptowährungen schwanken stark; für langfristige Anleger ist das ein hochriskanter Teil, kein Basisbaustein.",
+  "quellen": [
+   {
+    "t": "Bitcoin and Ethereum Prices Fall as U.S. Dollar Surges to 21-Month High",
+    "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+    "q": "Yahoo Finance"
+   },
+   {
+    "t": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "VBTC.DE",
+  "n": "VanEck Bitcoin",
+  "datum": "2026-12-15",
+  "zeit": "07:09",
+  "d": -4.34,
+  "titel": "Bitcoin-ETN fällt mit Krypto-Ausverkauf",
+  "text": "Dieser Fonds folgt dem Bitcoin-Preis. Bitcoin fiel zeitweise auf ein Wochentief von 43.654 Dollar. Gründe: starker US-Dollar, Erwartung weiterer Zinserhöhungen (85 % Chance im Januar laut Märkten), höhere Großhandelspreise und schwache Aktien wegen KI-Sorgen. Für langfristige Anleger: Bitcoin ist sehr schwankungsanfällig, Rückgänge von 4 % an einem Tag kommen vor; auf Sicht von Jahren zählt das Gesamtbild, nicht der Tag.",
+  "quellen": [
+   {
+    "t": "Bitcoin and Ethereum Prices Fall as U.S. Dollar Surges to 21-Month High",
+    "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-ethereum-prices-fall-u-193743182.html",
+    "q": "Yahoo Finance"
+   },
+   {
+    "t": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+    "u": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
   "s": "PUM.DE",
   "n": "Puma",
   "datum": "2026-12-14",
