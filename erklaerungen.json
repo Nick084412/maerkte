@@ -1,5 +1,195 @@
 [
  {
+  "s": "JBL",
+  "n": "Jabil",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 20.99,
+  "titel": "Jabil: starke Zahlen, KI-Geschäft treibt Prognose hoch",
+  "text": "Der Elektronik-Auftragsfertiger Jabil hat im ersten Quartal deutlich mehr verdient und umgesetzt als erwartet: 12,55 Mrd. US-Dollar Umsatz (+51 %) und 4,96 Dollar Gewinn je Aktie statt erwarteter 4,05. Treiber ist vor allem die Nachfrage nach Technik für KI-Rechenzentren. Jabil hob die Jahresprognose deutlich an, deshalb sprang die Aktie um rund 21 %. Für langfristige Anleger zeigt das, dass die KI-Investitionen weiter fließen; so große Tagessprünge sind aber unüblich und können sich auch wieder abschwächen. Das ist keine Kauf- oder Verkaufsempfehlung.",
+  "quellen": [
+   {
+    "t": "JBL Stock Heads For Best Week Since March 2020",
+    "u": "https://stocktwits.com/news-articles/markets/equity/jbl-stock-jabil-goldman-sachs-bullish-q1-earnings-price-target/cNdT6rWRac7",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Storage Stocks Surge on AI Demand, Nasdaq Rises 1.48%",
+    "u": "https://www.kucoin.com/news/flash/storage-stocks-surge-on-ai-demand-nasdaq-rises-1-48",
+    "q": "KuCoin News"
+   }
+  ]
+ },
+ {
+  "s": "CIEN",
+  "n": "Ciena",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 13.68,
+  "titel": "Ciena: Analystenstart und KI-Rückenwind lassen Aktie steigen",
+  "text": "Ciena baut Netzwerktechnik, die Rechenzentren mit Glasfaser verbindet. Die Analysten von Susquehanna nahmen die Aktie mit „Positiv“ und 350 Dollar Kursziel neu auf und nannten Ciena einen großen Profiteur des KI-Ausbaus. Zusätzlich half die starke Jabil-Meldung dem ganzen KI-Hardware-Sektor. Die Aktie hatte am 10. Dezember wegen einer Sonderbelastung stark verloren, nun holte sie einen Teil davon auf. Einzelne Analystenmeinungen sind nur eine Stimme; wichtiger bleibt, wie sich Aufträge und Gewinne entwickeln.",
+  "quellen": [
+   {
+    "t": "Ciena Soars 12% as Susquehanna Starts Coverage",
+    "u": "https://www.tikr.com/blog/ciena-soars-12-as-susquehanna-starts-coverage-calls-it-one-of-ais-major-beneficiaries",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "P",
+  "n": "Everpure",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 11.88,
+  "titel": "Everpure: Quartalszahlen übertroffen, Umsatzausblick angehoben",
+  "text": "Everpure (früher Pure Storage) stellt Datenspeicher für Unternehmen her. Laut GuruFocus übertraf das Unternehmen im dritten Quartal die Erwartungen und hob seine Umsatzprognose an; die Aktie stieg um rund 11 %. Zusätzlich stieg der ganze Technologie-Sektor, weil Jabil und ein großer Micron-Apple-Deal die Stimmung für KI-Hardware verbessert hatten. Ob die Zahlen genau am 16. oder schon früher kamen, ließ sich nicht eindeutig klären. Für Anleger gilt: Der Rückenwind kommt vom KI-Boom, der auch Rückschläge kennt.",
+  "quellen": [
+   {
+    "t": "Why Is Everpure (P) Stock Up Today? Q3 Beat and Raised Revenue Outlook",
+    "u": "https://www.gurufocus.com/news/9260161/why-is-everpure-p-stock-up-today-q3-beat-and-raised-revenue-outlook",
+    "q": "GuruFocus"
+   },
+   {
+    "t": "Storage Stocks Surge on AI Demand",
+    "u": "https://www.kucoin.com/news/flash/storage-stocks-surge-on-ai-demand-nasdaq-rises-1-48",
+    "q": "KuCoin News"
+   }
+  ]
+ },
+ {
+  "s": "SNDK",
+  "n": "Sandisk",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 11.87,
+  "titel": "Sandisk: Speicherchips-Rally nach Micron-Apple-Deal",
+  "text": "Speicher- und Datenspeicher-Aktien sind am 16. Dezember stark gestiegen: Sandisk, Seagate und Western Digital legten jeweils über 11 % zu. Auslöser waren ein Deal von Micron mit Apple über rund 8,5 Mrd. Dollar, starke KI-Nachfrage und die Vorfreude auf Microns Zahlen am 17. Dezember. Gleichzeitig wirkte Jabils starker Bericht. Das Ganze ist ein Erholungsschub nach einer Schwächephase; Speicherchip-Preise schwanken stark, deshalb bleiben solche Aktien riskant. Seagate (STX) und Western Digital (WDC) bewegten sich aus denselben Gründen.",
+  "quellen": [
+   {
+    "t": "Storage Stocks Surge on AI Demand, Nasdaq Rises 1.48%",
+    "u": "https://www.kucoin.com/news/flash/storage-stocks-surge-on-ai-demand-nasdaq-rises-1-48",
+    "q": "KuCoin News"
+   },
+   {
+    "t": "Sandisk surges 16% as memory stocks rebound from AI selloff",
+    "u": "https://cryptobriefing.com/sandisk-surges-memory-stocks-rebound/",
+    "q": "Crypto Briefing"
+   }
+  ]
+ },
+ {
+  "s": "VVSM.DE",
+  "n": "VanEck Semiconductor ETF",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 2.25,
+  "titel": "Chip-ETF steigt mit der KI-Hardware-Erholung",
+  "text": "Der ETF bündelt große Chipfirmen. Er stieg, weil Chipwerte am 16. Dezember kräftig erholten: AMD und Arm gewannen über 9 %, Micron fast 8 %, Nvidia 3 %. Gründe waren der Micron-Apple-Deal, Jabils starke Zahlen und Aussagen von Präsident Trump, mehr Chips nach China exportieren zu wollen. Ein ETF streut das Risiko über viele Firmen, ist aber bei Chips stark von der Branchenstimmung abhängig. Keine Kauf- oder Verkaufsempfehlung.",
+  "quellen": [
+   {
+    "t": "Storage Stocks Surge on AI Demand, Nasdaq Rises 1.48%",
+    "u": "https://www.kucoin.com/news/flash/storage-stocks-surge-on-ai-demand-nasdaq-rises-1-48",
+    "q": "KuCoin News"
+   }
+  ]
+ },
+ {
+  "s": "FFIV",
+  "n": "F5",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": 6.4,
+  "titel": "F5 steigt mit der Tech-Rally, Zukauf stützt",
+  "text": "Die Aktie des Netzwerk- und Sicherheitsanbieters F5 stieg um gut 6 %. Berichte nennen vor allem die breite Technologie-Rally (der Tech-ETF XLK gewann rund 3 %). Hinzu kommen laut einem Bericht die Übernahme von Zenity (KI-Sicherheit, ca. 700 Mio. Dollar) und eine angehobene Umsatzprognose. Einen einzelnen, eindeutig belegten Auslöser am 16. Dezember gibt es nicht. Dass die Alarmgrenze von 5 % überschritten wurde, spiegelt vor allem die gute Marktstimmung.",
+  "quellen": [
+   {
+    "t": "F5 (FFIV) Stock Jumps 7% as Tech Rally Lifts Security and Networking Shares",
+    "u": "https://www.gurufocus.com/news/9260183/f5-ffiv-stock-jumps-7-as-tech-rally-lifts-security-and-networking-shares",
+    "q": "GuruFocus"
+   }
+  ]
+ },
+ {
+  "s": "LVS",
+  "n": "Las Vegas Sands",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": -6.09,
+  "titel": "Las Vegas Sands: Macau-Sorgen drücken Aktie auf Jahrestief",
+  "text": "Der Casino-Konzern verlor rund 6 % und erreichte ein neues 52-Wochen-Tief. Laut Quiver Quantitative sorgt neue Sorge um Macau: Die Spieleinnahmen dort lagen in den ersten 13 Dezembertagen 7 % unter dem Vorjahr. Dazu kommen schwächere Zahlen aus Singapur, weshalb Analysten ihre Kursziele senkten. Für Anleger heißt das: Die Aktie hängt stark an Asiens Glücksspielmarkt; sie ist schon deutlich unter ihrem Hoch, aber ein günstiger Preis ist keine Garantie für eine Erholung.",
+  "quellen": [
+   {
+    "t": "Why Las Vegas Sands (LVS) Stock Is Down Today",
+    "u": "https://www.quiverquant.com/news/Why+Las+Vegas+Sands+(LVS)+Stock+Is+Down+Today",
+    "q": "Quiver Quantitative"
+   },
+   {
+    "t": "Las Vegas Sands Corp (LVS) Stock Down 6.1%",
+    "u": "https://www.gurufocus.com/news/9260408/las-vegas-sands-corp-lvs-stock-down-61-now-undervalued-gf-score-72100",
+    "q": "GuruFocus"
+   }
+  ]
+ },
+ {
+  "s": "RHM.DE",
+  "n": "Rheinmetall",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": -5.53,
+  "titel": "Rheinmetall: Gewinnmitnahmen und Abstufung im Rüstungssektor",
+  "text": "Rheinmetall fiel um 5,5 % und war größter Verlierer im DAX. Das Unternehmen selbst meldete nichts Schlechtes. Laut Börsenberichten nahmen Anleger nach dem Plus vom Vortag Gewinne mit, eine Abstufung des Konkurrenten TKMS durch Citi belastete die Branche, und der DAX gab insgesamt nach. Auch ein neuer Flugabwehr-Auftrag half der Aktie nicht. Die Aktie liegt seit Jahresbeginn deutlich im Minus; Rüstungswerte schwanken stark mit Nachrichten zur Politik.",
+  "quellen": [
+   {
+    "t": "Rheinmetall: Der Kurs fällt trotz neuem Flugabwehrauftrag",
+    "u": "https://www.onvista.de/news/2026/12-16-rheinmetall-faellt-trotz-neuem-flugabwehrauftrag-40338625-19-26593231",
+    "q": "onvista"
+   },
+   {
+    "t": "DAX tritt auf der Stelle, Rheinmetall verliert 5,53 %",
+    "u": "https://www.wallstreet-online.de/nachricht/21849921-boersen-tag-dax-tritt-stelle-rheinmetall-verliert-5-53-tecdax",
+    "q": "wallstreet-online"
+   }
+  ]
+ },
+ {
+  "s": "MSTR",
+  "n": "Strategy",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": -5.51,
+  "titel": "Strategy: Bitcoin schwach, Sorgen um die Finanzierung",
+  "text": "Strategy (früher MicroStrategy) hält sehr viele Bitcoin und fiel um 5,5 % auf rund 53,63 Dollar. Gründe laut Motley Fool: der sinkende Bitcoin-Kurs und neue Zweifel an der Finanzierung. Zudem wurden Bitcoin im Wert von rund 1,18 Mrd. Dollar auf neue Adressen verschoben; ein Verkauf ist nicht bestätigt. Die Aktie bewegt sich meist stärker als Bitcoin selbst, ist also riskanter. Für langfristige Anleger gilt: Das ist eher eine Wette auf Bitcoin als ein normales Unternehmen.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 16: Strategy Stock Hits Fresh Lows",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-strategy-stock-hits-fresh-lows-as-a-usd1-18-billion-bitcoin-transfer-raises-questions/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "ZETH.DE",
+  "n": "21Shares Ethereum ETP",
+  "datum": "2026-12-16",
+  "zeit": "07:20",
+  "d": -4.26,
+  "titel": "Krypto-Produkte fallen mit Bitcoin und Ethereum",
+  "text": "Dieses Ethereum-Produkt verlor etwa 4 %; das Bitcoin-Produkt VBTC.DE fiel ähnlich (-4,2 %). Am Kryptomarkt gab es Verkaufsdruck: Bitcoin sank auf rund 43.000 bis 45.000 Dollar, es gab Abflüsse aus Bitcoin-ETFs und Liquidationen von etwa 728 Mio. Dollar bei gehebelten Wetten. Die Stimmung war laut Marktindex extrem ängstlich. Krypto schwankt sehr stark; solche Tage sind normal, aber nichts für schwache Nerven.",
+  "quellen": [
+   {
+    "t": "Crypto News Today: Bitcoin Eyes Worst Q4",
+    "u": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-16-2026",
+    "q": "CoinMarketCap"
+   },
+   {
+    "t": "Crypto Price Today: Bitcoin Crashes Under $45K",
+    "u": "https://coingape.com/crypto-price-today-btc-crashes-back-under-45k-eth-below-1400-as-liquidations-hit-728m/",
+    "q": "Coingape"
+   }
+  ]
+ },
+ {
   "s": "ORCL",
   "n": "Oracle Corporation",
   "datum": "2026-12-15",
