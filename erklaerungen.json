@@ -1,5 +1,179 @@
 [
  {
+  "s": "NVDA",
+  "n": "Nvidia",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 11.75,
+  "titel": "Nvidia springt fast 12 % – KI-Werte erholen sich kräftig",
+  "text": "Nvidia, der wichtigste Chip-Lieferant für Künstliche Intelligenz, stieg am Donnerstag um 11,75 % auf 137,77 US-Dollar. Laut Berichten prüft das KI-Unternehmen Anthropic eine Finanzierung von rund 17 Milliarden Dollar, um Nvidia-Chips zu kaufen – das nährt die Hoffnung, dass weiter viel Geld in KI-Rechenzentren fließt. Dazu kamen Hoffnungen auf mehr Chip-Verkäufe nach China, wobei die Regeln unklar bleiben. Wichtig zur Einordnung: Es ist vor allem eine Erholung nach wochenlangen Verkäufen; Sorgen um hohe Kosten, unsichere KI-Erträge und hohe Zinsen sind nicht gelöst. Für Langfristanleger zeigt der Tag, wie stark solche Einzelwerte schwanken.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/",
+    "q": "Motley Fool"
+   },
+   {
+    "t": "Tom Lee Says Wall Street’s Buyer Strike Is ‘Largely Over’ As Chip Stocks Post Best 2-Day Rally In 24 Years",
+    "u": "https://stocktwits.com/news-articles/markets/equity/tom-lee-buyer-strike-largely-over-chip-stocks-rally-warns-playing-defense/cNddI8bRaPc",
+    "q": "Stocktwits"
+   }
+  ]
+ },
+ {
+  "s": "AMD",
+  "n": "Advanced Micro Devices",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 11.6,
+  "titel": "AMD zieht mit: Chip-Rally treibt Kurs um knapp 12 % hoch",
+  "text": "AMD, ein Konkurrent von Nvidia bei KI-Chips, legte um rund 11,6 % zu. Einen eigenen Auslöser gab es laut den Quellen nicht; AMD stieg mit der ganzen Branche. Der Halbleiter-Index (SOX) gewann knapp 9 % und damit 15 % in zwei Tagen, das beste Zwei-Tages-Plus seit 2002. Anleger kehrten nach wochenlangen Verkäufen in KI-Werte zurück. Einordnend: Solche Sprünge folgen oft auf starke Rückgänge und können sich schnell wieder drehen – für Langfristanleger zählt eher die Entwicklung über Jahre.",
+  "quellen": [
+   {
+    "t": "Tom Lee Says Wall Street’s Buyer Strike Is ‘Largely Over’ As Chip Stocks Post Best 2-Day Rally In 24 Years",
+    "u": "https://stocktwits.com/news-articles/markets/equity/tom-lee-buyer-strike-largely-over-chip-stocks-rally-warns-playing-defense/cNddI8bRaPc",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "ARM",
+  "n": "Arm Holdings",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 12.79,
+  "titel": "Arm +12,8 %: Chip-Rally und neue KI-Partnerschaft",
+  "text": "Arm, die Firma, deren Chip-Baupläne in fast allen Smartphones stecken, stieg um 12,8 %. Zum einen lief die gesamte Chip-Branche stark. Zum anderen wurde eine Zusammenarbeit mit Anthropic gemeldet, bei der KI-Agenten (Programme, die selbstständig Aufgaben erledigen) mit realen Geräten wie Robotern verbunden werden sollen. Für Anleger heißt das: Die Nachricht ist positiv, aber ein großer Teil des Sprungs ist die allgemeine Erholung der KI-Werte.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/",
+    "q": "Motley Fool"
+   },
+   {
+    "t": "Arm Holdings (ARM) Backs Open Source AI Hardware Standard For Robotics",
+    "u": "https://finance.yahoo.com/technology/ai/articles/arm-holdings-arm-backs-open-231629441.html",
+    "q": "Simply Wall St."
+   }
+  ]
+ },
+ {
+  "s": "VVSM.DE",
+  "n": "VanEck Semiconductor",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 9.1,
+  "titel": "Halbleiter-ETF +9 %: Chip-Aktien erleben Rekord-Erholung",
+  "text": "Dieser ETF bündelt viele große Chip-Hersteller, darunter Nvidia, AMD und Arm; er stieg um gut 9 %. Der Halbleiter-Index der US-Börse legte am Donnerstag knapp 9 % zu, in zwei Tagen 15 % – das beste Zwei-Tages-Plus seit 2002. Auslöser waren Hoffnungen auf weiter hohe KI-Ausgaben nach wochenlangen Verkäufen. Ein ETF streut das Risiko, folgt aber einer einzigen Branche und schwankt daher stark; nach Börsenschluss fielen Micron-Aktien nach den Zahlen schon wieder um rund 6 %.",
+  "quellen": [
+   {
+    "t": "Tom Lee Says Wall Street’s Buyer Strike Is ‘Largely Over’ As Chip Stocks Post Best 2-Day Rally In 24 Years",
+    "u": "https://stocktwits.com/news-articles/markets/equity/tom-lee-buyer-strike-largely-over-chip-stocks-rally-warns-playing-defense/cNddI8bRaPc",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Stock Market Today, Dec. 17: Stocks Surge as Nvidia Jumps Nearly 12%",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "HOOD",
+  "n": "Robinhood Markets",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 12.21,
+  "titel": "Robinhood +12 %: Bitcoin-Erholung und Tech-Rally",
+  "text": "Die Handels-App Robinhood stieg um 12,2 %. Zwei Dinge halfen: Der Nasdaq-Index schloss über 4 % im Plus, und Bitcoin erholte sich kurz über 46.000 Dollar (rund 45.000 am Abend). Robinhood verdient am Handel mit Aktien und Kryptowährungen, daher reagiert die Aktie auf solche Marktstimmung stark. Zusätzlich war Robinhoods Antrag auf eine Banklizenz im Gespräch. Vorsicht: Ein Coinbase-Manager warnte, die Angst am Kryptomarkt sei weiter hoch.",
+  "quellen": [
+   {
+    "t": "MSTR, HOOD, ASST Stocks Rally As Bitcoin Reclaims $45,000",
+    "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-btc-reclaims-45000-mstr-hood-asst-stocks-rally-price-target/cNddIveRaP2",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Is Robinhood a bank now? What its new charter bid would — and wouldn't do — for your money.",
+    "u": "https://finance.yahoo.com/markets/article/is-robinhood-a-bank-now-what-its-new-charter-bid-would--and-wouldnt-do--for-your-money-190211033.html",
+    "q": "Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "s": "ZETH.DE",
+  "n": "Bitwise Physical Ethereum ETC",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": 12.06,
+  "titel": "Ethereum-ETC +12 %: Kryptowerte erholen sich mit dem Markt",
+  "text": "Dieses Wertpapier bildet den Preis der Kryptowährung Ethereum ab und stieg um 12 %. Ein einzelner Ethereum-Auslöser war in den Nachrichten nicht zu finden. Allgemein erholten sich Kryptowerte: Bitcoin sprang kurz über 46.000 Dollar, und der Nasdaq stieg über 4 %. Ein Analyst nannte zudem den schwächeren Dollar als Stütze. Kryptowerte gelten als sehr schwankungsfreudig – ein Coinbase-Manager sagte, sie würden bei Unruhe oft zuerst verkauft.",
+  "quellen": [
+   {
+    "t": "MSTR, HOOD, ASST Stocks Rally As Bitcoin Reclaims $45,000",
+    "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-btc-reclaims-45000-mstr-hood-asst-stocks-rally-price-target/cNddIveRaP2",
+    "q": "Stocktwits"
+   }
+  ]
+ },
+ {
+  "s": "LEN",
+  "n": "Lennar",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": -5.49,
+  "titel": "Lennar -5,5 %: Hausbauer verfehlt Ziele, Prognose schwach",
+  "text": "Lennar, einer der größten US-Hausbauer, verlor 5,5 % auf 66,09 Dollar. Im Quartal lieferte das Unternehmen 19.448 Häuser aus, geplant waren 22.000 bis 23.000; die Neuaufträge lagen 20 % unter Vorjahr. Die Gewinnmarge fiel auf 12,2 % (Ziel: 15,5 bis 16 %), auch wegen hoher Preisnachlässe für Käufer. Für 2027 rechnet Lennar nur mit rund 70.000 Auslieferungen nach 77.670. Der Immobilienmarkt kühlte schneller ab als erwartet. Für Anleger: Zinsen und Hauspreise bleiben für diese Branche entscheidend.",
+  "quellen": [
+   {
+    "t": "Lennar Earnings Explained: 3 Things That Matter for LEN Stock",
+    "u": "https://www.fool.com/earnings/takeaways/2026/12/17/lennar-earnings-explained-3-things-that-matter-for-len-stock/",
+    "q": "Motley Fool"
+   },
+   {
+    "t": "Lennar CFO says adjustable rate mortgages dinged earnings",
+    "u": "https://www.cfodive.com/news/lennar-cfo-says-adjustable-rate-mortgages-dinged-earnings/886248/",
+    "q": "CFO Dive"
+   }
+  ]
+ },
+ {
+  "s": "SPOT",
+  "n": "Spotify",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": -4.96,
+  "titel": "Spotify -5 %: Kein klarer Auslöser, Aktie hinkt Markt hinterher",
+  "text": "Spotify fiel um 5 % auf 582,15 Dollar, obwohl der US-Markt stark stieg (S&P 500 +3,2 %). Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Möglicherweise spielte eine Rolle, dass Anleger Geld in Chip- und KI-Werte umschichteten; das ist aber nur eine Vermutung. Die Aktie ist hoch bewertet: Das Kurs-Gewinn-Verhältnis auf Basis der Schätzungen liegt bei etwa 45, in der Branche bei rund 19. Analysten senkten ihre Gewinnschätzung zuletzt leicht. Hohe Bewertungen machen eine Aktie anfälliger für Rückschläge.",
+  "quellen": [
+   {
+    "t": "Spotify (SPOT) Stock Sinks As Market Gains: Here's Why",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/spotify-spot-stock-sinks-market-214505586.html",
+    "q": "Zacks"
+   }
+  ]
+ },
+ {
+  "s": "TKO",
+  "n": "TKO Group Holdings",
+  "datum": "2026-12-17",
+  "zeit": "07:10",
+  "d": -4.86,
+  "titel": "TKO -4,9 %: Ein konkreter Auslöser war nicht zu finden",
+  "text": "TKO, der Konzern hinter UFC und WWE, verlor 4,9 %. Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Zuletzt war die Aktie von Übernahmegerüchten um die Formel 1 geprägt: Am 11.12. wurde berichtet, TKO habe erste Gespräche über einen Kauf geführt. Ob der Rückgang damit zusammenhängt, ist nicht belegt. Einordnend: Bei großen Übernahmen sorgen sich Anleger oft um den Preis und die Schulden; für Langfristanleger sind einzelne Tagesbewegungen hier wenig aussagekräftig.",
+  "quellen": [
+   {
+    "t": "Update: Market Chatter: TKO Has Held Early Talks to Acquire Formula 1",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-tko-held-early-123536319.html",
+    "q": "MT Newswires"
+   }
+  ]
+ },
+ {
   "s": "JBL",
   "n": "Jabil",
   "datum": "2026-12-16",
