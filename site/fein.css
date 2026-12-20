@@ -368,17 +368,26 @@ html[data-thema=hell] .thema-knopf .mond{display:block}
 /* ---------- Depots (10-€-Karminrot) ---------- */
 body[data-v=depots]{--sonne:#a3364b;--sonne2:#ee95a5;--sonnesoft:#a3364b1a}
 html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
-.dp-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-bottom:30px}
-.dp-depot{border-top:1.5px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.dp-kopf{display:flex;align-items:center;gap:10px}
-.dp-kopf .farbe,.dp-tab .farbe,.dp-fb .farbe{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:8px;vertical-align:baseline}
-.dp-kopf .farbe{margin:0}
-.dp-name{flex:1;min-width:0;font:750 22px/1.2 var(--sans);letter-spacing:-.02em;background:none;border:0;border-bottom:1px dashed var(--line2);border-radius:0;padding:4px 0;color:var(--ink)}
-.dp-name:focus{border-bottom-color:var(--ink);outline:none}
-.dp-modus{align-self:flex-start}
-.dp-pos{list-style:none;margin:0;padding:0}
-.dp-pos li{display:grid;grid-template-columns:minmax(0,1fr) 116px 32px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.dp-pos .nm{font-weight:600;font-size:14.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+/* Reiter: Kundendepot | Vorschlag */
+.dp-reiter{display:flex;gap:6px;border-bottom:1px solid var(--line2);margin-top:6px}
+.dp-reiter button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 12px 2px;min-width:150px;color:var(--ink3);cursor:pointer;text-align:left;border-radius:0;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.dp-reiter button+button{padding-left:18px}
+.dp-reiter .t{display:flex;align-items:center;gap:9px;font:750 22px/1.15 var(--sans);letter-spacing:-.015em}
+.dp-reiter .z{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink3);padding-left:20px}
+.dp-reiter button:hover{color:var(--ink2)}
+.dp-reiter button.an{color:var(--ink);border-bottom-color:var(--sonne)}
+.dp-reiter button.an .z{color:var(--ink2)}
+#v-depots .farbe{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.dp-liste{max-width:780px;margin:20px 0 44px}
+.dp-depot{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dp-depot[hidden]{display:none}
+.dp-intro{margin:0;color:var(--ink2);font-size:15px;line-height:1.5;max-width:64ch}
+.dp-werkzeug{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.dp-werkzeug-rechts{display:flex;gap:18px;align-items:center;font-size:14px}
+.dp-pos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dp-pos:empty{display:none}
+.dp-pos li{display:grid;grid-template-columns:minmax(0,1fr) 132px 32px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.dp-pos .nm{font-weight:600;font-size:15px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 .dp-pos small{display:block;font-weight:400;font-size:12.5px;color:var(--ink3)}
 .dp-pos .ein{display:flex;align-items:center;gap:5px}.dp-pos .ein i{font-style:normal;color:var(--ink3);font-size:13px;width:12px}
 .dp-pos input{width:100%;min-width:0;text-align:right;font-variant-numeric:tabular-nums;padding:7px 8px;min-height:36px}
@@ -386,30 +395,54 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-pos button:hover{background:rgb(var(--wash) / .063);color:var(--ink)}
 .dp-pos button svg{width:14px;height:14px}
 .dp-depot .vg-add{max-width:none;flex:none}
-.dp-summe{margin:0;font-size:13.5px;color:var(--ink2)}.dp-summe .hin{color:var(--ink3)}
-.dp-aktion{display:flex;gap:14px;align-items:center;font-size:13.5px}
-.dp-aktion select{font-size:13.5px;min-height:34px;padding:5px 30px 5px 10px;max-width:60%}
-#dp-hinweis{margin-top:6px}
+.dp-summe{margin:0;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.dp-summe .hin{color:var(--ink3)}
+#dp-hinweis{margin-top:6px;max-width:64ch}
+/* Vergleich */
 .dp-ausw-kopf{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:16px}
-#dp-zeit{margin:8px 0 0}
-.dp-tab th{text-align:right}.dp-tab th .farbe{margin-right:6px}
+.dp-legende{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0 0;font-size:15px;color:var(--ink2)}
+.dp-legende span{display:flex;align-items:center;gap:9px}
+.dp-legende b{font-weight:700;font-variant-numeric:tabular-nums}
+#dp-zeit{margin:6px 0 0}
+.dp-vn{margin-top:36px}
+.dp-vn h2,.dp-zw{margin:0 0 16px}
+.dp-zw{margin-top:44px}
+.dp-vn-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.dp-vn-sp{border-top:1.5px solid currentColor;padding-top:12px;min-width:0}
+.dp-vn-sp.gut{color:var(--up)}.dp-vn-sp.schlecht{color:var(--down)}
+.dp-vn-sp h3{font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+.dp-vn-sp ul{list-style:none;margin:0;padding:0}
+.dp-vn-sp li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px;line-height:1.5}
+.dp-vn-sp li b{display:block;color:var(--ink);font-weight:700;font-size:16.5px;line-height:1.3;margin-bottom:2px}
+.vn-ic{width:24px;height:24px;padding:4px;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;margin-top:1px}
+.gut .vn-ic{color:var(--up);background:var(--upsoft)}.schlecht .vn-ic{color:var(--down);background:var(--downsoft)}
+.dp-vn-leer{margin:10px 0 0;color:var(--ink3);font-size:14.5px}
+.dp-vn-fuss{margin:14px 0 0;font-size:13px;color:var(--ink3);max-width:78ch}
+.dp-vn-hinweis{margin:0;padding:16px 18px;border:1px dashed var(--line2);border-radius:10px;color:var(--ink2);max-width:72ch;line-height:1.5}
+#dp-ausw .scroll{max-width:780px}
+.dp-tab th{text-align:right;white-space:nowrap}.dp-tab th .farbe{margin-right:8px;vertical-align:baseline}
 .dp-tab td.l{color:var(--ink2)}
+.dp-tab td.besser{font-weight:750;text-decoration:underline 2px var(--sonne2);text-underline-offset:6px}
 .dp-marke{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2);margin:0}
 .dp-marke.breit{color:var(--up);border-color:currentColor}.dp-marke.eng{color:var(--down);border-color:currentColor}
-.dp-feedback{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:26px}
-.dp-fb{border-top:1px solid var(--line2);padding-top:14px;min-width:0}
-.dp-fb h3{font-size:22px;margin:0 0 8px;display:flex;align-items:center}
-.dp-fb h4{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:18px 0 8px}
-.dp-fb h4 small{letter-spacing:0;text-transform:none;font-size:11.5px}
-.dp-punkte{margin:12px 0 0;padding:0;list-style:none}
-.dp-punkte li{padding:7px 0 7px 16px;position:relative;color:var(--ink2);border-bottom:1px solid var(--line);line-height:1.45}
-.dp-punkte li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--sonne2)}
-.dp-balken{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.dp-balken li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13.5px}
-.dp-balken b{font-weight:600;font-variant-numeric:tabular-nums}
-.dp-balken i{grid-column:1/-1;height:4px;background:var(--sonne2);border-radius:2px;display:block}
-@media(max-width:980px){.dp-liste{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.dp-pos li{grid-template-columns:minmax(0,1fr) 104px 32px}.dp-tab{font-size:13.5px}.dp-tab td,.dp-tab th{padding:8px 4px}.dp-tab th{white-space:normal;letter-spacing:.02em;vertical-align:bottom;font-size:10.5px}.dp-tab th .farbe{display:block;margin:0 0 4px auto}.dp-tab td.l{min-width:0;max-width:96px}.dp-tab .dp-marke{padding:1px 5px;font-size:11.5px}}
+.dp-auft{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px 48px;margin-top:40px}
+.dp-auft-block h3{font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.dp-auft-block h3 small{letter-spacing:0;text-transform:none;font-size:12px}
+.dp-vbalken{list-style:none;margin:0;padding:0}
+.dp-vbalken li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dp-vbalken .k{grid-row:span 2;font-size:14px;color:var(--ink)}
+.dp-vbalken .b{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center}
+.dp-vbalken .b i{display:block;height:6px;border-radius:3px;min-width:2px}
+.dp-vbalken .b em{font-style:normal;font-size:13px;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.dp-vbalken li:has(.b:only-of-type) .k{grid-row:auto}
+@media(max-width:760px){.dp-vn-spalten{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+  .dp-reiter button{min-width:0;flex:1;padding-right:8px}
+  .dp-reiter .t{font-size:19px}
+  .dp-pos li{grid-template-columns:minmax(0,1fr) 112px 32px}
+  .dp-tab{font-size:13.5px}.dp-tab td,.dp-tab th{padding:8px 4px}.dp-tab th{white-space:normal;letter-spacing:.02em;vertical-align:bottom;font-size:10.5px}.dp-tab th .farbe{display:block;margin:0 0 4px auto}.dp-tab td.l{min-width:0;max-width:110px}
+  .dp-vbalken li{grid-template-columns:96px minmax(0,1fr)}
+  .dp-auft{grid-template-columns:minmax(0,1fr)}
+}
 
 /* Depotauszüge einlesen */
 .dp-ablage{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border:1.5px dashed var(--line2);border-radius:10px;cursor:pointer;color:var(--ink2);font-size:14px;line-height:1.35;transition:border-color .2s,background .2s}
@@ -441,43 +474,9 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-imp-aktion .haken{display:flex;gap:8px;align-items:center;color:var(--ink2)}
 .dp-imp-aktion .knopf[disabled]{opacity:.45;cursor:not-allowed}
 
-/* Depots: Gegenvorschlag nach Regeln + Ausblicke der Häuser */
-.dp-gegen{align-self:flex-start;min-height:40px;padding:8px 16px;font-size:14px}
-.dp-regeln{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:12px 0;display:flex;flex-direction:column;gap:10px}
-.dp-regel-liste{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--ink2)}
-.dp-regel-liste li::marker{color:var(--sonne2);font-weight:600}
-.dp-regel-liste b{display:block;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-.dp-regel-leer{margin:0;font-size:13.5px;color:var(--ink2)}
-.dp-regel-fuss{margin:0;font-size:12.5px;color:var(--ink3);line-height:1.45}
-.dp-ausblick{margin-top:44px;border-top:1px solid var(--line2);padding-top:18px}
-.dp-ab-kopf{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:18px 0 8px}
-.dp-ab-gemeinsam{margin:0;padding:0 0 0 18px;max-width:78ch;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:15px;line-height:1.5}
-.dp-ab-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin-top:26px}
-.dp-ab{border-top:1px solid var(--line);padding-top:12px;min-width:0;display:flex;flex-direction:column;gap:8px}
-.dp-ab h3{font-size:20px;margin:0}
-.dp-ab-titel{margin:0;font-size:12.5px;color:var(--ink3)}
-.dp-ab ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink2);line-height:1.45}
-.dp-ab a{color:var(--sonne2);font-size:13.5px;margin-top:auto}
-.dp-gv{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2);padding-top:12px}
-.dp-gv-titel{margin:0;font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
-.dp-profil{flex-wrap:wrap}
-.dp-gv-werte{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--ink2)}
-.dp-gv-werte label{display:flex;align-items:center;gap:5px}
-.dp-gv-werte input{width:58px;text-align:right;padding:4px 6px;min-height:32px;font-variant-numeric:tabular-nums}
-.dp-tend{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.dp-tend legend{padding:0;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
-.dp-tend legend small{font-weight:400;color:var(--ink3)}
-.dp-tend label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:13px;color:var(--ink2);line-height:1.4;cursor:pointer}
-.dp-tend input{margin-top:2px}
-.dp-tend b{color:var(--ink);font-weight:600}
-.dp-tend a,.dp-regel-liste a{color:var(--sonne2)}
-.dp-regel-liste li.haus b{color:var(--sonne2)}
-/* Kostenregel und Rendite-Hinweis im Depotvergleich */
-.dp-regel-liste li.kosten b{color:var(--up)}
-.dp-punkte li.warn{color:var(--ink);background:var(--downsoft);border-radius:6px;padding:8px 10px 8px 24px;margin:4px 0;border-bottom:0}
-.dp-punkte li.warn::before{background:var(--down);left:10px;top:16px}
 /* Sparplan */
-.dp-spar{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2);padding-top:12px}
+.dp-spar{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line2);padding-top:16px;margin-top:8px}
+.dp-sp-titel{margin:0;font:700 18px/1.2 var(--sans);letter-spacing:-.01em}
 .dp-spar[hidden]{display:none}
 .dp-sp-rate-z{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--ink2)}
 .dp-sp-rate-z label{display:flex;align-items:center;gap:6px}
@@ -490,9 +489,13 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-sp-tab td{padding:6px 0 6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .dp-sp-tab .l{text-align:left;padding-left:0;white-space:normal;color:var(--ink)}
 .dp-sp-tab tfoot td{font-weight:600;border-top:1px solid var(--line2)}
-/* Kundendepot: Sparrate je Position (Name oben, darunter Bestand und Sparrate) */
-.dp-pos.mit-spar li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;row-gap:6px}
-.dp-pos.mit-spar .nm{grid-column:1/-1}
-.dp-pos.mit-spar li button{grid-column:3;grid-row:2}
-.dp-pos.mit-spar .ein.sp::before{content:"Sparrate";font-size:11px;color:var(--ink3);margin-right:2px}
+/* Kundendepot: Sparrate je Position (breit in einer Zeile, am Handy Name oben) */
+.dp-pos.mit-spar li{grid-template-columns:minmax(0,1fr) 128px 156px 32px}
+.dp-pos.mit-spar .ein.sp::before{content:"Sparrate";font-size:11.5px;color:var(--ink3);margin-right:4px}
 .dp-pos .ein.sp input{background:transparent;border-style:dashed}
+@media(max-width:620px){
+  .dp-pos.mit-spar li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;row-gap:6px}
+  .dp-pos.mit-spar .nm{grid-column:1/-1}
+  .dp-pos.mit-spar li button{grid-column:3;grid-row:2}
+}
+.dp-sp-modus,.dp-modus{align-self:flex-start;flex-wrap:wrap}

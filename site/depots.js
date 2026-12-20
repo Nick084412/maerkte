@@ -1,6 +1,6 @@
 {
-/* Depots vergleichen: bis zu drei Depots (z. B. Kundendepot, Vorschlag, eigener Vorschlag),
-   Rückblick auf die Wertentwicklung, Streuung nach Anlageklasse und Region, kurzes Feedback.
+/* Depots vergleichen: das Depot des Kunden und Nicks Vorschlag. Eingabe in zwei Reitern, darunter der Vergleich:
+   Wertentwicklung, Vor- und Nachteile des Vorschlags, Kennzahlen und Aufteilung.
    Alles bleibt in diesem Browser (localStorage), nichts wird übertragen. */
 const M = window.MK;
 const { $, $$, esc, pc, kl } = M;
@@ -13,11 +13,17 @@ const store = {
   set(k, v) { try { localStorage.setItem('maerkte:' + k, JSON.stringify(v)) } catch { } }
 };
 const X_ICON = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
-const NAMEN = ['Kundendepot', 'Vorschlag', 'Eigener Vorschlag'];
-const FARB = ['var(--v0)', 'var(--v1)', 'var(--v2)'];
-const leer = () => NAMEN.map(n => ({ name: n, m: 'eur', pos: [] }));
+const PLUS = '<svg class="vn-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>';
+const MINUS = '<svg class="vn-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>';
+const NAMEN = ['Kundendepot', 'Vorschlag'];
+const FARB = ['var(--v0)', 'var(--v1)'];
+const leer = () => [{ name: NAMEN[0], m: 'eur', pos: [], sp: [] }, { name: NAMEN[1], m: 'pct', pos: [] }];
 let dp = store.get('depots', null);
-if (!dp || !Array.isArray(dp.l)) dp = { l: leer(), j: 5 };
+if (!dp || !Array.isArray(dp.l) || !dp.l.length) dp = { l: leer(), j: 5 };
+// frühere Fassung hatte drei Spalten, Regel-Vorschlag und Profile: nur Kundendepot und Vorschlag bleiben
+dp.l = dp.l.slice(0, 2); if (dp.l.length < 2) dp.l.push(leer()[1]);
+dp.l.forEach((d, i) => { d.name = NAMEN[i]; delete d.regeln; delete d.profil; delete d.tend });
+delete dp.profile; dp.tab = dp.tab === 1 ? 1 : 0;
 let dpInit = false, dpRO, timer;
 const imp = [];
 
@@ -52,16 +58,8 @@ function regionen(u, stb) {
 const BREIT = u => u.t !== 'aktie' && klasse(u) === 'Aktien' && u.g !== 'Themen' && !/Technology|Semiconductor/i.test(u.n);
 const THEMA = u => u.g === 'Themen' || u.g === 'Krypto' || /Technology/i.test(u.n);
 
-/* ---------- Gegenvorschlag nach festen Regeln ----------
-   Keine Empfehlung: dieselben sichtbaren Regeln für jedes Depot. Die Aufteilung zwischen Aktien,
-   Anleihen, Gold und Krypto bleibt, wie sie ist (das hängt von Ziel und Risikobereitschaft ab). */
-const BASIS = 'EUNL.DE', SL_ETF = 'IS3N.DE';
-const PROFIL_NAME = { defensiv: 'Defensiv', ausgewogen: 'Ausgewogen', offensiv: 'Offensiv' };
-const PROFIL_STD = { defensiv: { a: 40, b: 50, g: 10 }, ausgewogen: { a: 60, b: 30, g: 10 }, offensiv: { a: 80, b: 10, g: 10 } };
-const profilWerte = () => ({ ...PROFIL_STD, ...(dp.profile || {}) });
-const KL_NAME = { a: 'Aktien', b: 'Anleihen', g: 'Gold' };
-const GOLD_ETF = 'PPFB.DE';
-// Laufende Kosten in % pro Jahr: Einzelaktien 0, ETFs und Fonds laut Steckbrief, sonst unbekannt (null)
+/* ---------- Laufende Kosten ---------- */
+// % pro Jahr: Einzelaktien 0, ETFs und Fonds laut Steckbrief, sonst unbekannt (null)
 function terVon(s) { const u = M.UNI()[s]; if (!u) return null; if (u.t === 'aktie') return 0; const t = M.STB()[s]?.ter; return t == null ? null : t }
 // gewichteter Schnitt über die Positionen mit bekannten Kosten; unb = Positionen ohne Angabe
 function kostenVon(paare) {
@@ -70,143 +68,6 @@ function kostenVon(paare) {
   return { ter: bek ? k / bek : null, unb };
 }
 const euroJahr = (pkt, summe) => summe ? `${nf0.format(Math.round(summe * pkt / 100))} € im Jahr` : `${nf0.format(Math.round(100 * pkt))} € je 10.000 € im Jahr`;
-const ERSATZ = [
-  [/Kaldemorgen|Value Event/i, [[BASIS, .5], ['EUNH.DE', .5]], 'Mischfonds: etwa halb weltweite Aktien, halb Staatsanleihen'],
-  [/Europe|Europa/i, [['IQQY.DE', 1]], 'europäische Aktien'],
-  [/Technology|Technologie/i, [['XDWT.DE', 1]], 'Technologiefirmen weltweit'],
-  [/Dividend/i, [['VGWD.DE', 1]], 'Dividendenzahler weltweit'],
-  [/./, [[BASIS, 1]], 'Aktien weltweit']
-];
-const INDEXE = [
-  [/MSCI World(?! (Small|Quality|Momentum|Value|IT|Health))|Developed World/i, 'MSCI World'],
-  [/ACWI(?! IMI)|All-World(?! High)/i, 'Aktien weltweit inkl. Schwellenländer'],
-  [/S&P 500(?! (Equal|Information))/i, 'S&P 500'], [/Nasdaq.?100/i, 'Nasdaq 100'],
-  [/(^|\s)DAX/, 'DAX'], [/Euro Stoxx 50/i, 'Euro Stoxx 50'],
-  [/MSCI Europe|Developed Europe|Stoxx Europe 600$/i, 'Europa'],
-  [/MSCI EM|Emerging Markets/i, 'Schwellenländer'], [/Government Bond/i, 'Euro-Staatsanleihen'],
-  [/Gold(?! Producers)/i, 'Gold'], [/Bitcoin/i, 'Bitcoin']
-];
-const indexVon = u => u.t === 'aktie' ? null : INDEXE.find(([re]) => re.test(u.n))?.[1] || null;
-function gegenvorschlag(quelle, opt = {}) {
-  const U = M.UNI(), STB = M.STB(), w = gewichte(quelle);
-  const ter = s => STB[s]?.ter, kosten = s => ter(s) != null ? nf2.format(ter(s)) + ' %' : null;
-  const n = s => U[s]?.n || s, pr = x => proz(x * 100);
-  const pos = new Map(w.map(x => [x.s, x.w])), schritte = [];
-  const add = (s, v) => pos.set(s, (pos.get(s) || 0) + v);
-  const kern = () => { const k = [...pos.keys()]; return k.find(s => indexVon(U[s]) === 'Aktien weltweit inkl. Schwellenländer') || k.find(s => indexVon(U[s]) === 'MSCI World') || BASIS };
-  // Kostenregel: automatische Schritte dürfen die laufenden Kosten nicht über die des Kundendepots heben
-  const kQ = kostenVon(w.map(x => [x.s, x.w])).ter, kNow = () => kostenVon([...pos]).ter;
-  const teurer = () => kQ != null && kNow() != null && kNow() > kQ + 0.005, teurerDurch = [];
-  const billig = s => {
-    const k = U[s] && indexVon(U[s]); if (!k) return s;
-    const alt = Object.values(U).filter(u => u.t !== 'aktie' && indexVon(u) === k && terVon(u.s) != null).sort((a, b) => terVon(a.s) - terVon(b.s))[0];
-    return alt && (terVon(s) == null || terVon(alt.s) < terVon(s)) ? alt.s : s;
-  };
-  const bewacht = (name, fn) => {
-    const vorher = new Map(pos), n0 = schritte.length; fn();
-    if (schritte.length === n0 || !teurer()) return;
-    for (const s of [...pos.keys()]) if (!vorher.has(s)) { const b = billig(s); if (b !== s) { add(b, pos.get(s)); pos.delete(s); schritte[schritte.length - 1].x += ` Statt ${n(s)} der günstigere ${n(b)}.` } }
-    if (!teurer()) return;
-    pos.clear(); vorher.forEach((x, s) => pos.set(s, x)); schritte.length = n0;
-    schritte.push({ t: `${name}: ausgelassen`, x: `Der Schritt hätte die laufenden Kosten über die des Kundendepots (${nf2.format(kQ)} % im Jahr) gehoben.`, k: 1 });
-  };
-  const gemessen = (name, fn) => { const k0 = kNow(); fn(); const k1 = kNow(); if (k0 != null && k1 != null && k1 > k0 + 0.003) teurerDurch.push(name) };
-  // 1. aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen
-  for (const x of w.filter(x => x.u.t === 'fonds')) {
-    const [, roh, fokus] = ERSATZ.find(([re]) => re.test(x.u.n));
-    const ziel = roh.map(([s, f]) => [s === BASIS ? kern() : s, f]);
-    pos.delete(x.s); ziel.forEach(([s, f]) => add(s, x.w * f));
-    const alt = kosten(x.s), neu = ziel.map(([s]) => kosten(s)).filter(Boolean);
-    schritte.push({ t: `${n(x.s)} → ${ziel.map(([s]) => n(s)).join(' + ')}`, x: `Gleicher Schwerpunkt (${fokus}).${alt && neu.length ? ` Laufende Kosten ${neu.join(' bzw. ')} statt ${alt} im Jahr.` : ' Deutlich geringere laufende Kosten.'}` });
-  }
-  // 2. ETFs auf denselben Index zusammenlegen (der günstigere bleibt)
-  const gruppen = {};
-  for (const s of pos.keys()) { const k = U[s] && indexVon(U[s]); if (k) (gruppen[k] = gruppen[k] || []).push(s) }
-  for (const [k, l] of Object.entries(gruppen)) if (l.length > 1) {
-    l.sort((a, b) => (ter(a) ?? 9) - (ter(b) ?? 9) || pos.get(b) - pos.get(a));
-    const [bleibt, ...weg] = l; weg.forEach(s => { add(bleibt, pos.get(s)); pos.delete(s) });
-    schritte.push({ t: `Zusammengelegt in ${n(bleibt)}`, x: `${[bleibt, ...weg].map(n).join(', ')} bilden dasselbe ab (${k}). Ein ETF genügt${kosten(bleibt) ? `, behalten wird der günstigste (${kosten(bleibt)})` : ''}.` });
-  }
-  const welt = [...pos.keys()].filter(s => indexVon(U[s]) === 'MSCI World'), allw = [...pos.keys()].filter(s => indexVon(U[s]) === 'Aktien weltweit inkl. Schwellenländer');
-  if (welt.length && allw.length) {
-    add(allw[0], pos.get(welt[0])); pos.delete(welt[0]);
-    schritte.push({ t: `Zusammengelegt in ${n(allw[0])}`, x: `${n(welt[0])} steckt fast vollständig auch in ${n(allw[0])}.` });
-  }
-  // Profil: Aufteilung zwischen Aktien, Anleihen und Gold, wie Nick sie für den Kunden wählt (Krypto bleibt)
-  const P = opt.profil && profilWerte()[opt.profil];
-  if (P) gemessen(`Profil „${PROFIL_NAME[opt.profil]}“`, () => {
-    const kls = s => { const k = klasse(U[s]); return k === 'Geldmarkt' ? 'Anleihen' : k === 'Mischfonds' ? 'Aktien' : k };
-    const ist = { Aktien: 0, Anleihen: 0, Gold: 0, Krypto: 0 };
-    for (const [s, x] of pos) ist[kls(s)] += x;
-    const rest = 1 - ist.Krypto, zs = (P.a + P.b + P.g) || 1;
-    const soll = { Aktien: rest * P.a / zs, Anleihen: rest * P.b / zs, Gold: rest * P.g / zs };
-    const erste = { Aktien: kern(), Anleihen: 'EUNH.DE', Gold: GOLD_ETF }, neu = [];
-    for (const k of ['Aktien', 'Anleihen', 'Gold']) {
-      if (ist[k] > 0.0005) { const f = soll[k] / ist[k]; for (const [s, x] of [...pos]) if (kls(s) === k) pos.set(s, x * f) }
-      else if (soll[k] > 0.0005) { add(erste[k], soll[k]); neu.push(n(erste[k])) }
-    }
-    schritte.push({ t: `Aufteilung nach Profil „${PROFIL_NAME[opt.profil]}“`, x: ['Aktien', 'Anleihen', 'Gold'].map(k => `${k} ${pr(ist[k])} → ${pr(soll[k])}`).join(', ') + '.' + (ist.Krypto > 0.0005 ? ` Krypto (${pr(ist.Krypto)}) bleibt unverändert.` : '') + (neu.length ? ` Neu aufgenommen: ${neu.join(', ')}.` : '') + ' Innerhalb jeder Anlageklasse bleiben die Anteile im Verhältnis gleich.' });
-  });
-  // 3. Einzelaktien auf höchstens 10 % begrenzen
-  for (const [s, v] of [...pos]) if (U[s]?.t === 'aktie' && v > 0.1) gemessen('die 10-%-Grenze für Einzelaktien', () => {
-    const k = kern(); pos.set(s, 0.1); add(k, v - 0.1);
-    schritte.push({ t: `${n(s)} auf 10 % begrenzt`, x: `Bisher ${pr(v)} in einer einzigen Firma. Der Rest (${pr(v - 0.1)}) geht in ${n(k)}.` });
-  });
-  // 4. Regionen am Weltmarkt ausrichten (MSCI ACWI: USA rund 63 %, Schwellenländer rund 11 %, Deutschland rund 2 %)
-  const vt = () => verteilung([...pos].map(([s, v]) => ({ s, w: v, u: U[s] })));
-  const breitNichtSL = () => [...pos.keys()].filter(s => BREIT(U[s]) && !/Schwellen/.test(U[s].g) && klasse(U[s]) === 'Aktien');
-  let v = vt();
-  if (v.aktien >= 30 && (v.reg.Deutschland || 0) > 25) bewacht('Deutschland-Anteil verringern', () => {
-    const de = [...pos.keys()].filter(s => U[s].t !== 'aktie' && regionen(U[s]).Deutschland === 100);
-    if (de.length) {
-      const k = kern(); let summe = 0; de.forEach(s => { const h = pos.get(s) / 2; summe += h; pos.set(s, h) }); add(k, summe);
-      schritte.push({ t: 'Deutschland-Anteil verringert', x: `Deutschland macht rund 2 % des Weltaktienmarkts aus, im Depot ${proz(v.reg.Deutschland)} des Aktienanteils. Die Hälfte von ${de.map(n).join(', ')} (${pr(summe)}) geht in ${n(k)}.` });
-    }
-  });
-  v = vt();
-  if (v.aktien >= 30 && (v.reg.USA || 0) > 80) bewacht('US-Anteil verringern', () => {
-    const us = [...pos.keys()].filter(s => U[s].t !== 'aktie' && regionen(U[s]).USA === 100 && BREIT(U[s]));
-    if (us.length) {
-      const k = kern(); let summe = 0; us.forEach(s => { const h = pos.get(s) / 2; summe += h; pos.set(s, h) }); add(k, summe);
-      schritte.push({ t: 'US-Anteil verringert', x: `Die USA machen rund 63 % des Weltaktienmarkts aus, im Depot ${proz(v.reg.USA)} des Aktienanteils. Die Hälfte von ${us.map(n).join(', ')} (${pr(summe)}) geht in ${n(k)}.` });
-    }
-  });
-  v = vt();
-  const sl = v.reg['Schwellenländer'] || 0;
-  if (v.aktien >= 30 && sl < 5) bewacht('Schwellenländer ergänzen', () => {
-    const ziel = v.aktien / 100 * 0.11 - v.aktien / 100 * sl / 100, herkunft = breitNichtSL(), vorrat = herkunft.reduce((a, s) => a + pos.get(s), 0);
-    if (ziel > 0.005 && vorrat > ziel * 1.5) {
-      herkunft.forEach(s => pos.set(s, pos.get(s) - ziel * pos.get(s) / vorrat));
-      const slEtf = [...pos.keys()].find(s => U[s].g === 'Schwellenländer' && indexVon(U[s]) === 'Schwellenländer') || SL_ETF; add(slEtf, ziel);
-      schritte.push({ t: `${n(slEtf)} ergänzt (${pr(ziel)})`, x: `Schwellenländer wie China, Indien oder Taiwan machen rund 11 % des Weltaktienmarkts aus, im Depot bisher ${proz(sl)} des Aktienanteils. Anteilig aus ${herkunft.map(n).join(', ')} umgeschichtet.` });
-    }
-  });
-  // Einschätzungen der Häuser, die Nick zugeschaltet hat: Umschichtung innerhalb der Anlageklasse, das Profil bleibt
-  for (const t of (ausblick?.tendenzen || []).filter(t => opt.tend?.includes(t.id))) {
-    const ziel = t.nach === 'kern' ? kern() : t.nach;
-    if (!U[ziel]) continue;
-    const passt = s => t.von === 'aktien' ? BREIT(U[s]) && klasse(U[s]) === 'Aktien' && U[s].g !== 'Schwellenländer'
-      : t.von === 'schwellenlaender' ? U[s].g === 'Schwellenländer' : t.von === 'unternehmensanleihen' ? /Corporate/i.test(U[s].n) : false;
-    const pool = [...pos.keys()].filter(s => s !== ziel && passt(s));
-    const vorrat = pool.reduce((a, s) => a + pos.get(s), 0), menge = Math.min((t.anteil || 5) / 100, vorrat);
-    if (menge < 0.001) { schritte.push({ t: `Einschätzung ${t.haus}: hier nicht anwendbar`, x: `${t.text} Im Depot gibt es dafür nichts umzuschichten.`, u: t.url, q: t.quelle, h: 1 }); continue }
-    gemessen(`die Einschätzung von ${t.haus}`, () => { pool.forEach(s => pos.set(s, pos.get(s) - menge * pos.get(s) / vorrat)); add(ziel, menge) });
-    schritte.push({ t: `Einschätzung ${t.haus}: +${pr(menge)} ${n(ziel)}`, x: `${t.text} Anteilig umgeschichtet aus ${pool.map(n).join(', ')}.`, u: t.url, q: t.quelle, h: 1 });
-  }
-  // Ergebnis in derselben Form wie das Kundendepot
-  const sum = quelle.pos.reduce((a, x) => a + x.b, 0);
-  const kV = kostenVon([...pos].filter(([, x]) => x > 0.0005));
-  if (kQ != null && kV.ter != null) {
-    const d = kQ - kV.ter, eur = quelle.m === 'pct' ? 0 : sum;
-    const unb = [...new Set([...kostenVon(w.map(x => [x.s, x.w])).unb, ...kV.unb])];
-    schritte.push({ t: d >= 0.005 ? `Laufende Kosten: etwa ${euroJahr(d, eur)} weniger` : d > -0.005 ? 'Laufende Kosten: gleich' : `Laufende Kosten: etwa ${euroJahr(-d, eur)} mehr`,
-      x: `Kundendepot ${nf2.format(kQ)} %, Vorschlag ${nf2.format(kV.ter)} % pro Jahr.${d <= -0.005 ? ` Grund: ${teurerDurch.length ? [...new Set(teurerDurch)].join(', ') : 'die gewählten Einstellungen'}; die automatischen Regeln allein machen das Depot nie teurer.` : ''}${unb.length ? ` Ohne Kostenangabe und darum nicht eingerechnet: ${unb.map(n).join(', ')}.` : ''}`, k: 1 });
-  }
-  const out = [...pos].filter(([, x]) => x > 0.0005).sort((a, b) => b[1] - a[1])
-    .map(([s, x]) => ({ s, b: quelle.m === 'pct' ? Math.round(x * 1000) / 10 : Math.round(x * sum) }));
-  if (quelle.m !== 'pct' && out.length) out[0].b += Math.round(sum) - out.reduce((a, x) => a + x.b, 0); // Rundung
-  return { pos: out, m: quelle.m, schritte };
-}
 
 /* ---------- Gewichte ---------- */
 function gewichte(d) {
@@ -220,22 +81,20 @@ function gewichte(d) {
 function depots() {
   if (!dpInit) {
     dpInit = true;
-    $('#dp-liste').innerHTML = dp.l.map((d, i) => `<div class="dp-depot" data-i="${i}">
-      <div class="dp-kopf"><i class="farbe" style="background:${FARB[i]}"></i><input class="dp-name" value="${esc(d.name)}" aria-label="Name von Depot ${i + 1}" maxlength="40"></div>
-      <div class="seg klein dp-modus" role="group" aria-label="Eingabe als"><button type="button" data-m="eur">Betrag in €</button><button type="button" data-m="pct">Anteil in %</button></div>
+    $('#dp-reiter').innerHTML = NAMEN.map((n, i) => `<button type="button" role="tab" id="dp-r${i}" aria-controls="dp-p${i}" data-tab="${i}"><span class="t"><i class="farbe" style="background:${FARB[i]}"></i>${n}</span><span class="z"></span></button>`).join('');
+    $('#dp-liste').innerHTML = dp.l.map((d, i) => `<div class="dp-depot" data-i="${i}" id="dp-p${i}" role="tabpanel" aria-labelledby="dp-r${i}">
+      <p class="dp-intro">${i ? 'Deine Empfehlung für den Kunden: ETFs, Fonds oder Aktien, als Anteil in % oder als Betrag. Bleibt gespeichert, du kannst sie für den nächsten Kunden weiterverwenden.' : 'Das heutige Depot des Kunden: Bestand je Position und, falls vorhanden, die Sparrate im Monat.'}</p>
+      <div class="dp-werkzeug"><div class="seg klein dp-modus" role="group" aria-label="Eingabe als"><button type="button" data-m="eur">Betrag in €</button><button type="button" data-m="pct">Anteil in %</button></div>
+        <span class="dp-werkzeug-rechts">${i ? '<button type="button" class="link dp-uebernehmen">Aus Kundendepot übernehmen</button>' : ''}<button type="button" class="link dp-leeren">Leeren</button></span></div>
       <ul class="dp-pos${i ? '' : ' mit-spar'}"></ul>
       <div class="vg-add"><input type="search" class="dp-q" autocomplete="off" placeholder="Wert hinzufügen, z. B. „MSCI World“" aria-label="Wert zu ${esc(d.name)} hinzufügen"><ul class="vorschlag"></ul></div>
       <p class="dp-summe"></p>
-      ${i ? `<div class="dp-spar" hidden></div>` : ''}
-      <label class="dp-ablage">
+      ${i ? '<div class="dp-spar" hidden></div>' : `<label class="dp-ablage">
         <input type="file" class="dp-datei" multiple accept=".pdf,application/pdf,image/*">
         <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M3.5 13.5v3h13v-3"/></svg>
         <span><b>Depotauszüge hierher ziehen</b> oder auswählen<small>PDF oder Bild, auch mehrere. Wird nur in diesem Browser gelesen.</small></span>
       </label>
-      <div class="dp-import" hidden></div>
-      ${i ? `<div class="dp-gv"></div>` : ''}
-      <div class="dp-regeln" hidden></div>
-      <div class="dp-aktion"><select class="dp-kopie" aria-label="Positionen aus anderem Depot übernehmen"></select><button type="button" class="link dp-leeren">Leeren</button></div>
+      <div class="dp-import" hidden></div>`}
     </div>`).join('');
     $$('.dp-depot').forEach(el => {
       const i = +el.dataset.i;
@@ -244,6 +103,11 @@ function depots() {
         if (!d.pos.some(x => x.s === s)) d.pos.push({ s, b: d.m === 'pct' ? 10 : 1000 });
         speichern(); positionen(i); setTimeout(() => $(`.dp-pos li[data-s="${CSS.escape(s)}"] input`, el)?.select(), 0);
       });
+    });
+    $('#dp-reiter').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { dp.tab = +b.dataset.tab; store.set('depots', dp); reiter() } });
+    $('#dp-reiter').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); dp.tab = 1 - dp.tab; store.set('depots', dp); reiter(); $(`#dp-r${dp.tab}`).focus();
     });
     const liste = $('#dp-liste');
     liste.addEventListener('input', e => {
@@ -254,7 +118,6 @@ function depots() {
         summe(0); speichern(true); return;
       }
       if (e.target.classList.contains('dp-imp-b')) { const k = +e.target.closest('li').dataset.k; imp[i].pos[k].betrag = Math.max(0, +e.target.value || 0); return }
-      if (e.target.classList.contains('dp-name')) { d.name = e.target.value.trim() || NAMEN[i]; speichern(true); kopieListen(); return }
       const li = e.target.closest('li[data-s]');
       if (li && e.target.matches('input[type=number]')) { const p = d.pos.find(x => x.s === li.dataset.s); if (p) { p.b = Math.max(0, +e.target.value || 0); summe(i); speichern(true) } }
     });
@@ -268,55 +131,52 @@ function depots() {
         d.m = m.dataset.m; speichern(); positionen(i); return;
       }
       const sm = e.target.closest('[data-sm]');
-      if (sm) { d.spModus = sm.dataset.sm; speichern(true); sparZeigen(i); return }
-      if (e.target.closest('.dp-sp-zurueck')) { d.spRate = null; speichern(true); sparZeigen(i); return }
+      if (sm) { d.spModus = sm.dataset.sm; speichern(true); sparZeigen(); return }
+      if (e.target.closest('.dp-sp-zurueck')) { d.spRate = null; speichern(true); sparZeigen(); return }
       const weg = e.target.closest('[data-weg]');
       if (weg) { d.pos = d.pos.filter(x => x.s !== weg.dataset.weg); if (!i) d.sp = (d.sp || []).filter(x => x.s !== weg.dataset.weg); speichern(); positionen(i); return }
       if (e.target.closest('.dp-imp-weg')) { imp[i] = null; importZeigen(i); return }
       if (e.target.closest('.dp-imp-ok')) { importUebernehmen(i, $('.dp-imp-ersetzen', el).checked); return }
-      if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; d.regeln = null; if (!i) d.sp = []; speichern(); positionen(i); regelnZeigen(i) }
-      if (e.target.closest('.dp-regeln-weg')) { d.regeln = null; speichern(true); regelnZeigen(i); return }
-      if (e.target.closest('.dp-gegen')) { erzeugen(i, true); return }
-      const pf = e.target.closest('[data-p]');
-      if (pf) { d.profil = pf.dataset.p; gvZeigen(i); if (d.regeln) erzeugen(i); else speichern(true); return }
+      if (e.target.closest('.dp-leeren') && d.pos.length && confirm(`Alle Positionen aus „${d.name}“ entfernen?`)) { d.pos = []; if (!i) d.sp = []; speichern(); positionen(i); return }
+      if (e.target.closest('.dp-uebernehmen')) {
+        const q = dp.l[0];
+        if (!q.pos.length) { M.toast?.('Das Kundendepot ist noch leer.'); return }
+        if (d.pos.length && !confirm('Den Vorschlag durch die Positionen aus dem Kundendepot ersetzen?')) return;
+        d.pos = q.pos.filter(x => x.b > 0).map(x => ({ s: x.s, b: x.b })); d.m = q.m; speichern(); positionen(i);
+      }
     });
     liste.addEventListener('change', e => {
       const de = e.target.closest('.dp-depot'); if (!de) return;
       if (e.target.classList.contains('dp-datei')) { const f = [...e.target.files]; e.target.value = ''; if (f.length) dateienLesen(+de.dataset.i, f); return }
       if (e.target.classList.contains('dp-sp-rate')) {
-        const i = +de.dataset.i, v = e.target.value.trim();
-        dp.l[i].spRate = v === '' ? null : Math.max(0, Math.round(+v || 0)); speichern(true); sparZeigen(i); return;
+        const v = e.target.value.trim();
+        dp.l[1].spRate = v === '' ? null : Math.max(0, Math.round(+v || 0)); speichern(true); sparZeigen(); return;
       }
-      if (e.target.matches('.dp-tend input')) {
-        const d = dp.l[+de.dataset.i], id = e.target.value;
-        d.tend = (d.tend || []).filter(x => x !== id); if (e.target.checked) d.tend.push(id);
-        if (d.regeln) erzeugen(+de.dataset.i); else speichern(true); return;
-      }
-      if (e.target.matches('.dp-gv-werte input')) {
-        const i = +de.dataset.i, d = dp.l[i], w = { ...profilWerte()[d.profil] };
-        w[e.target.dataset.k] = Math.max(0, Math.min(100, Math.round(+e.target.value || 0)));
-        dp.profile = { ...(dp.profile || {}), [d.profil]: w };
-        dp.l.forEach((x, k) => { if (k && x.profil === d.profil) { gvZeigen(k); if (x.regeln) erzeugen(k) } }); speichern(true); return;
-      }
-      if (e.target.matches('.dp-imp-liste input[type=checkbox]')) { imp[+de.dataset.i].pos[+e.target.closest('li').dataset.k].on = e.target.checked; return }
-      if (!e.target.classList.contains('dp-kopie') || e.target.value === '') return;
-      const i = +e.target.closest('.dp-depot').dataset.i, von = dp.l[+e.target.value];
-      dp.l[i].pos = von.pos.map(x => ({ ...x })); dp.l[i].m = von.m; dp.l[i].regeln = null; regelnZeigen(i);
-      e.target.value = ''; speichern(); positionen(i);
+      if (e.target.matches('.dp-imp-liste input[type=checkbox]')) { imp[+de.dataset.i].pos[+e.target.closest('li').dataset.k].on = e.target.checked }
     });
-    // Dateien per Ziehen und Ablegen
-    liste.addEventListener('dragover', e => { const el = e.target.closest('.dp-depot'); if (!el || !e.dataTransfer?.types?.includes('Files')) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; el.classList.add('zieh') });
+    // Depotauszüge per Ziehen und Ablegen (nur beim Kundendepot)
+    liste.addEventListener('dragover', e => { const el = e.target.closest('.dp-depot[data-i="0"]'); if (!el || !e.dataTransfer?.types?.includes('Files')) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; el.classList.add('zieh') });
     liste.addEventListener('dragleave', e => { const el = e.target.closest('.dp-depot'); if (el && !el.contains(e.relatedTarget)) el.classList.remove('zieh') });
-    liste.addEventListener('drop', e => { const el = e.target.closest('.dp-depot'); if (!el) return; e.preventDefault(); el.classList.remove('zieh'); const f = [...(e.dataTransfer?.files || [])]; if (f.length) dateienLesen(+el.dataset.i, f) });
+    liste.addEventListener('drop', e => { const el = e.target.closest('.dp-depot[data-i="0"]'); if (!el) return; e.preventDefault(); el.classList.remove('zieh'); const f = [...(e.dataTransfer?.files || [])]; if (f.length) dateienLesen(0, f) });
     // daneben abgelegte Dateien nicht im Browser öffnen
     window.addEventListener('dragover', e => { if (document.body.dataset.v === 'depots' && e.dataTransfer?.types?.includes('Files')) e.preventDefault() });
     window.addEventListener('drop', e => { if (document.body.dataset.v === 'depots') e.preventDefault() });
     $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
   }
-  dp.l.forEach((_, i) => { positionen(i); regelnZeigen(i); gvZeigen(i); sparZeigen(i) });
-  kopieListen();
-  ausblickLaden().then(() => { dp.l.forEach((_, i) => gvZeigen(i)); ausblickZeigen() });
+  dp.l.forEach((_, i) => positionen(i));
+  reiter(); sparZeigen();
   auswerten();
+}
+function reiter() {
+  $$('#dp-reiter [data-tab]').forEach(b => { const an = +b.dataset.tab === dp.tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an); b.tabIndex = an ? 0 : -1 });
+  $$('.dp-depot').forEach(el => el.hidden = +el.dataset.i !== dp.tab);
+}
+function reiterZahlen() {
+  dp.l.forEach((d, i) => {
+    const z = $(`#dp-r${i} .z`); if (!z) return;
+    const n = d.pos.filter(x => x.b > 0).length, s = d.pos.reduce((a, x) => a + x.b, 0);
+    z.textContent = !n ? 'leer' : d.m === 'eur' ? `${nf0.format(s)} €` : `${n} ${n === 1 ? 'Wert' : 'Werte'}`;
+  });
 }
 /* ---------- Depotauszüge einlesen ---------- */
 async function dateienLesen(i, dateien) {
@@ -329,6 +189,7 @@ async function dateienLesen(i, dateien) {
 }
 function importZeigen(i) {
   const el = $(`.dp-depot[data-i="${i}"]`), box = $('.dp-import', el), st = imp[i];
+  if (!box) return;
   if (!st) { box.hidden = true; box.innerHTML = ''; return }
   box.hidden = false;
   if (st.laeuft) { box.innerHTML = `<p class="dp-imp-status" role="status"><span class="dp-lade" aria-hidden="true"></span>${esc(st.text)}</p>`; return }
@@ -348,7 +209,6 @@ function importUebernehmen(i, ersetzen) {
   const neu = new Map();
   for (const p of st.pos) if (p.on && p.s && p.betrag > 0) neu.set(p.s, (neu.get(p.s) || 0) + p.betrag);
   if (!neu.size) return;
-  d.regeln = null; regelnZeigen(i);
   if (ersetzen) d.pos = [];
   else if (d.m === 'pct') { const ges = [...neu.values()].reduce((a, b) => a + b, 0); d.pos.forEach(x => x.b = Math.round(x.b / 100 * ges)) }
   d.m = 'eur';
@@ -356,50 +216,8 @@ function importUebernehmen(i, ersetzen) {
   imp[i] = null; importZeigen(i); speichern(); positionen(i);
   M.toast?.(`${neu.size} ${neu.size === 1 ? 'Position' : 'Positionen'} in „${d.name}“ übernommen`);
 }
-function regelnZeigen(i) {
-  const box = $(`.dp-depot[data-i="${i}"] .dp-regeln`), r = dp.l[i].regeln;
-  if (!box) return;
-  box.hidden = !r; if (!r) { box.innerHTML = ''; return }
-  box.innerHTML = `<p class="dp-imp-kopf"><b>Nach festen Regeln aus „${esc(r.von)}“ abgeleitet</b> · ${esc(M.datumDE(r.am))}</p>
-    ${r.schritte.length ? `<ol class="dp-regel-liste">${r.schritte.map(s => `<li${s.h ? ' class="haus"' : s.k ? ' class="kosten"' : ''}><b>${esc(s.t)}</b><span>${esc(s.x)}${s.u ? ` <a href="${esc(s.u)}" target="_blank" rel="noopener">Quelle: ${esc(s.q || 'Ausblick')}</a>` : ''}</span></li>`).join('')}</ol>` : '<p class="dp-regel-leer">Nach diesen Regeln gibt es nichts zu ändern.</p>'}
-    <p class="dp-regel-fuss">Regeln: aktive Fonds durch ETFs mit gleichem Schwerpunkt ersetzen, ETFs auf denselben Index zusammenlegen, Einzelaktien auf höchstens 10 % begrenzen, Regionen am Weltmarkt ausrichten; diese automatischen Schritte nur, wenn die laufenden Kosten nicht über die des Kundendepots steigen. ${r.profil ? `Aufteilung nach dem gewählten Profil „${esc(PROFIL_NAME[r.profil] || r.profil)}“.` : 'Die Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot; ein Risikoprofil oben stellt sie ein.'} Einschätzungen der Häuser nur, wo oben angehakt, mit Quelle. Hintergrund unten unter „Was große Häuser aktuell sagen“. Keine Anlageberatung. <button type="button" class="link dp-regeln-weg">Ausblenden</button></p>`;
-}
-let ausblick, ausblickP, ausblickDa = false;
-const ausblickLaden = () => ausblickP ||= M.json('ausblicke.json').then(a => (ausblick = a)).catch(() => null);
-function erzeugen(i, fragen) {
-  const d = dp.l[i], q = dp.l[0];
-  if (!gewichte(q).length) { M.toast?.(`„${q.name}“ ist noch leer.`); return }
-  if (fragen && d.pos.length && !d.regeln && !confirm(`„${d.name}“ durch den Gegenvorschlag ersetzen?`)) return;
-  const g = gegenvorschlag(q, { profil: d.profil, tend: d.tend });
-  d.pos = g.pos; d.m = g.m; d.regeln = { von: q.name, am: new Date().toISOString().slice(0, 10), schritte: g.schritte, profil: d.profil || '' };
-  speichern(); positionen(i); regelnZeigen(i);
-}
-function gvZeigen(i) {
-  const box = $(`.dp-depot[data-i="${i}"] .dp-gv`); if (!box) return;
-  const d = dp.l[i], P = d.profil && profilWerte()[d.profil], T = ausblick?.tendenzen || [];
-  box.innerHTML = `<p class="dp-gv-titel">Gegenvorschlag einstellen</p>
-    <div class="seg klein dp-profil" role="group" aria-label="Risikoprofil für den Gegenvorschlag">${[['', 'Wie heute'], ...Object.entries(PROFIL_NAME)].map(([k, t]) => `<button type="button" data-p="${k}" class="${(d.profil || '') === k ? 'an' : ''}">${t}</button>`).join('')}</div>
-    <p class="dp-gv-werte">${P ? Object.keys(KL_NAME).map(k => `<label>${KL_NAME[k]} <input type="number" min="0" max="100" step="5" data-k="${k}" value="${P[k]}" inputmode="numeric" aria-label="${KL_NAME[k]} in Prozent im Profil ${PROFIL_NAME[d.profil]}"> %</label>`).join('') : 'Aufteilung zwischen Aktien, Anleihen und Gold bleibt wie im Kundendepot: gleiches Risiko, darum die fairste Grundlage für den Renditevergleich.'}</p>
-    ${T.length ? `<fieldset class="dp-tend"><legend>Einschätzungen der Häuser übernehmen <small>(je ${T[0].anteil || 5} % innerhalb der Anlageklasse)</small></legend>
-      ${T.map(t => `<label><input type="checkbox" value="${esc(t.id)}"${(d.tend || []).includes(t.id) ? ' checked' : ''}><span><b>${esc(t.haus)}</b> ${esc(t.text)} <a href="${esc(t.url)}" target="_blank" rel="noopener">Quelle</a></span></label>`).join('')}</fieldset>` : ''}
-    <button type="button" class="knopf aus dp-gegen">Gegenvorschlag aus „${esc(dp.l[0].name)}“</button>`;
-}
-async function ausblickZeigen() {
-  const box = $('#dp-ausblick'); if (!box || ausblickDa) return;
-  await ausblickLaden(); ausblickDa = true;
-  if (!ausblick?.haeuser?.length) { box.hidden = true; return }
-  const alt = (Date.now() - Date.parse(ausblick.stand)) / 864e5 > 45;
-  box.hidden = false;
-  box.innerHTML = `<div class="titel-zeile"><h2>Was große Häuser aktuell sagen</h2><p class="stand">In eigenen Worten zusammengefasst, Stand ${esc(M.datumDE(ausblick.stand))}${alt ? ' <span class="hin">(älter als sechs Wochen)</span>' : ''}. Hintergrund fürs Gespräch, keine Empfehlung und kein Teil der Regeln oben.</p></div>
-    <h3 class="dp-ab-kopf">Worin sie sich einig sind</h3>
-    <ul class="dp-ab-gemeinsam">${ausblick.gemeinsam.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <div class="dp-ab-liste">${ausblick.haeuser.map(h => `<article class="dp-ab">
-      <h3>${esc(h.haus)}</h3><p class="dp-ab-titel">${esc(h.titel)} · ${esc(h.datum)}</p>
-      <ul>${h.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <a href="${esc(h.url)}" target="_blank" rel="noopener">Zur Quelle</a></article>`).join('')}</div>`;
-}
 /* ---------- Sparplan ----------
-   Kundendepot: Sparplan wie heute. Vorschläge: dieselbe Rate (änderbar), verteilt wie der Vorschlag oder,
+   Kundendepot: Sparrate je Position. Vorschlag: dieselbe Rate (änderbar), verteilt wie der Vorschlag oder,
    wenn nichts verkauft wird, zuerst in die Werte, die fehlen oder zu klein sind (Ausgleich über die Sparrate). */
 const AUSGLEICH_GRENZE = 0.05, AUSGLEICH_MAX = 240;
 function verteilen(gew, S) { // [[Wert, Anteil]] → ganze Euro, Summe genau S
@@ -437,16 +255,15 @@ function sparPlan(d, q) {
   return { ...res, ausgleich: { ...best, d0, plan: verteilen(best.a, S), erreicht: best.d <= AUSGLEICH_GRENZE } };
 }
 const eurM = x => nf0.format(x) + ' €';
-function sparZeigen(i) {
-  const el = $(`.dp-depot[data-i="${i}"]`), box = el && $('.dp-spar', el); if (!box || !i) return;
-  const U = M.UNI(), q = dp.l[0];
-  const d = dp.l[i];
+function sparZeigen() {
+  const box = $('.dp-depot[data-i="1"] .dp-spar'); if (!box) return;
+  const U = M.UNI(), q = dp.l[0], d = dp.l[1];
   if (!gewichte(d).length) { box.hidden = true; box.innerHTML = ''; return }
   box.hidden = false;
   const p = sparPlan(d, q), A = p.ausgleich?.monate > 0 ? p.ausgleich : null;
   const rate = `<p class="dp-sp-rate-z"><label>Sparrate <input type="number" class="dp-sp-rate" min="0" step="25" value="${p.S || ''}" placeholder="z. B. 300" inputmode="numeric"> € im Monat</label>
-    ${d.spRate == null ? (p.sH ? '<small>wie heute</small>' : '<small>oder beim Kundendepot den Sparplan eintragen</small>') : p.sH ? `<button type="button" class="link dp-sp-zurueck">wie heute (${eurM(p.sH)})</button>` : ''}</p>`;
-  if (!(p.S > 0)) { box.innerHTML = `<p class="dp-gv-titel">Sparplan zum Vorschlag</p>${rate}`; return }
+    ${d.spRate == null ? (p.sH ? '<small>wie heute beim Kunden</small>' : '<small>oder beim Kundendepot die Sparraten eintragen</small>') : p.sH ? `<button type="button" class="link dp-sp-zurueck">wie heute (${eurM(p.sH)})</button>` : ''}</p>`;
+  if (!(p.S > 0)) { box.innerHTML = `<h3 class="dp-sp-titel">Sparplan zum Vorschlag</h3>${rate}`; return }
   const modus = d.spModus === 'a' ? 'a' : 'z';
   const dauer = m => m < 12 ? `${m} ${m === 1 ? 'Monat' : 'Monaten'}` : `${nf1.format(m / 12).replace(',0', '')} Jahren`;
   let text;
@@ -458,7 +275,7 @@ function sparZeigen(i) {
   const erst = A?.plan, keys = [...new Set([...(erst ? erst.keys() : []), ...p.ziel.keys(), ...p.heute.keys()])]
     .sort((a, b) => ((erst?.get(b) || 0) + (p.ziel.get(b) || 0)) - ((erst?.get(a) || 0) + (p.ziel.get(a) || 0)) || (p.heute.get(b) || 0) - (p.heute.get(a) || 0));
   const z = x => x ? eurM(x) : '–';
-  box.innerHTML = `<p class="dp-gv-titel">Sparplan zum Vorschlag</p>${rate}
+  box.innerHTML = `<h3 class="dp-sp-titel">Sparplan zum Vorschlag</h3>${rate}
     <div class="seg klein dp-sp-modus" role="group" aria-label="Verteilung der Sparrate"><button type="button" data-sm="z" class="${modus === 'z' ? 'an' : ''}">Nach Zielaufteilung</button><button type="button" data-sm="a" class="${modus === 'a' ? 'an' : ''}">Ausgleich über die Sparrate</button></div>
     <p class="dp-sp-text">${esc(text)}</p>
     <table class="dp-sp-tab"><caption>€ im Monat</caption><thead><tr><th class="l">Wert</th><th>heute</th>${erst ? `<th>erst (${dauer(A.monate)})</th><th>danach</th>` : '<th>neu</th>'}</tr></thead>
@@ -467,16 +284,9 @@ function sparZeigen(i) {
 }
 function speichern(spaeter) {
   store.set('depots', dp);
-  if (dpInit) dp.l.forEach((_, k) => { if (k) sparZeigen(k) });
+  if (dpInit) { sparZeigen(); reiterZahlen() }
   clearTimeout(timer);
   if (spaeter) timer = setTimeout(auswerten, 450); else auswerten();
-}
-function kopieListen() {
-  $$('.dp-depot').forEach(el => {
-    const i = +el.dataset.i;
-    const gk = $('.dp-gegen', el); if (gk) gk.textContent = `Gegenvorschlag aus „${dp.l[0].name}“`;
-    $('.dp-kopie', el).innerHTML = '<option value="">Übernehmen aus …</option>' + dp.l.map((d, k) => k === i ? '' : `<option value="${k}">${esc(d.name)}</option>`).join('');
-  });
 }
 function positionen(i) {
   const el = $(`.dp-depot[data-i="${i}"]`), d = dp.l[i], U = M.UNI();
@@ -488,16 +298,17 @@ function positionen(i) {
     <span class="ein"><input type="number" min="0" step="${d.m === 'pct' ? '0.5' : '100'}" value="${x.b}" inputmode="decimal" aria-label="${d.m === 'pct' ? 'Anteil' : 'Betrag'} ${esc(u.n)}"><i>${d.m === 'pct' ? '%' : '€'}</i></span>
     ${i ? '' : `<span class="ein sp"><input type="number" class="dp-sp-b" min="0" step="25" value="${sp.get(x.s) || ''}" placeholder="–" inputmode="decimal" aria-label="Sparrate ${esc(u.n)} in € im Monat"><i>€</i></span>`}
     <button type="button" data-weg="${esc(x.s)}" aria-label="${esc(u.n)} entfernen">${X_ICON}</button></li>` }).join('');
-  summe(i);
+  summe(i); reiterZahlen();
 }
 function summe(i) {
   const el = $(`.dp-depot[data-i="${i}"]`), d = dp.l[i];
   const s = d.pos.reduce((a, x) => a + x.b, 0), n = d.pos.length;
-  $('.dp-summe', el).innerHTML = !n ? 'Noch leer.' : d.m === 'pct'
+  let t = !n ? 'Noch leer.' : d.m === 'pct'
     ? `${n} ${n === 1 ? 'Position' : 'Positionen'} · Summe ${nf1.format(s)} %${Math.abs(s - 100) > 0.5 ? ' <span class="hin">(wird auf 100 % umgerechnet)</span>' : ''}`
     : `${n} ${n === 1 ? 'Position' : 'Positionen'} · ${nf0.format(s)} €`;
   const spS = i ? 0 : (d.sp || []).reduce((a, x) => a + x.b, 0);
-  if (spS) $('.dp-summe', el).innerHTML += ` · Sparplan ${nf0.format(spS)} € im Monat`;
+  if (spS) t += ` · Sparrate ${nf0.format(spS)} € im Monat`;
+  $('.dp-summe', el).innerHTML = t;
 }
 
 /* ---------- Auswertung ---------- */
@@ -518,63 +329,91 @@ function streuung(w) {
   const einzel = w.filter(x => x.u.t === 'aktie'), breit = w.filter(x => BREIT(x.u)).reduce((a, x) => a + x.w, 0);
   const maxE = Math.max(0, ...einzel.map(x => x.w));
   const eff = 1 / w.reduce((a, x) => a + (BREIT(x.u) ? x.w * x.w / 20 : x.w * x.w), 0);
-  if (maxE > 0.25 || eff < 4) return ['eng', 'Eng gestreut'];
-  if (breit >= 0.5 || eff >= 15) return ['breit', 'Breit gestreut'];
-  return ['mittel', 'Mittel gestreut'];
+  if (maxE > 0.25 || eff < 4) return ['eng', 'Eng gestreut', 0];
+  if (breit >= 0.5 || eff >= 15) return ['breit', 'Breit gestreut', 2];
+  return ['mittel', 'Mittel gestreut', 1];
 }
-function feedback(d, w, st, vt, ref, refName, extra = {}) {
-  const f = [], U = M.UNI();
-  if (st) {
-    f.push(`${st.pa != null ? `Im Rückblick ${pc(st.pa)} pro Jahr` : `Im Rückblick ${pc(st.ges)}`}; der größte Rückgang lag bei ${pc(st.dd)}.`);
-    if (ref) {
-      const dPa = (st.pa ?? st.ges) - (ref.pa ?? ref.ges), dVol = st.vol - ref.vol;
-      const vol = Math.abs(dVol) < 1.5 ? 'ähnlicher Schwankung' : dVol > 0 ? `mehr Schwankung (${nf1.format(dVol)} Punkte)` : `weniger Schwankung (${nf1.format(-dVol)} Punkte)`;
-      f.push(`Gegenüber „${refName}“: ${Math.abs(dPa) < 0.3 ? 'etwa gleiche Rendite' : `${nf1.format(Math.abs(dPa))} Punkte ${dPa > 0 ? 'mehr' : 'weniger'} Rendite${st.pa != null ? ' pro Jahr' : ''}`} bei ${vol}.`);
-      if (d.regeln && dPa <= -0.3) f.push({ c: 'warn', t: `Im Rückblick schwächer als „${refName}“.${extra.gruende?.length ? ` Gründe: ${extra.gruende.join('; ')}.` : ''} Vergangene Rendite ist keine Zusage für die Zukunft; sicher wirken nur Kosten und Streuung.` });
-    }
-  }
-  if (extra.k?.ter != null && extra.kRef?.ter != null) {
-    const dk = extra.kRef.ter - extra.k.ter;
-    f.push(`Laufende Kosten etwa ${nf2.format(extra.k.ter)} % im Jahr${Math.abs(dk) < 0.005 ? `, wie „${refName}“` : `, ${euroJahr(Math.abs(dk), extra.summe)} ${dk > 0 ? 'weniger' : 'mehr'} als „${refName}“`}.`);
-  } else if (extra.k?.ter != null && !ref) f.push(`Laufende Kosten etwa ${nf2.format(extra.k.ter)} % im Jahr${extra.summe ? ` (${euroJahr(extra.k.ter, extra.summe).replace(' im Jahr', '')} im Jahr)` : ''}.`);
-  const sort = [...w].sort((a, b) => b.w - a.w), top = sort[0];
-  const einzel = sort.filter(x => x.u.t === 'aktie');
-  if (einzel[0] && einzel[0].w > 0.1) f.push(`Klumpen: ${M.kurzName ? M.kurzName(einzel[0].u.n) : einzel[0].u.n} macht allein ${proz(einzel[0].w * 100)} aus, viel hängt an einer Firma.`);
-  else if (top && BREIT(top.u) && top.w >= 0.4) f.push(`Breite Basis: ${proz(top.w * 100)} in ${top.u.n}.`);
-  const usa = vt.reg.USA || 0, de = vt.reg.Deutschland || 0, sl = vt.reg['Schwellenländer'] || 0;
-  if (vt.aktien > 0) {
-    if (usa >= 60) f.push(`Rund ${proz(usa)} des Aktienanteils stecken in US-Firmen.`);
-    if (de >= 40) f.push(`Starker Heimatfokus: ${proz(de)} des Aktienanteils in Deutschland.`);
-    if (sl < 1 && vt.aktien >= 50) f.push('Schwellenländer wie China oder Indien sind nicht dabei.');
-  }
-  const puffer = (vt.kl.Anleihen || 0) + (vt.kl.Geldmarkt || 0), gold = vt.kl.Gold || 0;
-  if (puffer + gold < 1 && vt.aktien >= 95) f.push('Reines Aktiendepot: kein Puffer aus Anleihen, Geldmarkt oder Gold.');
-  else if (puffer + gold >= 1) f.push(`Puffer: ${[puffer >= 1 ? `${proz(puffer)} Anleihen und Geldmarkt` : '', gold >= 1 ? `${proz(gold)} Gold` : ''].filter(Boolean).join(', ')}.`);
-  const thema = w.filter(x => THEMA(x.u)).reduce((a, x) => a + x.w, 0) * 100;
-  if (thema >= 10) f.push(`${proz(thema)} in Themen-ETFs, Technologie-Fonds oder Krypto: der schwankungsreichere Teil.`);
-  const welt = w.filter(x => x.u.t !== 'aktie' && BREIT(x.u) && (x.u.g === 'Welt' || x.u.g === 'USA' || x.u.g === 'Dividende'));
-  if (welt.length >= 2) f.push(`Überschneidung: ${welt.slice(0, 2).map(x => x.u.n).join(' und ')} enthalten zu einem großen Teil dieselben Firmen.`);
-  if (welt.length && einzel.some(x => /S&P 500|DAX|Euro Stoxx/.test(x.u.g))) f.push('Die Einzelaktien sind großenteils auch schon in den Welt- oder Index-ETFs enthalten.');
-  const fonds = w.filter(x => x.u.t === 'fonds').reduce((a, x) => a + x.w, 0) * 100;
-  if (fonds >= 1) f.push(`${proz(fonds)} in aktiven Fonds: die laufenden Kosten sind meist deutlich höher als bei ETFs.`);
-  return f;
-}
-// Warum ein Vorschlag im Rückblick hinter dem Kundendepot liegt: weniger Aktien, und welche gut gelaufenen Werte weniger Gewicht haben
-function gruende(a, ref, preise, refGes) {
+// Warum der Vorschlag im Rückblick hinter dem Kundendepot liegt (weniger Aktien steht als eigener Punkt): welche gut gelaufenen Werte weniger Gewicht haben
+function gruende(V, K, preise, kGes) {
   const U = M.UNI(), out = [];
   const g = s => preise[s] ? preise[s][preise[s].length - 1] / preise[s][0] - 1 : null;
-  const wq = new Map(ref.w.map(x => [x.s, x.w])), wv = new Map(a.w.map(x => [x.s, x.w]));
-  if (ref.vt.aktien - a.vt.aktien >= 5) out.push(`weniger Aktien (${proz(a.vt.aktien)} statt ${proz(ref.vt.aktien)})${a.d.regeln?.profil ? ` wegen Profil „${PROFIL_NAME[a.d.regeln.profil]}“` : ''}`);
-  [...wq.keys()].map(s => ({ s, d: wq.get(s) - (wv.get(s) || 0), r: g(s) }))
-    .filter(x => x.r != null && x.d > 0.01 && x.r * 100 > refGes).sort((p, q) => q.d * q.r - p.d * p.r).slice(0, 2)
-    .forEach(x => out.push(`${U[x.s].n} lief mit ${pc(x.r * 100)} besonders gut und hat hier weniger Gewicht (${proz((wv.get(x.s) || 0) * 100)} statt ${proz(wq.get(x.s) * 100)})`));
+  const wk = new Map(K.w.map(x => [x.s, x.w])), wv = new Map(V.w.map(x => [x.s, x.w]));
+  [...wk.keys()].map(s => ({ s, d: wk.get(s) - (wv.get(s) || 0), r: g(s) }))
+    .filter(x => x.r != null && x.d > 0.01 && x.r * 100 > kGes).sort((p, q) => q.d * q.r - p.d * p.r).slice(0, 2)
+    .forEach(x => out.push(`${U[x.s].n} lief mit ${pc(x.r * 100)} besonders gut und ${wv.get(x.s) ? `hat im Vorschlag weniger Gewicht (${proz(wv.get(x.s) * 100)} statt ${proz(wk.get(x.s) * 100)})` : `ist im Vorschlag nicht enthalten (heute ${proz(wk.get(x.s) * 100)})`}`));
   return out;
 }
-function balken(obj, reihenfolge) {
-  return reihenfolge.filter(k => (obj[k] || 0) >= 0.5).map(k => `<li><span>${esc(k)}</span><b>${proz(obj[k])}</b><i style="width:${Math.min(100, obj[k]).toFixed(1)}%"></i></li>`).join('');
+// Kennzahlen eines Depots für den Vergleich
+function merkmale(a) {
+  const w = a.w, sum = k => w.filter(k).reduce((q, x) => q + x.w, 0) * 100;
+  const einzel = [...w].filter(x => x.u.t === 'aktie').sort((p, q) => q.w - p.w)[0];
+  const welt = w.filter(x => x.u.t !== 'aktie' && BREIT(x.u) && (x.u.g === 'Welt' || x.u.g === 'USA' || x.u.g === 'Dividende'));
+  return {
+    usa: a.vt.aktien ? a.vt.reg.USA || 0 : 0, de: a.vt.aktien ? a.vt.reg.Deutschland || 0 : 0, sl: a.vt.aktien ? a.vt.reg['Schwellenländer'] || 0 : 0,
+    puffer: (a.vt.kl.Anleihen || 0) + (a.vt.kl.Geldmarkt || 0) + (a.vt.kl.Gold || 0),
+    thema: sum(x => THEMA(x.u)), fonds: sum(x => x.u.t === 'fonds'), einzel, doppelt: welt.length >= 2 ? welt.slice(0, 2) : null, n: w.length
+  };
+}
+// Vor- und Nachteile des Vorschlags gegenüber dem Kundendepot, nur aus Zahlen der beiden Depots
+function vorNach(K, V, sK, sV, preise) {
+  const gut = [], schlecht = [], add = (ja, t, x) => (ja ? gut : schlecht).push({ t, x });
+  const U = M.UNI(), mK = merkmale(K), mV = merkmale(V);
+  if (sK && sV) {
+    const z = s => s.pa ?? s.ges, je = sV.pa != null ? ' pro Jahr' : ' im Zeitraum', d = z(sV) - z(sK);
+    if (Math.abs(d) >= 0.3) {
+      const gr = d < 0 ? gruende(V, K, preise, sK.ges) : [];
+      add(d > 0, d > 0 ? 'Mehr Rendite im Rückblick' : 'Weniger Rendite im Rückblick', `${pc(z(sV))} statt ${pc(z(sK))}${je}.${gr.length ? ` Grund: ${gr.join('; ')}.` : ''}`);
+    }
+    const dv = sV.vol - sK.vol;
+    if (Math.abs(dv) >= 1.5) add(dv < 0, dv < 0 ? 'Ruhigerer Verlauf' : 'Stärkere Schwankungen', `Schwankung ${nf1.format(sV.vol)} % statt ${nf1.format(sK.vol)} % pro Jahr.`);
+    const dd = sV.dd - sK.dd;
+    if (Math.abs(dd) >= 2) add(dd > 0, dd > 0 ? 'Kleinere Verluste in schlechten Phasen' : 'Größere Verluste in schlechten Phasen', `Größter Rückgang ${pc(sV.dd)} statt ${pc(sK.dd)}.`);
+  }
+  if (K.k.ter != null && V.k.ter != null) {
+    const dk = K.k.ter - V.k.ter;
+    if (Math.abs(dk) >= 0.005) add(dk > 0, dk > 0 ? 'Günstiger' : 'Teurer', `${dk > 0 ? 'Spart' : 'Kostet'} etwa ${euroJahr(Math.abs(dk), K.summe)}${dk > 0 ? '' : ' mehr'} an laufenden Kosten (${nf2.format(V.k.ter)} % statt ${nf2.format(K.k.ter)} %).`);
+  }
+  if (V.sg[2] !== K.sg[2]) add(V.sg[2] > K.sg[2], V.sg[2] > K.sg[2] ? 'Breiter gestreut' : 'Enger gestreut', `${V.sg[1]}, das Kundendepot ist ${K.sg[1].toLowerCase()}.`);
+  const eK = mK.einzel?.w || 0, eV = mV.einzel?.w || 0;
+  if (eK > 0.1 && eV <= eK - 0.05) add(true, 'Weniger abhängig von einer Firma', (() => { const v = V.w.find(x => x.s === mK.einzel.s)?.w || 0; return `${U[mK.einzel.s].n} macht heute ${proz(eK * 100)} aus, im Vorschlag ${v ? proz(v * 100) : 'ist sie nicht mehr enthalten'}.` })());
+  else if (eV > 0.1 && eV >= eK + 0.05) add(false, 'Abhängiger von einer Firma', `${U[mV.einzel.s].n} macht im Vorschlag ${proz(eV * 100)} aus.`);
+  if (K.vt.aktien && V.vt.aktien) {
+    if (mK.usa > 75 && mV.usa <= mK.usa - 8) add(true, 'Weniger abhängig von den USA', `${proz(mV.usa)} statt ${proz(mK.usa)} des Aktienanteils in US-Firmen.`);
+    else if (mV.usa > 75 && mV.usa >= mK.usa + 8) add(false, 'Stärker von den USA abhängig', `${proz(mV.usa)} statt ${proz(mK.usa)} des Aktienanteils in US-Firmen.`);
+    if (mK.de > 30 && mV.de <= mK.de - 10) add(true, 'Weniger Heimatfokus', `${proz(mV.de)} statt ${proz(mK.de)} des Aktienanteils in Deutschland, das selbst nur rund 2 % des Weltmarkts ausmacht.`);
+    else if (mV.de > 30 && mV.de >= mK.de + 10) add(false, 'Stärkerer Heimatfokus', `${proz(mV.de)} statt ${proz(mK.de)} des Aktienanteils in Deutschland.`);
+    if (mK.sl < 1 && mV.sl >= 3) add(true, 'Schwellenländer dabei', `${proz(mV.sl)} des Aktienanteils in Ländern wie China, Indien oder Taiwan.`);
+    else if (mK.sl >= 3 && mV.sl < 1) add(false, 'Ohne Schwellenländer', `Das Kundendepot hat ${proz(mK.sl)} des Aktienanteils in Ländern wie China, Indien oder Taiwan.`);
+  }
+  const dp_ = mV.puffer - mK.puffer, da = V.vt.aktien - K.vt.aktien;
+  if (dp_ >= 5) add(true, 'Mehr Puffer', `${proz(mV.puffer)} statt ${proz(mK.puffer)} in Anleihen, Geldmarkt oder Gold; das dämpft Rückgänge.`);
+  else if (dp_ <= -5) add(false, 'Weniger Puffer', `${proz(mV.puffer)} statt ${proz(mK.puffer)} in Anleihen, Geldmarkt oder Gold.`);
+  if (da <= -5) add(false, 'Weniger Aktien', `Aktienanteil ${proz(V.vt.aktien)} statt ${proz(K.vt.aktien)}: in starken Börsenjahren weniger Zuwachs.`);
+  else if (da >= 5) add(true, 'Mehr Aktien', `Aktienanteil ${proz(V.vt.aktien)} statt ${proz(K.vt.aktien)}: langfristig meist mehr Zuwachs, dafür mehr Schwankung.`);
+  if (mV.thema - mK.thema >= 5) add(false, 'Mehr schwankungsreiche Themen', `${proz(mV.thema)} statt ${proz(mK.thema)} in Themen-ETFs, Technologie-Fonds oder Krypto.`);
+  else if (mK.thema - mV.thema >= 5) add(true, 'Weniger Themen-Wetten', `${proz(mV.thema)} statt ${proz(mK.thema)} in Themen-ETFs, Technologie-Fonds oder Krypto.`);
+  if (mK.fonds - mV.fonds >= 10) add(true, 'ETFs statt aktiver Fonds', mV.fonds < 0.5 ? `Statt ${proz(mK.fonds)} in aktiven Fonds nur noch ETFs: einfacher nachvollziehbar, meist günstiger.` : `Nur noch ${proz(mV.fonds)} statt ${proz(mK.fonds)} in aktiven Fonds: einfacher nachvollziehbar, meist günstiger.`);
+  if (mK.doppelt && !mV.doppelt) add(true, 'Keine Doppelungen', `Im Kundendepot enthalten ${mK.doppelt.map(x => x.u.n).join(' und ')} großenteils dieselben Firmen.`);
+  else if (mV.doppelt && !mK.doppelt) add(false, 'Doppelungen', `${mV.doppelt.map(x => x.u.n).join(' und ')} enthalten großenteils dieselben Firmen.`);
+  if (mV.n <= mK.n - 3 && V.sg[2] >= K.sg[2]) add(true, 'Übersichtlicher', `${mV.n} statt ${mK.n} Positionen, bei mindestens gleicher Streuung.`);
+  else if (mV.n >= mK.n + 4) add(false, 'Mehr Positionen', `${mV.n} statt ${mK.n} Positionen zu verwalten.`);
+  const wk = new Map(K.w.map(x => [x.s, x.w])), wv = new Map(V.w.map(x => [x.s, x.w]));
+  const umbau = [...new Set([...wk.keys(), ...wv.keys()])].reduce((a, s) => a + Math.abs((wk.get(s) || 0) - (wv.get(s) || 0)), 0) / 2;
+  if (umbau >= 0.1) add(false, 'Umbau nötig', `Rund ${proz(umbau * 100)} des Depots würden umgeschichtet. Verkäufe mit Gewinn können Steuern kosten; alternativ über die Sparrate umstellen (Reiter „Vorschlag“).`);
+  return { gut, schlecht };
+}
+function vnListe(l, gut) {
+  if (!l.length) return `<p class="dp-vn-leer">${gut ? 'In diesen Punkten keine Vorteile.' : 'In diesen Punkten keine Nachteile.'}</p>`;
+  return `<ul>${l.map(p => `<li>${gut ? PLUS : MINUS}<span><b>${esc(p.t)}</b> ${esc(p.x)}</span></li>`).join('')}</ul>`;
+}
+function vergleichsBalken(V, titel, schluessel, wert) {
+  const zeilen = schluessel.filter(k => V.some(a => (wert(a)[k] || 0) >= 0.5));
+  if (!zeilen.length) return '';
+  return `<section class="dp-auft-block"><h3>${titel}</h3><ul class="dp-vbalken">${zeilen.map(k => `<li><span class="k">${esc(k)}</span>${V.map(a => { const x = wert(a)[k] || 0; return `<span class="b" title="${esc(a.d.name)}"><i style="width:${Math.min(100, x).toFixed(1)}%;background:${FARB[a.i]}"></i><em>${proz(x)}</em></span>` }).join('')}</li>`).join('')}</ul></section>`;
 }
 async function auswerten() {
   $$('#dp-zr button').forEach(b => b.classList.toggle('an', +b.dataset.j === dp.j));
+  reiterZahlen();
   const aktiv = dp.l.map((d, i) => ({ d, i, w: gewichte(d) })).filter(x => x.w.length);
   const box = $('#dp-ausw');
   if (!aktiv.length) { box.hidden = true; $('#dp-hinweis').hidden = false; return }
@@ -607,29 +446,38 @@ async function auswerten() {
   dpRO?.disconnect(); dpRO = new ResizeObserver(draw); dpRO.observe(svg);
   const jahre = raster.length > 1 ? (Date.parse(raster[raster.length - 1]) - Date.parse(raster[0])) / 3.156e10 : 0;
   $('#dp-zeit').innerHTML = !mit.length ? 'Für diese Werte gibt es keinen Kursverlauf.'
-    : `Gerechnet ab ${M.datumDE(start)} (${jahre >= 1 ? nf1.format(jahre).replace(',0', '') + ' Jahre' : Math.round(jahre * 12) + ' Monate'})${verkuerzt ? `, weil ${esc(U[grund].n)} erst seitdem Kurse hat` : ''}.${ohne.length ? ` Ohne Kursverlauf und darum nicht eingerechnet: ${ohne.map(s => esc(U[s].n)).join(', ')}.` : ''}`;
+    : `Start bei 100, gerechnet ab ${M.datumDE(start)} (${jahre >= 1 ? nf1.format(jahre).replace(',0', '') + ' Jahre' : Math.round(jahre * 12) + ' Monate'})${verkuerzt ? `, weil ${esc(U[grund].n)} erst seitdem Kurse hat` : ''}.${ohne.length ? ` Ohne Kursverlauf und darum nicht eingerechnet: ${ohne.map(s => esc(U[s].n)).join(', ')}.` : ''}`;
   const V = aktiv.map(a => ({ ...a, vt: verteilung(a.w), sg: streuung(a.w), k: kostenVon(a.w.map(x => [x.s, x.w])), summe: a.d.m === 'pct' ? 0 : a.d.pos.reduce((q, x) => q + x.b, 0) }));
-  const zelle = (f, cls) => V.map(a => { const st = stats[a.i]; const x = st ? f(st, a) : null; return `<td class="n ${cls ? cls(x) : ''}">${x == null ? '–' : x}</td>` }).join('');
+  $('#dp-legende').innerHTML = V.map(a => { const st = stats[a.i]; return `<span><i class="farbe" style="background:${FARB[a.i]}"></i>${esc(a.d.name)}${st ? ` <b class="${kl(st.ges)}">${pc(st.ges)}</b>` : ''}</span>` }).join('');
+  // Vor- und Nachteile
+  const K = V.find(a => a.i === 0), P = V.find(a => a.i === 1), vn = $('#dp-vn');
+  if (K && P) {
+    const { gut, schlecht } = vorNach(K, P, stats[0], stats[1], preise);
+    vn.innerHTML = `<h2>Was der Vorschlag ändert</h2>
+      <div class="dp-vn-spalten"><section class="dp-vn-sp gut"><h3>Vorteile</h3>${vnListe(gut, true)}</section>
+      <section class="dp-vn-sp schlecht"><h3>Nachteile</h3>${vnListe(schlecht, false)}</section></div>
+      <p class="dp-vn-fuss">Rendite, Schwankung und Rückgang sind ein Rückblick über den gewählten Zeitraum und keine Zusage für die Zukunft.</p>`;
+  } else vn.innerHTML = `<p class="dp-vn-hinweis">${K ? 'Trage im Reiter „Vorschlag“ deine Empfehlung ein. Dann stehen hier die Vor- und Nachteile gegenüber dem Kundendepot.' : 'Trage im Reiter „Kundendepot“ das heutige Depot ein. Dann stehen hier die Vor- und Nachteile deines Vorschlags.'}</p>`;
+  // Kennzahlen, das bessere Ergebnis hervorgehoben
+  const beide = K && P && stats[0] && stats[1];
+  const zeile = (titel, f, besser, fmt, cls) => {
+    const x = V.map(a => f(a)), ok = x.filter(v => v != null);
+    const top = beide && besser && ok.length === 2 && Math.abs(ok[0] - ok[1]) > 1e-9 ? (besser === 'hoch' ? Math.max(...ok) : Math.min(...ok)) : null;
+    return `<tr><td class="l">${titel}</td>${x.map(v => `<td class="n${cls ? ' ' + cls(v) : ''}${top != null && v === top ? ' besser' : ''}">${v == null ? '–' : fmt(v)}</td>`).join('')}</tr>`;
+  };
   $('#dp-tab').innerHTML = `<thead><tr><th class="l"></th>${V.map(a => `<th><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</th>`).join('')}</tr></thead><tbody>
-    <tr><td class="l">Entwicklung gesamt</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st ? kl(st.ges) : ''}">${st ? pc(st.ges) : '–'}</td>` }).join('')}</tr>
-    <tr><td class="l">pro Jahr</td>${V.map(a => { const st = stats[a.i]; return `<td class="n ${st?.pa != null ? kl(st.pa) : ''}">${st?.pa != null ? pc(st.pa) : '–'}</td>` }).join('')}</tr>
-    <tr><td class="l">Schwankung pro Jahr</td>${zelle(st => nf1.format(st.vol) + ' %')}</tr>
-    <tr><td class="l">Größter Rückgang</td>${V.map(a => { const st = stats[a.i]; return `<td class="n down">${st ? pc(st.dd) : '–'}</td>` }).join('')}</tr>
-    <tr><td class="l">Laufende Kosten pro Jahr</td>${V.map(a => `<td class="n">${a.k.ter != null ? nf2.format(a.k.ter) + ' %' : '–'}</td>`).join('')}</tr>
-    <tr><td class="l">Positionen</td>${V.map(a => `<td class="n">${a.w.length}</td>`).join('')}</tr>
-    <tr><td class="l">Größte Position</td>${V.map(a => `<td class="n">${proz(Math.max(...a.w.map(x => x.w)) * 100)}</td>`).join('')}</tr>
-    <tr><td class="l">Aktienanteil</td>${V.map(a => `<td class="n">${proz(a.vt.aktien)}</td>`).join('')}</tr>
-    <tr><td class="l">Streuung</td>${V.map(a => `<td class="n"><span class="dp-marke ${a.sg[0]}">${a.sg[0][0].toUpperCase() + a.sg[0].slice(1)}</span></td>`).join('')}</tr></tbody>`;
-  const ref = V[0];
-  $('#dp-feedback').innerHTML = V.map((a, n) => `<article class="dp-fb">
-    <h3><span class="farbe" style="background:${FARB[a.i]}"></span>${esc(a.d.name)}</h3>
-    <p class="dp-marke ${a.sg[0]}">${a.sg[1]}</p>
-    <ul class="dp-punkte">${feedback(a.d, a.w, stats[a.i], a.vt, n ? stats[ref.i] : null, ref.d.name, { k: a.k, kRef: n ? ref.k : null, summe: a.summe, gruende: n && stats[ref.i] ? gruende(a, ref, preise, stats[ref.i].ges) : [] }).map(t => typeof t === 'string' ? `<li>${esc(t)}</li>` : `<li class="${t.c}">${esc(t.t)}</li>`).join('')}</ul>
-    <h4>Anlageklassen</h4><ul class="dp-balken">${balken(a.vt.kl, ['Aktien', 'Mischfonds', 'Anleihen', 'Geldmarkt', 'Gold', 'Krypto'])}</ul>
-    ${a.vt.aktien > 0 ? `<h4>Aktienanteil nach Region <small>(ETFs geschätzt)</small></h4><ul class="dp-balken">${balken(a.vt.reg, ['USA', 'Deutschland', 'Europa', 'Schwellenländer', 'Asien-Pazifik', 'Sonstige'])}</ul>` : ''}
-  </article>`).join('');
+    ${zeile('Entwicklung gesamt', a => stats[a.i]?.ges ?? null, 'hoch', pc, v => v == null ? '' : kl(v))}
+    ${zeile('pro Jahr', a => stats[a.i]?.pa ?? null, 'hoch', pc, v => v == null ? '' : kl(v))}
+    ${zeile('Schwankung pro Jahr', a => stats[a.i]?.vol ?? null, 'tief', v => nf1.format(v) + ' %')}
+    ${zeile('Größter Rückgang', a => stats[a.i]?.dd ?? null, 'hoch', pc, () => 'down')}
+    ${zeile('Laufende Kosten pro Jahr', a => a.k.ter, 'tief', v => nf2.format(v) + ' %')}
+    ${zeile('Aktienanteil', a => a.vt.aktien, null, proz)}
+    ${zeile('Positionen', a => a.w.length, null, v => nf0.format(v))}
+    <tr><td class="l">Streuung</td>${V.map(a => `<td class="n"><span class="dp-marke ${a.sg[0]}">${a.sg[1].replace(' gestreut', '')}</span></td>`).join('')}</tr></tbody>`;
+  $('#dp-auft').innerHTML = vergleichsBalken(V, 'Anlageklassen', ['Aktien', 'Mischfonds', 'Anleihen', 'Geldmarkt', 'Gold', 'Krypto'], a => a.vt.kl)
+    + vergleichsBalken(V.filter(a => a.vt.aktien > 0), 'Aktienanteil nach Region <small>(ETFs geschätzt)</small>', ['USA', 'Deutschland', 'Europa', 'Schwellenländer', 'Asien-Pazifik', 'Sonstige'], a => a.vt.reg);
 }
 
-Object.assign(M, { depots, _gegenvorschlag: gegenvorschlag, _sparPlan: sparPlan });
+Object.assign(M, { depots, _sparPlan: sparPlan, _vorNach: vorNach });
 if (location.hash === '#depots') M.bereit?.then(depots);
 }
