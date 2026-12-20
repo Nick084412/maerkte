@@ -59,7 +59,7 @@ ETF = [
     ("IS3R.DE", "iShares MSCI World Momentum", "Welt"), ("IS3S.DE", "iShares MSCI World Value", "Welt"),
     ("XDEM.DE", "Xtrackers MSCI World Momentum", "Welt"), ("XDEW.DE", "Xtrackers S&P 500 Equal Weight", "USA"),
     # USA
-    ("SXR8.DE", "iShares Core S&P 500", "USA"), ("VUAA.DE", "Vanguard S&P 500 (thes.)", "USA"),
+    ("SXR8.DE", "iShares Core S&P 500", "USA"), ("LYPS.DE", "Amundi Core S&P 500 Swap (aussch.)", "USA"), ("VUAA.DE", "Vanguard S&P 500 (thes.)", "USA"),
     ("VUSA.DE", "Vanguard S&P 500 (aussch.)", "USA"), ("D5BM.DE", "Xtrackers S&P 500 Swap", "USA"),
     ("SXRV.DE", "iShares Nasdaq 100", "USA"), ("EQQQ.DE", "Invesco Nasdaq-100", "USA"),
     ("XNAS.DE", "Xtrackers Nasdaq 100", "USA"), ("QDVE.DE", "iShares S&P 500 Information Technology", "USA"),
@@ -138,6 +138,10 @@ def fonds_suchen():
             print("Fonds nicht gefunden:", q)
         time.sleep(0.4)
 fonds_suchen()
+# Fonds mit fester Anteilsklasse (aus Kundenunterlagen, Suche würde eine andere Klasse treffen)
+for s, n in [("0P00000CW8.F", "DWS ESG Top Asien LC"), ("0P0000KAJE.F", "Flossbach von Storch Multiple Opportunities R"),
+             ("0P0000RZ2I.F", "Morgan Stanley Global Opportunity AH (EUR)")]:
+    werte.pop(s, None); neu(s, n, "fonds", "Aktiver Fonds", "")
 
 # ---------- Prüfen: hat jeder Wert Kurse? Namen der ETFs von Yahoo übernehmen ----------
 syms = list(werte)

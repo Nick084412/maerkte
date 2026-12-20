@@ -8274,6 +8274,10 @@
 "quoteType": "EQUITY",
 "longName": "Xetra-Gold"
 },
+"EWG2.SG": {
+"quoteType": "MUTUALFUND",
+"longName": "EUWAX Gold II"
+},
 "PPFB.DE": {
 "quoteType": "EQUITY",
 "longName": "iShares Physical Gold ETC"
@@ -8293,6 +8297,14 @@
 "ZETH.DE": {
 "quoteType": "EQUITY",
 "longName": "Bitwise Physical Ethereum ETC"
+},
+"LYPS.DE": {
+"fundFamily": "Amundi Luxembourg S.A.",
+"netExpenseRatio": 0.05,
+"yield": 0.0086,
+"fundInceptionDate": 1782259200,
+"quoteType": "ETF",
+"longName": "Amundi Core S&P 500 Swap UCITS ETF EUR Dist"
 },
 "JREG.DE": {
 "fundFamily": "JPMorgan Asset Management (Europe) S.à r.l.",
@@ -8374,5 +8386,25 @@
 "fundInceptionDate": 1199232000,
 "quoteType": "MUTUALFUND",
 "longName": "UniFavorit: Aktien I"
+},
+"0P00000CW8.F": {
+"totalAssets": 2402170368,
+"annualReportExpenseRatio": 0.0145000005,
+"fundInceptionDate": 1733097600,
+"quoteType": "MUTUALFUND",
+"longName": "DWS ESG Top Asien LC"
+},
+"0P0000KAJE.F": {
+"totalAssets": 19067807744,
+"yield": 0.017,
+"fundInceptionDate": 1704758400,
+"quoteType": "MUTUALFUND",
+"longName": "FvS SICAV Multiple Opportunities R"
+},
+"0P0000RZ2I.F": {
+"annualReportExpenseRatio": 0.0187,
+"fundInceptionDate": 1591660800,
+"quoteType": "MUTUALFUND",
+"longName": "MS INVF Global Opportunity AH EUR"
 }
 }

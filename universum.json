@@ -5033,6 +5033,13 @@
 "r": ""
 },
 {
+"s": "LYPS.DE",
+"n": "Amundi Core S&P 500 Swap (aussch.)",
+"t": "etf",
+"g": "USA",
+"r": ""
+},
+{
 "s": "JREG.DE",
 "n": "JPMorgan Global Research Enhanced Index Equity (aktiv)",
 "t": "fonds",
@@ -5112,6 +5119,27 @@
 {
 "s": "0P0000IWCX.F",
 "n": "UniFavorit: Aktien I",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000CW8.F",
+"n": "DWS ESG Top Asien LC",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000KAJE.F",
+"n": "Flossbach von Storch Multiple Opportunities R",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000RZ2I.F",
+"n": "Morgan Stanley Global Opportunity AH (EUR)",
 "t": "fonds",
 "g": "Aktiver Fonds",
 "r": ""
