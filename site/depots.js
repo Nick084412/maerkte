@@ -163,6 +163,7 @@ function depots() {
     // daneben abgelegte Dateien nicht im Browser öffnen
     window.addEventListener('dragover', e => { if (document.body.dataset.v === 'depots' && e.dataTransfer?.types?.includes('Files')) e.preventDefault() });
     window.addEventListener('drop', e => { if (document.body.dataset.v === 'depots') e.preventDefault() });
+    $('#dp-pdf').addEventListener('click', alsPdf);
     $('#dp-zr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dp.j = +b.dataset.j; speichern() } });
   }
   dp.l.forEach((_, i) => positionen(i));
@@ -454,6 +455,34 @@ function sparLaender() {
   if (!A.length) return '';
   const leg = `<p class="dp-leg-klein">${A.map(a => `<span><i class="farbe" style="background:${FARB[a.i]}"></i>${esc(a.d.name)}</span>`).join('')}</p>`;
   return laenderBalken(A.map(a => ({ ...a, vt: verteilung(a.w) })), `Länder der Sparrate <small>(wohin das neue Geld jeden Monat fließt${p?.ausgleich?.monate > 0 ? ', im Ausgleich' : ''})</small>`).replace('</h3>', '</h3>' + leg);
+}
+/* ---------- Als PDF: Druckansicht nur mit dem Vergleich, immer hell, Grafik in A4-Breite ---------- */
+function druckTeile() {
+  const U = M.UNI(), heute = new Date().toISOString().slice(0, 10);
+  const akt = dp.l.map((d, i) => ({ d, i, w: gewichte(d) })).filter(a => a.w.length);
+  const betrag = a => a.d.m === 'eur' ? ` (${nf0.format(a.d.pos.reduce((q, x) => q + x.b, 0))} €)` : '';
+  $('#dp-druckkopf').innerHTML = `<h1>Depotvergleich</h1><p>${akt.map(a => esc(a.d.name) + betrag(a)).join(' und ')} · Rückblick ${dp.j} ${dp.j === 1 ? 'Jahr' : 'Jahre'} · Stand ${M.datumDE(heute)}</p>`;
+  const sp = new Map((dp.l[0].sp || []).map(x => [x.s, x.b]));
+  $('#dp-druck-pos').innerHTML = `<h2>Die beiden Depots</h2><div class="dp-dp-spalten">${akt.map(a => {
+    const mitSp = !a.i && [...sp.values()].some(b => b > 0);
+    return `<section><h3><i class="farbe" style="background:${FARB[a.i]}"></i>${esc(a.d.name)}</h3><table class="tab"><thead><tr><th class="l">Wert</th><th>Anteil</th>${a.d.m === 'eur' ? '<th>Betrag</th>' : ''}${mitSp ? '<th>Sparrate</th>' : ''}</tr></thead><tbody>${[...a.w].sort((p, q) => q.w - p.w).map(x => `<tr><td class="l">${esc(U[x.s].n)}</td><td class="n">${nf1.format(x.w * 100)} %</td>${a.d.m === 'eur' ? `<td class="n">${nf0.format(a.d.pos.find(p => p.s === x.s).b)} €</td>` : ''}${mitSp ? `<td class="n">${sp.get(x.s) ? nf0.format(sp.get(x.s)) + ' €' : '–'}</td>` : ''}</tr>`).join('')}</tbody></table></section>`;
+  }).join('')}</div>`;
+  return heute;
+}
+async function alsPdf() {
+  const html = document.documentElement, warHell = html.dataset.thema === 'hell', titel = document.title;
+  const heute = druckTeile();
+  html.dataset.thema = 'hell'; document.body.classList.add('dp-druck');
+  $('#dp-druckkopf').hidden = false; $('#dp-druck-pos').hidden = false;
+  document.title = `Depotvergleich ${M.datumDE(heute)}`; // Vorschlag für den Dateinamen
+  const zurueck = () => {
+    if (!warHell) delete html.dataset.thema;
+    document.body.classList.remove('dp-druck'); $('#dp-druckkopf').hidden = true; $('#dp-druck-pos').hidden = true; document.title = titel;
+    window.removeEventListener('afterprint', zurueck);
+  };
+  window.addEventListener('afterprint', zurueck);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); // Grafik in Druckbreite neu zeichnen
+  window.print();
 }
 async function auswerten() {
   $$('#dp-zr button').forEach(b => b.classList.toggle('an', +b.dataset.j === dp.j));

@@ -504,3 +504,38 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-leg-klein{display:flex;flex-wrap:wrap;gap:4px 18px;margin:-4px 0 10px;font-size:13px;color:var(--ink2)}
 .dp-leg-klein span{display:inline-flex;align-items:center;gap:7px}
 .dp-leg-klein .farbe{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Depotvergleich als PDF */
+.dp-kopf-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dp-pdf{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 14px;border:1px solid var(--line2);border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s}
+.dp-pdf:hover{color:var(--ink);border-color:var(--ink3)}
+.dp-pdf:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}
+body.dp-druck #dp-ausw .vg-fig{width:940px;height:340px;max-width:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  html,body{background:#fff!important}
+  body::before,body::after{display:none!important}
+  body.dp-druck .kopf,body.dp-druck .band,body.dp-druck > footer,body.dp-druck main > section:not(#v-depots),
+  body.dp-druck #v-depots > .titel-zeile,body.dp-druck #dp-reiter,body.dp-druck #dp-liste,body.dp-druck #dp-hinweis,
+  body.dp-druck .dp-kopf-r,body.dp-druck .dp-ausw-kopf{display:none!important}
+  body.dp-druck main,body.dp-druck #v-depots{padding:0!important;margin:0!important;max-width:none!important}
+  body.dp-druck #v-depots{zoom:.74}
+  body.dp-druck .dp-druck-pos h2{margin:6px 0 10px}
+  body.dp-druck .dp-druck-pos{margin-bottom:26px}
+  body.dp-druck .dp-vn-spalten{grid-template-columns:1fr 1fr!important;gap:0 32px}
+  body.dp-druck *{box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dp-druckkopf h1{font-size:24px;margin:0 0 4px}
+  .dp-druckkopf p{margin:0 0 14px;color:var(--ink2);font-size:13px}
+  body.dp-druck #dp-ausw .vg-fig{width:940px;max-width:none;height:340px;break-inside:avoid}
+  body.dp-druck .dp-vn{break-before:auto}
+  body.dp-druck .dp-vn-sp li,body.dp-druck .dp-auft-block,body.dp-druck tr,body.dp-druck .dp-druck-pos section{break-inside:avoid}
+  body.dp-druck h2,body.dp-druck h3{break-after:avoid}
+  body.dp-druck .dp-auft{grid-template-columns:1fr 1fr;gap:18px 32px;margin-top:24px}
+  body.dp-druck .scroll{overflow:visible!important}
+  body.dp-druck #v-depots > .fuss{font-size:10.5px;margin-top:18px}
+}
+.dp-druck-pos h2{margin:32px 0 12px}
+.dp-dp-spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
+.dp-druck-pos h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 8px}
+.dp-druck-pos .farbe{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dp-druck-pos table{width:100%;font-size:12.5px}
