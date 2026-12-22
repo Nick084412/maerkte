@@ -469,6 +469,7 @@ function druckTeile() {
   }).join('')}</div>`;
   return heute;
 }
+let dpZeichne = null;
 async function alsPdf() {
   const html = document.documentElement, warHell = html.dataset.thema === 'hell', titel = document.title;
   const heute = druckTeile();
@@ -481,7 +482,8 @@ async function alsPdf() {
     window.removeEventListener('afterprint', zurueck);
   };
   window.addEventListener('afterprint', zurueck);
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); // Grafik in Druckbreite neu zeichnen
+  void $('#dp-fig').getBoundingClientRect(); dpZeichne?.(); // Grafik in Druckbreite neu zeichnen
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); dpZeichne?.();
   window.print();
 }
 async function auswerten() {
@@ -517,6 +519,7 @@ async function auswerten() {
   });
   const svg = $('#dp-fig');
   const draw = () => M.linien(svg, norm, start);
+  dpZeichne = draw;
   dpRO?.disconnect(); dpRO = new ResizeObserver(draw); dpRO.observe(svg);
   const jahre = raster.length > 1 ? (Date.parse(raster[raster.length - 1]) - Date.parse(raster[0])) / 3.156e10 : 0;
   $('#dp-zeit').innerHTML = !mit.length ? 'Für diese Werte gibt es keinen Kursverlauf.'

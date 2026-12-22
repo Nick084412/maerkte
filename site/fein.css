@@ -512,17 +512,19 @@ html[data-thema=hell] body[data-v=depots]{--sonne2:#86293b}
 .dp-pdf:focus-visible{outline:2px solid var(--sonne);outline-offset:2px}
 body.dp-druck #dp-ausw .vg-fig{width:940px;height:340px;max-width:none}
 @media print{
-  @page{size:A4;margin:14mm 13mm}
+  @page{size:A4;margin:0} /* kein Platz für Adresse, Datum und Seitenzahl des Browsers */
   html,body{background:#fff!important}
   body::before,body::after{display:none!important}
   body.dp-druck .kopf,body.dp-druck .band,body.dp-druck > footer,body.dp-druck main > section:not(#v-depots),
   body.dp-druck #v-depots > .titel-zeile,body.dp-druck #dp-reiter,body.dp-druck #dp-liste,body.dp-druck #dp-hinweis,
   body.dp-druck .dp-kopf-r,body.dp-druck .dp-ausw-kopf{display:none!important}
-  body.dp-druck main,body.dp-druck #v-depots{padding:0!important;margin:0!important;max-width:none!important}
+  body.dp-druck main,body.dp-druck #v-depots{margin:0!important;max-width:none!important}
+  body.dp-druck #v-depots{padding:0!important}
+  body.dp-druck main{padding:12mm 12mm 11mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   body.dp-druck #v-depots{zoom:.74}
   body.dp-druck .dp-druck-pos h2{margin:6px 0 10px}
   body.dp-druck .dp-druck-pos{margin-bottom:26px}
-  body.dp-druck .dp-vn-spalten{grid-template-columns:1fr 1fr!important;gap:0 32px}
+  body.dp-druck .dp-vn-spalten{grid-template-columns:1fr 1fr!important;gap:0 24px;align-items:start}
   body.dp-druck *{box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .dp-druckkopf h1{font-size:24px;margin:0 0 4px}
   .dp-druckkopf p{margin:0 0 14px;color:var(--ink2);font-size:13px}
@@ -530,7 +532,7 @@ body.dp-druck #dp-ausw .vg-fig{width:940px;height:340px;max-width:none}
   body.dp-druck .dp-vn{break-before:auto}
   body.dp-druck .dp-vn-sp li,body.dp-druck .dp-auft-block,body.dp-druck tr,body.dp-druck .dp-druck-pos section{break-inside:avoid}
   body.dp-druck h2,body.dp-druck h3{break-after:avoid}
-  body.dp-druck .dp-auft{grid-template-columns:1fr 1fr;gap:18px 32px;margin-top:24px}
+  body.dp-druck .dp-auft{grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:24px;align-items:start}
   body.dp-druck .scroll{overflow:visible!important}
   body.dp-druck #v-depots > .fuss{font-size:10.5px;margin-top:18px}
 }
@@ -539,3 +541,34 @@ body.dp-druck #dp-ausw .vg-fig{width:940px;height:340px;max-width:none}
 .dp-druck-pos h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 8px}
 .dp-druck-pos .farbe{width:10px;height:10px;border-radius:50%;display:inline-block}
 .dp-druck-pos table{width:100%;font-size:12.5px}
+
+/* PDF farbig: Kundendepot Bernstein, Vorschlag Blau, Überschriften im Karmin der Depots-Seite */
+body.dp-druck{--v0:#c9821f;--v1:#2f6fa8;--pk:#8e2c40;--pk2:#a3364b}
+@media print{
+  body.dp-druck .dp-druckkopf{background:linear-gradient(120deg,#6f1f31 0%,#a3364b 62%,#c0576a 100%);color:#fff;border-radius:16px;padding:22px 28px 20px;margin-bottom:22px}
+  body.dp-druck .dp-druckkopf h1{color:#fff;font-size:30px;letter-spacing:-.01em;margin:0 0 6px}
+  body.dp-druck .dp-druckkopf p{color:#ffffffd9;font-size:14px;margin:0}
+  body.dp-druck h2,body.dp-druck .dp-vn h2{color:var(--pk)}
+  body.dp-druck .dp-druck-pos section{border-radius:14px;padding:14px 16px 6px;border:1px solid transparent}
+  body.dp-druck .dp-druck-pos section:first-child{background:#fcf4e8;border-color:#f0dcbc}
+  body.dp-druck .dp-druck-pos section:last-child{background:#edf3fa;border-color:#cddff0}
+  body.dp-druck .dp-druck-pos th{color:var(--ink3)}
+  body.dp-druck .dp-druck-pos td,body.dp-druck .dp-druck-pos th{border-color:#00000014!important}
+  body.dp-druck .dp-legende{font-size:15px}
+  body.dp-druck #dp-ausw .vg-fig{background:#fbfaf8;border:1px solid #ece7e2;border-radius:14px}
+  body.dp-druck .dp-vn-sp{border-top:0;border-radius:14px;padding:14px 18px 4px}
+  body.dp-druck .dp-vn-sp.gut{background:#edf6ef}
+  body.dp-druck .dp-vn-sp.schlecht{background:#fbefec}
+  body.dp-druck .dp-vn-sp h3{font-weight:700}
+  body.dp-druck .dp-vn-sp li{border-color:#00000012}
+  body.dp-druck .dp-vn-sp li:last-child{border-bottom:0}
+  body.dp-druck .dp-tab{border-radius:14px;overflow:hidden}
+  body.dp-druck .dp-tab thead th{background:#f6eef0;color:var(--pk)}
+  body.dp-druck .dp-tab td.besser{background:#edf6ef;text-decoration-color:#2e7d4f}
+  body.dp-druck .dp-auft-block{background:#f7f6f3;border-radius:14px;padding:14px 18px 6px}
+  body.dp-druck .dp-auft-block h3{color:var(--pk);font-weight:700}
+  body.dp-druck .dp-vbalken li{border-color:#00000010}
+  body.dp-druck .dp-vbalken li:last-child{border-bottom:0}
+  body.dp-druck .dp-vbalken .b i{height:8px;border-radius:4px}
+  body.dp-druck .dp-auft-fuss,body.dp-druck #v-depots > .fuss{color:#6b7278}
+}
