@@ -34,11 +34,11 @@ const ALLWELT = { USA: 63, Europa: 11, Deutschland: 2, 'Schwellenländer': 11, '
 const MISCH = /Kaldemorgen|Value Event/i;
 function klasse(u) {
   if (u.t === 'aktie') return 'Aktien';
-  if (/Geldmarkt|Overnight/i.test(u.n)) return 'Geldmarkt';
+  if (u.g === 'Geldmarkt' || /Geldmarkt|Overnight|Money Market/i.test(u.n)) return 'Geldmarkt';
   if (u.g === 'Anleihen') return 'Anleihen';
   if (u.g === 'Rohstoffe') return 'Gold';
   if (u.g === 'Krypto') return 'Krypto';
-  if (MISCH.test(u.n)) return 'Mischfonds';
+  if (u.g === 'Mischfonds' || MISCH.test(u.n)) return 'Mischfonds';
   return 'Aktien';
 }
 function regionen(u, stb) {

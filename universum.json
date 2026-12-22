@@ -5040,6 +5040,13 @@
 "r": ""
 },
 {
+"s": "LYP6.DE",
+"n": "Amundi Core Stoxx Europe 600",
+"t": "etf",
+"g": "Europa",
+"r": ""
+},
+{
 "s": "JREG.DE",
 "n": "JPMorgan Global Research Enhanced Index Equity (aktiv)",
 "t": "fonds",
@@ -5154,6 +5161,349 @@
 {
 "s": "0P00001BIC.F",
 "n": "JPMorgan Pacific Equity A (acc) EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000OYP.F",
+"n": "ODDO BHF Money Market CR",
+"t": "fonds",
+"g": "Geldmarkt",
+"r": ""
+},
+{
+"s": "0P0001C2Z8.F",
+"n": "Nordea Low Duration European Covered Bond BP",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P0000TG3R.F",
+"n": "LF ASSETS Defensive Opportunities R",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P00000M9F.F",
+"n": "Evli Short Corporate Bond A",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P0001N519.F",
+"n": "Amundi Diversified Short Term Bond Select A",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P00000CXE.F",
+"n": "Ampega Rendite Rentenfonds P",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P0000JTV7.F",
+"n": "Schroder ISF EURO Corporate Bond A Dis",
+"t": "fonds",
+"g": "Anleihen",
+"r": ""
+},
+{
+"s": "0P00001C7A.F",
+"n": "ODDO BHF Polaris Moderate DRW",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000HN37.F",
+"n": "Swiss Life Funds Multi Asset Moderate R",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000CNTB.F",
+"n": "DNCA Invest Eurose A",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000HN38.F",
+"n": "Swiss Life Funds Multi Asset Balanced R",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000J05K.F",
+"n": "JPM Global Income A (div) EUR",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P000165R9.F",
+"n": "BGF Global Multi-Asset Income A3G",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000T2EU.F",
+"n": "DWS Concept Kaldemorgen LD",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0001S5JR.F",
+"n": "GANÉ Value Event C",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000KKB0.F",
+"n": "ODDO BHF Polaris Flexible DRW",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "FZ17.F",
+"n": "Frankfurter Aktienfonds für Stiftungen",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000HN39.F",
+"n": "Swiss Life Funds Multi Asset Growth R",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000UT77.F",
+"n": "JPM Global Dividend A (div) EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000CRZ.F",
+"n": "DWS ESG Akkumula LC",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000G2I.F",
+"n": "JPM Global Focus A (dist) EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000CH7.F",
+"n": "Acatis Aktien Global A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000G7B.F",
+"n": "DWS Top Dividende LD",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P000065CM.F",
+"n": "Sparinvest Global Value (Kurse der I-Klasse)",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00001BUK",
+"n": "Vontobel Global Equity A USD",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001X9HL.F",
+"n": "Brown Advisory Global Leaders A EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001N9TV.F",
+"n": "Schroder ISF Global Sustainable Growth A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00018DY6.F",
+"n": "T. Rowe Price Global Focused Growth Equity A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000FB2.F",
+"n": "Carmignac Investissement A EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000I3WT.F",
+"n": "Pictet Global Megatrend Selection P dy EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001TL01.F",
+"n": "BL-Fund Selection 0-50 B",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P00011UY6.F",
+"n": "ProfitlichSchmidlin R",
+"t": "fonds",
+"g": "Mischfonds",
+"r": ""
+},
+{
+"s": "0P0000J614",
+"n": "HANSAgold USD A",
+"t": "fonds",
+"g": "Rohstoffe",
+"r": ""
+},
+{
+"s": "0P000019YS.F",
+"n": "AB International Health Care A EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001H2K6.F",
+"n": "Nordea Global Listed Infrastructure BP",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001LLAK.F",
+"n": "Morgan Stanley Global Brands A EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "WYZC.F",
+"n": "Comgest Growth Europe",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000Z2GM.F",
+"n": "T. Rowe Price US Smaller Companies Equity A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000DW1.F",
+"n": "Fondak A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000Z4TZ.F",
+"n": "Mirae Asset Asia Great Consumer Equity A",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000SIG4.F",
+"n": "Robeco QI Emerging Conservative Equities B",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001Q7HS.F",
+"n": "Redwheel Next Generation Emerging Markets Equity",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001KWKR.F",
+"n": "Robeco Sustainable Water Equities D",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001LJGQ.F",
+"n": "KBI Global Energy Transition G",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0001KWJF.F",
+"n": "Robeco Smart Energy D",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000D6I.F",
+"n": "Fidelity Global Technology A-Dis-EUR",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P0000RUO5.F",
+"n": "Schroder ISF Global Energy A Dis",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P00000B0T",
+"n": "BGF World Mining A2",
+"t": "fonds",
+"g": "Aktiver Fonds",
+"r": ""
+},
+{
+"s": "0P000133O8.F",
+"n": "Konwave Transition Metals B",
 "t": "fonds",
 "g": "Aktiver Fonds",
 "r": ""

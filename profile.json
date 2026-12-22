@@ -8306,6 +8306,13 @@
 "quoteType": "ETF",
 "longName": "Amundi Core S&P 500 Swap UCITS ETF EUR Dist"
 },
+"LYP6.DE": {
+"fundFamily": "Amundi Luxembourg S.A.",
+"netExpenseRatio": 0.07,
+"fundInceptionDate": 1787011200,
+"quoteType": "ETF",
+"longName": "Amundi Core Stoxx Europe 600 UCITS ETF Acc"
+},
 "JREG.DE": {
 "fundFamily": "JPMorgan Asset Management (Europe) S.à r.l.",
 "netExpenseRatio": 0.25,
@@ -8418,5 +8425,317 @@
 "fundInceptionDate": 1112227200,
 "quoteType": "MUTUALFUND",
 "longName": "JPM Pacific Equity A acc EUR"
+},
+"0P00000OYP.F": {
+"totalAssets": 3011371520,
+"annualReportExpenseRatio": 0.0023999999,
+"fundInceptionDate": 1301616000,
+"quoteType": "MUTUALFUND",
+"longName": "Oddo BHF Money Market CR EUR"
+},
+"0P0001C2Z8.F": {
+"annualReportExpenseRatio": 0.0070999996,
+"fundInceptionDate": 1782259200,
+"quoteType": "MUTUALFUND",
+"longName": "Nordea 1 - Low Dur Eurp Cov Bd BP EUR"
+},
+"0P0000TG3R.F": {
+"totalAssets": 90681008,
+"annualReportExpenseRatio": 0.0093,
+"yield": 0.0276,
+"fundInceptionDate": 1772755200,
+"quoteType": "MUTUALFUND",
+"longName": "LAIQON - ASSETS Def Opportunities R"
+},
+"0P00000M9F.F": {
+"annualReportExpenseRatio": 0.01,
+"yield": 0.0418,
+"fundInceptionDate": 875577600,
+"quoteType": "MUTUALFUND",
+"longName": "Evli Short Corporate Bond A"
+},
+"0P0001N519.F": {
+"annualReportExpenseRatio": 0.0117,
+"yield": 0.033,
+"fundInceptionDate": 1785974400,
+"quoteType": "MUTUALFUND",
+"longName": "Amundi SF Divers S/T Bd Sel A EUR AD"
+},
+"0P00000CXE.F": {
+"totalAssets": 404068960,
+"annualReportExpenseRatio": 0.0066000004,
+"yield": 0.0274,
+"fundInceptionDate": 7776000,
+"quoteType": "MUTUALFUND",
+"longName": "Ampega Rendite Rentenfonds P"
+},
+"0P0000JTV7.F": {
+"annualReportExpenseRatio": 0.0104,
+"yield": 0.0311,
+"fundInceptionDate": 1232323200,
+"quoteType": "MUTUALFUND",
+"longName": "Schroder ISF EURO Corp Bd A Dis EUR SF"
+},
+"0P00001C7A.F": {
+"annualReportExpenseRatio": 0.0128999995,
+"yield": 0.0074,
+"fundInceptionDate": 1615334400,
+"quoteType": "MUTUALFUND",
+"longName": "Oddo BHF Polaris Moderate DRW EUR"
+},
+"0P0000HN37.F": {
+"totalAssets": 1311918592,
+"annualReportExpenseRatio": 0.015,
+"fundInceptionDate": 1515974400,
+"quoteType": "MUTUALFUND",
+"longName": "Swiss Life (LUX) Mult Asset Mod R"
+},
+"0P0000CNTB.F": {
+"annualReportExpenseRatio": 0.0176,
+"fundInceptionDate": 1441065600,
+"quoteType": "MUTUALFUND",
+"longName": "DNCA Invest Eurose A EUR"
+},
+"0P0000HN38.F": {
+"totalAssets": 1201449216,
+"annualReportExpenseRatio": 0.0177,
+"fundInceptionDate": 1215475200,
+"quoteType": "MUTUALFUND",
+"longName": "Swiss Life Funds (LUX) Multi Asset Bal R"
+},
+"0P0000J05K.F": {
+"annualReportExpenseRatio": 0.0139999995,
+"yield": 0.053200003,
+"fundInceptionDate": 1584576000,
+"quoteType": "MUTUALFUND",
+"longName": "JPM Global Income A div EUR"
+},
+"0P000165R9.F": {
+"yield": 0.0761,
+"fundInceptionDate": 1693958400,
+"quoteType": "MUTUALFUND",
+"longName": "BGF Global Multi-Asset Inc A3G"
+},
+"0P0000T2EU.F": {
+"annualReportExpenseRatio": 0.0154,
+"yield": 0.00029999999,
+"fundInceptionDate": 1680220800,
+"quoteType": "MUTUALFUND",
+"longName": "DWS Concept Kaldemorgen EUR LD"
+},
+"0P0001S5JR.F": {
+"annualReportExpenseRatio": 0.017,
+"yield": 0.032,
+"fundInceptionDate": 1712016000,
+"quoteType": "MUTUALFUND",
+"longName": "GANÉ Value Event Fund C"
+},
+"0P0000KKB0.F": {
+"totalAssets": 432825056,
+"annualReportExpenseRatio": 0.0177,
+"yield": 0.018099999,
+"fundInceptionDate": 1543795200,
+"quoteType": "MUTUALFUND",
+"longName": "Oddo BHF Polaris Flexible DRW EUR"
+},
+"FZ17.F": {
+"quoteType": "ETF",
+"longName": "Frankfurter Aktienfonds fur Stiftungen"
+},
+"0P0000HN39.F": {
+"totalAssets": 712959744,
+"annualReportExpenseRatio": 0.020499999,
+"fundInceptionDate": 1515974400,
+"quoteType": "MUTUALFUND",
+"longName": "Swiss Life Funds (LUX) Mult Asset Gwth R"
+},
+"0P0000UT77.F": {
+"annualReportExpenseRatio": 0.0168,
+"yield": 0.0226,
+"fundInceptionDate": 1576800000,
+"quoteType": "MUTUALFUND",
+"longName": "JPM Global Dividend A div EUR"
+},
+"0P00000CRZ.F": {
+"annualReportExpenseRatio": 0.0145000005,
+"fundInceptionDate": 1646265600,
+"quoteType": "MUTUALFUND",
+"longName": "DWS ESG Akkumula LC"
+},
+"0P00000G2I.F": {
+"annualReportExpenseRatio": 0.0167,
+"yield": 0.0001,
+"fundInceptionDate": 1664928000,
+"quoteType": "MUTUALFUND",
+"longName": "JPM Global Focus A dist EUR"
+},
+"0P00000CH7.F": {
+"annualReportExpenseRatio": 0.0150999995,
+"fundInceptionDate": 1136160000,
+"quoteType": "MUTUALFUND",
+"longName": "Acatis Aktien Global Fonds A"
+},
+"0P00000G7B.F": {
+"totalAssets": 25459793920,
+"annualReportExpenseRatio": 0.0145000005,
+"yield": 0.0591,
+"fundInceptionDate": 1376265600,
+"quoteType": "MUTUALFUND",
+"longName": "DWS Top Dividende LD"
+},
+"0P000065CM.F": {
+"annualReportExpenseRatio": 0.0124,
+"fundInceptionDate": 1780012800,
+"quoteType": "MUTUALFUND",
+"longName": "Sparinvest SICAV Global Value EUR I"
+},
+"0P00001BUK": {
+"annualReportExpenseRatio": 0.0199,
+"fundInceptionDate": 1422489600,
+"quoteType": "MUTUALFUND",
+"longName": "Vontobel Global Equity A USD"
+},
+"0P0001X9HL.F": {
+"fundInceptionDate": 1510704000,
+"quoteType": "MUTUALFUND",
+"longName": "Brown Advisory Global Leaders A EUR Inc"
+},
+"0P0001N9TV.F": {
+"fundInceptionDate": 1655251200,
+"quoteType": "MUTUALFUND",
+"longName": "Schroder ISF Glbl Sust Gr A Acc EUR"
+},
+"0P00018DY6.F": {
+"annualReportExpenseRatio": 0.017,
+"fundInceptionDate": 1539302400,
+"quoteType": "MUTUALFUND",
+"longName": "T. Rowe Price Glb Foc Gr Eq A (EUR)"
+},
+"0P00000FB2.F": {
+"annualReportExpenseRatio": 0.022,
+"fundInceptionDate": 1151712000,
+"quoteType": "MUTUALFUND",
+"longName": "Carmignac Investissement A EUR Acc"
+},
+"0P0000I3WT.F": {
+"annualReportExpenseRatio": 0.0199,
+"fundInceptionDate": 1307577600,
+"quoteType": "MUTUALFUND",
+"longName": "Pictet-Global Megatrend Sel P dy EUR"
+},
+"0P0001TL01.F": {
+"totalAssets": 378772768,
+"fundInceptionDate": 1740614400,
+"quoteType": "MUTUALFUND",
+"longName": "BL Fund Selection 0-50 B"
+},
+"0P00011UY6.F": {
+"totalAssets": 518050624,
+"annualReportExpenseRatio": 0.0198,
+"yield": 0.0161,
+"fundInceptionDate": 1390780800,
+"quoteType": "MUTUALFUND",
+"longName": "ProfitlichSchmidlin Fonds UI R"
+},
+"0P0000J614": {
+"annualReportExpenseRatio": 0.0088,
+"fundInceptionDate": 1596412800,
+"quoteType": "MUTUALFUND",
+"longName": "HANSAgold USD A"
+},
+"0P000019YS.F": {
+"annualReportExpenseRatio": 0.0194,
+"fundInceptionDate": 1657065600,
+"quoteType": "MUTUALFUND",
+"longName": "AB Intl Health Care A EUR Acc"
+},
+"0P0001H2K6.F": {
+"annualReportExpenseRatio": 0.0182,
+"fundInceptionDate": 1687219200,
+"quoteType": "MUTUALFUND",
+"longName": "Nordea 1 - Global Listed Infrastr BP EUR"
+},
+"0P0001LLAK.F": {
+"annualReportExpenseRatio": 0.0184,
+"fundInceptionDate": 1200268800,
+"quoteType": "MUTUALFUND",
+"longName": "MS INVF Global Brands A EUR"
+},
+"WYZC.F": {
+"quoteType": "ETF",
+"longName": "Comgest Growth plc - Comgest Growth Europe"
+},
+"0P0000Z2GM.F": {
+"annualReportExpenseRatio": 0.0172,
+"fundInceptionDate": 1733875200,
+"quoteType": "MUTUALFUND",
+"longName": "T. Rowe Price US Smlr Cm Eq A (EUR)"
+},
+"0P00000DW1.F": {
+"totalAssets": 1618498304,
+"annualReportExpenseRatio": 0.017,
+"yield": 0.024500001,
+"fundInceptionDate": 1172448000,
+"quoteType": "MUTUALFUND",
+"longName": "Fondak A EUR"
+},
+"0P0000Z4TZ.F": {
+"fundInceptionDate": 1608249600,
+"quoteType": "MUTUALFUND",
+"longName": "Mirae Asset ESG Asia Grt Cnsmr Eq A EUR"
+},
+"0P0000SIG4.F": {
+"yield": 0.0462,
+"fundInceptionDate": 1373587200,
+"quoteType": "MUTUALFUND",
+"longName": "Robeco QI Emerging Cnsrv Eqs B €"
+},
+"0P0001Q7HS.F": {
+"annualReportExpenseRatio": 0.0241,
+"fundInceptionDate": 1667520000,
+"quoteType": "MUTUALFUND",
+"longName": "Redwheel Next Gen Em Mkts Eq LA EUR Acc"
+},
+"0P0001KWKR.F": {
+"annualReportExpenseRatio": 0.0171,
+"fundInceptionDate": 1603929600,
+"quoteType": "MUTUALFUND",
+"longName": "Robeco Sustainable Water D EUR Cap"
+},
+"0P0001LJGQ.F": {
+"annualReportExpenseRatio": 0.0196,
+"fundInceptionDate": 1706832000,
+"quoteType": "MUTUALFUND",
+"longName": "KBI Global Energy Transition G EUR"
+},
+"0P0001KWJF.F": {
+"annualReportExpenseRatio": 0.0171,
+"fundInceptionDate": 1603929600,
+"quoteType": "MUTUALFUND",
+"longName": "Robeco Smart Energy D-EUR Cap"
+},
+"0P00000D6I.F": {
+"annualReportExpenseRatio": 0.0189,
+"fundInceptionDate": 1716336000,
+"quoteType": "MUTUALFUND",
+"longName": "Fidelity Global Technology A-Dis-EUR"
+},
+"0P0000RUO5.F": {
+"annualReportExpenseRatio": 0.0185,
+"yield": 0.0254,
+"fundInceptionDate": 1289952000,
+"quoteType": "MUTUALFUND",
+"longName": "Schroder ISF Global Energy A Dis EUR AV"
+},
+"0P00000B0T": {
+"annualReportExpenseRatio": 0.0207,
+"fundInceptionDate": 1734480000,
+"quoteType": "MUTUALFUND",
+"longName": "BGF World Mining A2"
+},
+"0P000133O8.F": {
+"fundInceptionDate": 1400803200,
+"quoteType": "MUTUALFUND",
+"longName": "Multipartner Konwave Transtn Mtls B EUR"
 }
 }
