@@ -108,7 +108,7 @@ for s, n, g in ETF:
 FONDS = [
     ("Fundsmith Equity", "Fundsmith"), ("Carmignac Patrimoine", "Carmignac"), ("DWS Top Dividende", "Top Dividende"),
     ("DWS Concept Kaldemorgen", "Kaldemorgen"), ("UniGlobal", "UniGlobal"), ("Templeton Growth Euro", "Templeton Growth"),
-    ("Comgest Growth Europe", "Comgest"), ("Fidelity European Growth", "European Growth"),
+    ("Comgest Growth Europe EUR Dis", "Comgest"), ("Fidelity European Growth", "European Growth"),
     ("Deka DividendenStrategie", "DividendenStrategie"), ("ACATIS Value Event", "ACATIS"), ("DWS Akkumula", "Akkumula"),
     ("Flossbach von Storch Multiple Opportunities", "Multiple Opp"), ("Allianz Global Artificial Intelligence", "Artificial"),
     ("Morgan Stanley Global Opportunity", "Global Opportunity"), ("DWS Vermoegensbildungsfonds I", "Vermögensbildung"),
@@ -178,7 +178,7 @@ for s, n, *g in [("0P00000CW8.F", "DWS ESG Top Asien LC"), ("0P0000KAJE.F", "Flo
              ("0P000019YS.F", "AB International Health Care A EUR", "Aktiver Fonds"),
              ("0P0001H2K6.F", "Nordea Global Listed Infrastructure BP", "Aktiver Fonds"),
              ("0P0001LLAK.F", "Morgan Stanley Global Brands A EUR", "Aktiver Fonds"),
-             ("WYZC.F", "Comgest Growth Europe", "Aktiver Fonds"),
+             ("0P00002BTN.F", "Comgest Growth Europe EUR Dis", "Aktiver Fonds"),
              ("0P0000Z2GM.F", "T. Rowe Price US Smaller Companies Equity A", "Aktiver Fonds"),
              ("0P00000DW1.F", "Fondak A", "Aktiver Fonds"),
              ("0P0000Z4TZ.F", "Mirae Asset Asia Great Consumer Equity A", "Aktiver Fonds"),

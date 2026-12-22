@@ -8661,9 +8661,11 @@
 "quoteType": "MUTUALFUND",
 "longName": "MS INVF Global Brands A EUR"
 },
-"WYZC.F": {
-"quoteType": "ETF",
-"longName": "Comgest Growth plc - Comgest Growth Europe"
+"0P00002BTN.F": {
+"annualReportExpenseRatio": 0.0159,
+"fundInceptionDate": 1632960000,
+"quoteType": "MUTUALFUND",
+"longName": "Comgest Gr Europe EUR Dis"
 },
 "0P0000Z2GM.F": {
 "annualReportExpenseRatio": 0.0172,
