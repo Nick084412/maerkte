@@ -434,15 +434,26 @@ function vergleichsBalken(V, titel, schluessel, wert) {
   return `<section class="dp-auft-block"><h3>${titel}</h3><ul class="dp-vbalken">${zeilen.map(k => `<li><span class="k">${esc(k)}</span>${V.map(a => { const x = wert(a)[k] || 0; return `<span class="b" title="${esc(a.d.name)}"><i style="width:${Math.min(100, x).toFixed(1)}%;background:${FARB[a.i]}"></i><em>${proz(x)}</em></span>` }).join('')}</li>`).join('')}</ul></section>`;
 }
 // Länder: die 8 größten aus beiden Depots, der Rest zusammengefasst
-function laenderBalken(V) {
+function laenderBalken(V, titel = 'Länder') {
   const W = V.filter(a => a.vt.laAnteil > 0);
   if (!W.length) return '';
   const top = [...new Set(W.flatMap(a => Object.keys(a.vt.la)))].filter(l => l !== 'Sonstige')
     .sort((p, q) => Math.max(...W.map(a => a.vt.la[q] || 0)) - Math.max(...W.map(a => a.vt.la[p] || 0))).slice(0, 8);
   const mitRest = a => { const o = {}; let r = 100; for (const l of top) { o[l] = a.vt.la[l] || 0; r -= o[l] } o['Übrige Länder'] = Math.max(0, r); return o };
   const sl = W.some(a => a.vt.sl >= 0.5);
-  return vergleichsBalken(W, 'Länder', [...top, 'Übrige Länder'], mitRest)
-    + (sl ? vergleichsBalken(W, 'Davon Schwellenländer <small>(China, Indien, Taiwan …)</small>', ['Schwellenländer'], a => ({ 'Schwellenländer': a.vt.sl })) : '');
+  return vergleichsBalken(W, titel, [...top, 'Übrige Länder'], mitRest)
+    + (sl && titel === 'Länder' ? vergleichsBalken(W, 'Davon Schwellenländer <small>(China, Indien, Taiwan …)</small>', ['Schwellenländer'], a => ({ 'Schwellenländer': a.vt.sl })) : '');
+}
+// Wohin die Sparrate jeden Monat fließt: Kunde heute und Sparplan zum Vorschlag (im Ausgleich: der erste Abschnitt)
+function sparLaender() {
+  const U = M.UNI(), q = dp.l[0], p = gewichte(dp.l[1]).length ? sparPlan(dp.l[1], q) : null;
+  const plan = p ? (p.ausgleich?.monate > 0 ? p.ausgleich.plan : p.ziel) : new Map();
+  const zuW = m => { const l = [...m].filter(([s, b]) => U[s] && b > 0), S = l.reduce((a, [, b]) => a + b, 0); return { S, w: S ? l.map(([s, b]) => ({ s, w: b / S, u: U[s] })) : [] } };
+  const h = zuW(new Map((q.sp || []).map(x => [x.s, x.b]))), v = zuW(plan);
+  const A = [{ i: 0, d: { name: `Kunde heute (${eurM(h.S)})` }, w: h.w }, { i: 1, d: { name: `Sparplan Vorschlag (${eurM(v.S)})` }, w: v.w }].filter(a => a.w.length);
+  if (!A.length) return '';
+  const leg = `<p class="dp-leg-klein">${A.map(a => `<span><i class="farbe" style="background:${FARB[a.i]}"></i>${esc(a.d.name)}</span>`).join('')}</p>`;
+  return laenderBalken(A.map(a => ({ ...a, vt: verteilung(a.w) })), `Länder der Sparrate <small>(wohin das neue Geld jeden Monat fließt${p?.ausgleich?.monate > 0 ? ', im Ausgleich' : ''})</small>`).replace('</h3>', '</h3>' + leg);
 }
 async function auswerten() {
   $$('#dp-zr button').forEach(b => b.classList.toggle('an', +b.dataset.j === dp.j));
@@ -513,7 +524,7 @@ async function auswerten() {
   const firmenNamen = [...new Map(V.flatMap(a => a.vt.firmen.slice(0, 6)).sort((p, q) => q.w - p.w).map(f => [f.n, f])).keys()].slice(0, 8);
   const fehlt = [...new Set(V.flatMap(a => a.vt.fehlt))];
   $('#dp-auft').innerHTML = vergleichsBalken(V, 'Anlageklassen', KLASSEN, a => a.vt.kl)
-    + laenderBalken(V)
+    + laenderBalken(V) + sparLaender()
     + vergleichsBalken(V.filter(a => a.vt.aktien > 0), 'Aktienanteil nach Branchen', [...new Set(V.flatMap(a => Object.keys(a.vt.br)))].sort((p, q) => Math.max(...V.map(a => a.vt.br[q] || 0)) - Math.max(...V.map(a => a.vt.br[p] || 0))), a => a.vt.br)
     + vergleichsBalken(V, 'Größte Firmen im Depot <small>(direkt und über Fonds)</small>', firmenNamen, a => Object.fromEntries(a.vt.firmen.map(f => [f.n, f.w])))
     + `<p class="dp-auft-fuss">Zusammensetzung der ETFs und Fonds laut Yahoo Finance${FD?.stand ? `, Stand ${M.datumDE(FD.stand)}` : ''}. Von Fonds sind nur die 10 größten Positionen bekannt, die Werte zu den Firmen sind darum Untergrenzen. Länder laut Bericht der Fondsgesellschaften (onvista, Stand Monatsende), ohne Kasse, bei Mischfonds samt Anleihen.${fehlt.length ? ` Ohne Daten zur Zusammensetzung: ${fehlt.map(esc).join(', ')}.` : ''}</p>`;
