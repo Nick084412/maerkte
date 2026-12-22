@@ -55,7 +55,16 @@ for z in AKTIEN: z["_t"] = toks(z["Instrument"])
 uni = json.load(open("universum.json"))
 prof = json.load(open("profile.json"))
 KUERZEL = {"GOOGL": "ABEA", "GOOG": "ABEC", "BRK-B": "BRYN"}  # mehrdeutige Namen
-FEST = {"EWG2.SG": ["DE000EWG2LD7", "EWG2LD"], "LYPS.DE": ["LU0496786574", ""], "0P00000CW8.F": ["DE0009769760", "976976"],
+FEST = {
+    "0P0000W76V.F": ["LU0690374615", ""],
+    "0P0001957C.F": ["DE000DWS18Q3", ""],
+    "0P0000XHAU.F": ["LU0599947438", ""],
+    "0P00000P0E.F": ["DE0009750273", ""],
+    "0P0001BBVX.F": ["LU1642889510", ""],
+    "0P0000P8Q6.F": ["DE000DK2CDS0", ""],
+    "0P0001AMV3.F": ["DE000A2DR2M0", ""],
+    "0P00015OFP.F": ["LU1213836080", ""],
+    "0P0000IWCX.F": ["DE000A0M80M2", ""],"EWG2.SG": ["DE000EWG2LD7", "EWG2LD"], "LYPS.DE": ["LU0496786574", ""], "0P00000CW8.F": ["DE0009769760", "976976"],
         "0P0000KAJE.F": ["LU0323578657", "A0M430"], "0P0000RZ2I.F": ["LU0552385618", ""],
         "0P00008FEY.F": ["LU0241337616", ""], "0P00001BIC.F": ["LU0217390573", ""],
         "0P00000OYP.F": ["DE0009770206", ""],
