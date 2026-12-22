@@ -56,7 +56,8 @@ uni = json.load(open("universum.json"))
 prof = json.load(open("profile.json"))
 KUERZEL = {"GOOGL": "ABEA", "GOOG": "ABEC", "BRK-B": "BRYN"}  # mehrdeutige Namen
 FEST = {"EWG2.SG": ["DE000EWG2LD7", "EWG2LD"], "LYPS.DE": ["LU0496786574", ""], "0P00000CW8.F": ["DE0009769760", "976976"],
-        "0P0000KAJE.F": ["LU0323578657", "A0M430"], "0P0000RZ2I.F": ["LU0552385618", ""]}  # nicht über Xetra-Kürzel auffindbar
+        "0P0000KAJE.F": ["LU0323578657", "A0M430"], "0P0000RZ2I.F": ["LU0552385618", ""],
+        "0P00008FEY.F": ["LU0241337616", ""], "0P00001BIC.F": ["LU0217390573", ""]}  # nicht über Xetra-Kürzel auffindbar
 aus, fehlt = dict(FEST), []
 for u in uni:
     s = u["s"]

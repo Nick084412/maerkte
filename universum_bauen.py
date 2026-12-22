@@ -140,7 +140,8 @@ def fonds_suchen():
 fonds_suchen()
 # Fonds mit fester Anteilsklasse (aus Kundenunterlagen, Suche würde eine andere Klasse treffen)
 for s, n in [("0P00000CW8.F", "DWS ESG Top Asien LC"), ("0P0000KAJE.F", "Flossbach von Storch Multiple Opportunities R"),
-             ("0P0000RZ2I.F", "Morgan Stanley Global Opportunity AH (EUR)")]:
+             ("0P0000RZ2I.F", "Morgan Stanley Global Opportunity AH (EUR)"), ("0P00008FEY.F", "Squad Growth A"),
+             ("0P00001BIC.F", "JPMorgan Pacific Equity A (acc) EUR")]:
     werte.pop(s, None); neu(s, n, "fonds", "Aktiver Fonds", "")
 
 # ---------- Prüfen: hat jeder Wert Kurse? Namen der ETFs von Yahoo übernehmen ----------

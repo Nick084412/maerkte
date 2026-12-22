@@ -8406,5 +8406,17 @@
 "fundInceptionDate": 1591660800,
 "quoteType": "MUTUALFUND",
 "longName": "MS INVF Global Opportunity AH EUR"
+},
+"0P00008FEY.F": {
+"totalAssets": 219920448,
+"fundInceptionDate": 1507852800,
+"quoteType": "MUTUALFUND",
+"longName": "SQUAD – GROWTH A"
+},
+"0P00001BIC.F": {
+"annualReportExpenseRatio": 0.018,
+"fundInceptionDate": 1112227200,
+"quoteType": "MUTUALFUND",
+"longName": "JPM Pacific Equity A acc EUR"
 }
 }
