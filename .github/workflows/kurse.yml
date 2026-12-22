@@ -68,10 +68,11 @@ jobs:
           path: |
             site/daten/hist
             site/daten/kennzahlen.json
-          key: tagesdaten-v2-${{ steps.tag.outputs.tag }}
+            site/daten/fonds.json
+          key: tagesdaten-v3-${{ steps.tag.outputs.tag }}
       - name: Lange Kursreihen und Kennzahlen holen
         if: steps.zeit.outputs.los == 'ja' && steps.hist.outputs.cache-hit != 'true'
-        run: python historie.py && python kennzahlen.py
+        run: python historie.py && python kennzahlen.py && python fonds_daten.py
       - name: Watchlist und Alarm-Stand sichern
         if: steps.zeit.outputs.los == 'ja'
         run: |

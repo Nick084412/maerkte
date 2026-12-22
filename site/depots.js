@@ -27,36 +27,35 @@ delete dp.profile; dp.tab = dp.tab === 1 ? 1 : 0;
 let dpInit = false, dpRO, timer;
 const imp = [];
 
-/* ---------- Einordnung der Werte ---------- */
-const EUROPA = ['Frankreich', 'Niederlande', 'Irland', 'Italien', 'Spanien', 'Luxemburg', 'Belgien', 'Finnland', 'Österreich', 'Dänemark', 'Schweden', 'Norwegen', 'Portugal', 'Jersey', 'Großbritannien', 'Schweiz'];
-const WELT = { USA: 72, Europa: 13, Deutschland: 2, 'Asien-Pazifik': 9, Sonstige: 4 };
-const ALLWELT = { USA: 63, Europa: 11, Deutschland: 2, 'Schwellenländer': 11, 'Asien-Pazifik': 8, Sonstige: 5 };
-const MISCH = /Kaldemorgen|Value Event/i;
-function klasse(u) {
-  if (u.t === 'aktie') return 'Aktien';
-  if (u.g === 'Geldmarkt' || /Geldmarkt|Overnight|Money Market/i.test(u.n)) return 'Geldmarkt';
-  if (u.g === 'Anleihen') return 'Anleihen';
-  if (u.g === 'Rohstoffe') return 'Gold';
-  if (u.g === 'Krypto') return 'Krypto';
-  if (u.g === 'Mischfonds' || MISCH.test(u.n)) return 'Mischfonds';
-  return 'Aktien';
+/* ---------- Zusammensetzung aus echten Daten ---------- */
+// ETFs und Fonds: Anlageklassen, Branchen und 10 größte Positionen laut Yahoo Finance (daten/fonds.json, täglich neu).
+// Einzelaktien: Branche aus dem Steckbrief. Gold- und Krypto-ETCs bestehen nur aus dem Rohstoff bzw. der Kryptowährung.
+const BRANCHE = { technology: 'Technologie', healthcare: 'Gesundheit', financial_services: 'Finanzen', consumer_cyclical: 'Konsum (zyklisch)',
+  consumer_defensive: 'Konsum (Grundbedarf)', industrials: 'Industrie', energy: 'Energie', utilities: 'Versorger', realestate: 'Immobilien',
+  basic_materials: 'Rohstoffe & Chemie', communication_services: 'Kommunikation & Medien' };
+const KLASSEN = ['Aktien', 'Anleihen', 'Geldmarkt & Kasse', 'Gold & Sonstiges', 'Krypto', 'Ohne Daten'];
+let FD = null, fdLaden = null;
+const fondsDaten = () => fdLaden ??= M.json('daten/fonds.json').then(d => FD = d).catch(() => FD = { w: {} });
+// gleiche Firma in verschiedenen Fonds erkennen (Apple Inc, Apple Inc. Class A, APPLE INC …)
+const FIRMA_WEG = new Set(['inc', 'corp', 'corporation', 'co', 'company', 'ltd', 'limited', 'plc', 'ag', 'sa', 'se', 'nv', 'n', 'v', 'asa', 'ab', 'spa', 'holdings', 'holding', 'group', 'class', 'a', 'b', 'c', 'ordinary', 'shares', 'share', 'the', 'reg', 'registered', 'adr', 'com', 'cl']);
+function firmaKey(name) {
+  const w = String(name).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\.com\b/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(x => x && !FIRMA_WEG.has(x));
+  return w.slice(0, 2).join(' ') || String(name).toLowerCase();
 }
-function regionen(u, stb) {
-  if (u.t === 'aktie') {
-    const la = stb?.la || u.r;
-    return { [la === 'Deutschland' ? 'Deutschland' : la === 'USA' ? 'USA' : EUROPA.includes(la) ? 'Europa' : 'Sonstige']: 100 };
-  }
-  if (/DAX|MDAX/.test(u.n)) return { Deutschland: 100 };
-  if (u.g === 'USA' || /^SPDR US/.test(u.n)) return { USA: 100 };
-  if (/Euro Stoxx 50|EMU/.test(u.n)) return { Deutschland: 28, Europa: 72 };
-  if (u.g === 'Europa' || /Europe/.test(u.n)) return { Deutschland: 13, Europa: 87 };
-  if (u.g === 'Schwellenländer') return { 'Schwellenländer': 100 };
-  if (u.g === 'Asien') return { 'Asien-Pazifik': 100 };
-  if (/ACWI|All-World|IMI/.test(u.n)) return ALLWELT;
-  return WELT;
+let AKTIE_NAME = null; // firmaKey -> Name der Aktie auf der Seite
+function firmaName(key, roh) {
+  if (!AKTIE_NAME) { AKTIE_NAME = new Map(); for (const u of Object.values(M.UNI())) if (u.t === 'aktie' && !AKTIE_NAME.has(firmaKey(u.n))) AKTIE_NAME.set(firmaKey(u.n), u.n) }
+  return (AKTIE_NAME.get(key) || roh).replace(/\s*\((Class|Klasse) [ABC]\)/i, '').replace(/[\s,]+(Ordinary Shares|Class [ABC]|Inc\b|Corp\b|Corporation|Ltd\b|PLC|AG|SA|NV|N\.V\.).*$/i, '').trim();
 }
-const BREIT = u => u.t !== 'aktie' && klasse(u) === 'Aktien' && u.g !== 'Themen' && !/Technology|Semiconductor/i.test(u.n);
-const THEMA = u => u.g === 'Themen' || u.g === 'Krypto' || /Technology/i.test(u.n);
+function zusammensetzung(x) {
+  const u = x.u, f = FD?.w?.[x.s];
+  if (u.t === 'aktie') { const se = M.STB()[x.s]?.se; return { kl: { Aktien: 1 }, br: se ? { [se]: 1 } : null, top: [[x.s, u.n, 1]] } }
+  if (u.g === 'Krypto') return { kl: { Krypto: 1 }, top: [] };
+  if (!f?.a) return u.g === 'Rohstoffe' ? { kl: { 'Gold & Sonstiges': 1 }, top: [] } : { kl: { 'Ohne Daten': 1 }, top: [], fehlt: true };
+  const a = Object.fromEntries(Object.entries(f.a).map(([k, v]) => [k, Math.max(0, v)])), s = a.aktien + a.anleihen + a.kasse + a.sonst || 1;
+  const br = f.br ? Object.fromEntries(Object.entries(f.br).map(([k, v]) => [BRANCHE[k] || k, v])) : null;
+  return { kl: { Aktien: a.aktien / s, Anleihen: a.anleihen / s, 'Geldmarkt & Kasse': a.kasse / s, 'Gold & Sonstiges': a.sonst / s }, br, top: f.top || [] };
+}
 
 /* ---------- Laufende Kosten ---------- */
 // % pro Jahr: Einzelaktien 0, ETFs und Fonds laut Steckbrief, sonst unbekannt (null)
@@ -313,24 +312,35 @@ function summe(i) {
 
 /* ---------- Auswertung ---------- */
 function verteilung(w) {
-  const STB = M.STB(), kl = {}, reg = {};
-  let aktien = 0;
+  const U = M.UNI(), kl = {}, brRoh = {}, firmen = new Map(), fehlt = [], fonds = [];
+  let brSum = 0;
   for (const x of w) {
-    const k = klasse(x.u); kl[k] = (kl[k] || 0) + x.w * 100;
-    if (k === 'Aktien' || k === 'Mischfonds') {
-      const f = k === 'Mischfonds' ? 0.5 : 1; aktien += x.w * f;
-      for (const [r, p] of Object.entries(regionen(x.u, STB[x.s]))) reg[r] = (reg[r] || 0) + x.w * f * p;
+    const z = zusammensetzung(x);
+    if (z.fehlt) fehlt.push(x.u.n);
+    for (const [k, v] of Object.entries(z.kl)) kl[k] = (kl[k] || 0) + x.w * v * 100;
+    const ak = z.kl.Aktien || 0;
+    if (z.br && ak) { const s = Object.values(z.br).reduce((q, v) => q + v, 0) || 1; for (const [b, v] of Object.entries(z.br)) { brRoh[b] = (brRoh[b] || 0) + x.w * ak * v / s; brSum += x.w * ak * v / s } }
+    for (const [sym, name, hw] of z.top) {
+      const key = U[sym] ? firmaKey(U[sym].n) : firmaKey(name), f = firmen.get(key) || { n: firmaName(key, U[sym]?.n || name), w: 0 };
+      f.w += x.w * hw * 100; firmen.set(key, f);
     }
+    if (x.u.t !== 'aktie' && z.top.length) fonds.push({ n: x.u.n, top: new Map(z.top.map(([sym, name, hw]) => [U[sym] ? firmaKey(U[sym].n) : firmaKey(name), hw])) });
   }
-  for (const r in reg) reg[r] /= aktien || 1;
-  return { kl, reg, aktien: aktien * 100 };
+  const br = {}; for (const b in brRoh) br[b] = brRoh[b] / (brSum || 1) * 100;
+  const fl = [...firmen.values()].sort((p, q) => q.w - p.w);
+  // Doppelungen: Anteil derselben großen Positionen in zwei Fonds des Depots
+  let doppelt = null;
+  for (let i = 0; i < fonds.length; i++) for (let j = i + 1; j < fonds.length; j++) {
+    let ov = 0; for (const [k, v] of fonds[i].top) if (fonds[j].top.has(k)) ov += Math.min(v, fonds[j].top.get(k));
+    if (ov >= 0.08 && (!doppelt || ov > doppelt.ov)) doppelt = { a: fonds[i].n, b: fonds[j].n, ov: ov * 100 };
+  }
+  return { kl, br, aktien: kl.Aktien || 0, firmen: fl, top10: fl.slice(0, 10).reduce((q, f) => q + f.w, 0), groesste: fl[0] || null, doppelt, fehlt, firmenMap: firmen };
 }
-function streuung(w) {
-  const einzel = w.filter(x => x.u.t === 'aktie'), breit = w.filter(x => BREIT(x.u)).reduce((a, x) => a + x.w, 0);
-  const maxE = Math.max(0, ...einzel.map(x => x.w));
-  const eff = 1 / w.reduce((a, x) => a + (BREIT(x.u) ? x.w * x.w / 20 : x.w * x.w), 0);
-  if (maxE > 0.25 || eff < 4) return ['eng', 'Eng gestreut', 0];
-  if (breit >= 0.5 || eff >= 15) return ['breit', 'Breit gestreut', 2];
+// Streuung aus den echten Positionen (direkt und über Fonds durchgerechnet)
+function streuung(vt) {
+  const m = vt.groesste?.w || 0, t10 = vt.top10;
+  if (m >= 15 || t10 >= 60) return ['eng', 'Eng gestreut', 0];
+  if (m < 8 && t10 < 35) return ['breit', 'Breit gestreut', 2];
   return ['mittel', 'Mittel gestreut', 1];
 }
 // Warum der Vorschlag im Rückblick hinter dem Kundendepot liegt (weniger Aktien steht als eigener Punkt): welche gut gelaufenen Werte weniger Gewicht haben
@@ -345,13 +355,10 @@ function gruende(V, K, preise, kGes) {
 }
 // Kennzahlen eines Depots für den Vergleich
 function merkmale(a) {
-  const w = a.w, sum = k => w.filter(k).reduce((q, x) => q + x.w, 0) * 100;
-  const einzel = [...w].filter(x => x.u.t === 'aktie').sort((p, q) => q.w - p.w)[0];
-  const welt = w.filter(x => x.u.t !== 'aktie' && BREIT(x.u) && (x.u.g === 'Welt' || x.u.g === 'USA' || x.u.g === 'Dividende'));
+  const w = a.w, sum = k => w.filter(k).reduce((q, x) => q + x.w, 0) * 100, kl = a.vt.kl;
   return {
-    usa: a.vt.aktien ? a.vt.reg.USA || 0 : 0, de: a.vt.aktien ? a.vt.reg.Deutschland || 0 : 0, sl: a.vt.aktien ? a.vt.reg['Schwellenländer'] || 0 : 0,
-    puffer: (a.vt.kl.Anleihen || 0) + (a.vt.kl.Geldmarkt || 0) + (a.vt.kl.Gold || 0),
-    thema: sum(x => THEMA(x.u)), fonds: sum(x => x.u.t === 'fonds'), einzel, doppelt: welt.length >= 2 ? welt.slice(0, 2) : null, n: w.length
+    puffer: (kl.Anleihen || 0) + (kl['Geldmarkt & Kasse'] || 0) + (kl['Gold & Sonstiges'] || 0),
+    tech: a.vt.br.Technologie || 0, krypto: kl.Krypto || 0, fonds: sum(x => x.u.t === 'fonds'), n: w.length
   };
 }
 // Vor- und Nachteile des Vorschlags gegenüber dem Kundendepot, nur aus Zahlen der beiden Depots
@@ -374,27 +381,26 @@ function vorNach(K, V, sK, sV, preise) {
     if (Math.abs(dk) >= 0.005) add(dk > 0, dk > 0 ? 'Günstiger' : 'Teurer', `${dk > 0 ? 'Spart' : 'Kostet'} etwa ${euroJahr(Math.abs(dk), K.summe)}${dk > 0 ? '' : ' mehr'} an laufenden Kosten (${nf2.format(V.k.ter)} % statt ${nf2.format(K.k.ter)} %).`);
   }
   if (V.sg[2] !== K.sg[2]) add(V.sg[2] > K.sg[2], V.sg[2] > K.sg[2] ? 'Breiter gestreut' : 'Enger gestreut', `${V.sg[1]}, das Kundendepot ist ${K.sg[1].toLowerCase()}.`);
-  const eK = mK.einzel?.w || 0, eV = mV.einzel?.w || 0;
-  if (eK > 0.1 && eV <= eK - 0.05) add(true, 'Weniger abhängig von einer Firma', (() => { const v = V.w.find(x => x.s === mK.einzel.s)?.w || 0; return `${U[mK.einzel.s].n} macht heute ${proz(eK * 100)} aus, im Vorschlag ${v ? proz(v * 100) : 'ist sie nicht mehr enthalten'}.` })());
-  else if (eV > 0.1 && eV >= eK + 0.05) add(false, 'Abhängiger von einer Firma', `${U[mV.einzel.s].n} macht im Vorschlag ${proz(eV * 100)} aus.`);
-  if (K.vt.aktien && V.vt.aktien) {
-    if (mK.usa > 75 && mV.usa <= mK.usa - 8) add(true, 'Weniger abhängig von den USA', `${proz(mV.usa)} statt ${proz(mK.usa)} des Aktienanteils in US-Firmen.`);
-    else if (mV.usa > 75 && mV.usa >= mK.usa + 8) add(false, 'Stärker von den USA abhängig', `${proz(mV.usa)} statt ${proz(mK.usa)} des Aktienanteils in US-Firmen.`);
-    if (mK.de > 30 && mV.de <= mK.de - 10) add(true, 'Weniger Heimatfokus', `${proz(mV.de)} statt ${proz(mK.de)} des Aktienanteils in Deutschland, das selbst nur rund 2 % des Weltmarkts ausmacht.`);
-    else if (mV.de > 30 && mV.de >= mK.de + 10) add(false, 'Stärkerer Heimatfokus', `${proz(mV.de)} statt ${proz(mK.de)} des Aktienanteils in Deutschland.`);
-    if (mK.sl < 1 && mV.sl >= 3) add(true, 'Schwellenländer dabei', `${proz(mV.sl)} des Aktienanteils in Ländern wie China, Indien oder Taiwan.`);
-    else if (mK.sl >= 3 && mV.sl < 1) add(false, 'Ohne Schwellenländer', `Das Kundendepot hat ${proz(mK.sl)} des Aktienanteils in Ländern wie China, Indien oder Taiwan.`);
-  }
+  const gK = K.vt.groesste, gV = V.vt.groesste;
+  const inV = gK ? V.vt.firmenMap.get([...K.vt.firmenMap].find(([, f]) => f === gK)[0])?.w || 0 : 0;
+  const inK = gV ? K.vt.firmenMap.get([...V.vt.firmenMap].find(([, f]) => f === gV)[0])?.w || 0 : 0;
+  if (gK && gK.w > 10 && inV <= gK.w - 5) add(true, 'Weniger abhängig von einer Firma', `${gK.n} steckt heute mit ${proz(gK.w)} im Depot (direkt und über Fonds), im Vorschlag mit ${proz(inV)}.`);
+  else if (gV && gV.w > 10 && gV.w >= inK + 5) add(false, 'Abhängiger von einer Firma', `${gV.n} steckt im Vorschlag mit ${proz(gV.w)} (direkt und über Fonds), heute mit ${proz(inK)}.`);
+  const dt = V.vt.top10 - K.vt.top10;
+  if (Math.abs(dt) >= 5) add(dt < 0, dt < 0 ? 'Weniger Klumpen bei den größten Firmen' : 'Mehr Klumpen bei den größten Firmen', `Die 10 größten Firmen machen ${proz(V.vt.top10)} statt ${proz(K.vt.top10)} des Depots aus.`);
   const dp_ = mV.puffer - mK.puffer, da = V.vt.aktien - K.vt.aktien;
+  const dTech = mV.tech - mK.tech;
   if (dp_ >= 5) add(true, 'Mehr Puffer', `${proz(mV.puffer)} statt ${proz(mK.puffer)} in Anleihen, Geldmarkt oder Gold; das dämpft Rückgänge.`);
   else if (dp_ <= -5) add(false, 'Weniger Puffer', `${proz(mV.puffer)} statt ${proz(mK.puffer)} in Anleihen, Geldmarkt oder Gold.`);
   if (da <= -5) add(false, 'Weniger Aktien', `Aktienanteil ${proz(V.vt.aktien)} statt ${proz(K.vt.aktien)}: in starken Börsenjahren weniger Zuwachs.`);
   else if (da >= 5) add(true, 'Mehr Aktien', `Aktienanteil ${proz(V.vt.aktien)} statt ${proz(K.vt.aktien)}: langfristig meist mehr Zuwachs, dafür mehr Schwankung.`);
-  if (mV.thema - mK.thema >= 5) add(false, 'Mehr schwankungsreiche Themen', `${proz(mV.thema)} statt ${proz(mK.thema)} in Themen-ETFs, Technologie-Fonds oder Krypto.`);
-  else if (mK.thema - mV.thema >= 5) add(true, 'Weniger Themen-Wetten', `${proz(mV.thema)} statt ${proz(mK.thema)} in Themen-ETFs, Technologie-Fonds oder Krypto.`);
+  if (K.vt.aktien && V.vt.aktien && Math.abs(dTech) >= 5 && Math.max(mV.tech, mK.tech) >= 25) add(dTech < 0, dTech < 0 ? 'Weniger abhängig von Technologie' : 'Stärker von Technologie abhängig', `${proz(mV.tech)} statt ${proz(mK.tech)} des Aktienanteils in Technologie-Firmen.`);
+  if (mV.krypto - mK.krypto >= 2) add(false, 'Mehr Krypto', `${proz(mV.krypto)} statt ${proz(mK.krypto)} in Kryptowährungen, die sehr stark schwanken.`);
+  else if (mK.krypto - mV.krypto >= 2) add(true, 'Weniger Krypto', `${proz(mV.krypto)} statt ${proz(mK.krypto)} in Kryptowährungen, die sehr stark schwanken.`);
   if (mK.fonds - mV.fonds >= 10) add(true, 'ETFs statt aktiver Fonds', mV.fonds < 0.5 ? `Statt ${proz(mK.fonds)} in aktiven Fonds nur noch ETFs: einfacher nachvollziehbar, meist günstiger.` : `Nur noch ${proz(mV.fonds)} statt ${proz(mK.fonds)} in aktiven Fonds: einfacher nachvollziehbar, meist günstiger.`);
-  if (mK.doppelt && !mV.doppelt) add(true, 'Keine Doppelungen', `Im Kundendepot enthalten ${mK.doppelt.map(x => x.u.n).join(' und ')} großenteils dieselben Firmen.`);
-  else if (mV.doppelt && !mK.doppelt) add(false, 'Doppelungen', `${mV.doppelt.map(x => x.u.n).join(' und ')} enthalten großenteils dieselben Firmen.`);
+  const dK = K.vt.doppelt, dV = V.vt.doppelt;
+  if (dK && (!dV || dV.ov <= dK.ov - 10)) add(true, 'Weniger Doppelungen', `Im Kundendepot stecken in ${dK.a} und ${dK.b} zu ${proz(dK.ov)} dieselben großen Positionen.`);
+  else if (dV && (!dK || dV.ov >= dK.ov + 10)) add(false, 'Doppelungen', `In ${dV.a} und ${dV.b} stecken zu ${proz(dV.ov)} dieselben großen Positionen.`);
   if (mV.n <= mK.n - 3 && V.sg[2] >= K.sg[2]) add(true, 'Übersichtlicher', `${mV.n} statt ${mK.n} Positionen, bei mindestens gleicher Streuung.`);
   else if (mV.n >= mK.n + 4) add(false, 'Mehr Positionen', `${mV.n} statt ${mK.n} Positionen zu verwalten.`);
   const wk = new Map(K.w.map(x => [x.s, x.w])), wv = new Map(V.w.map(x => [x.s, x.w]));
@@ -418,6 +424,7 @@ async function auswerten() {
   const box = $('#dp-ausw');
   if (!aktiv.length) { box.hidden = true; $('#dp-hinweis').hidden = false; return }
   box.hidden = false; $('#dp-hinweis').hidden = true;
+  await fondsDaten();
   const U = M.UNI(), syms = [...new Set(aktiv.flatMap(x => x.w.map(p => p.s)))];
   const R = Object.fromEntries(await Promise.all(syms.map(async s => [s, await M.reihe(s, dp.j)])));
   const mit = syms.filter(s => R[s].length > 1), ohne = syms.filter(s => R[s].length <= 1);
@@ -447,7 +454,7 @@ async function auswerten() {
   const jahre = raster.length > 1 ? (Date.parse(raster[raster.length - 1]) - Date.parse(raster[0])) / 3.156e10 : 0;
   $('#dp-zeit').innerHTML = !mit.length ? 'Für diese Werte gibt es keinen Kursverlauf.'
     : `Start bei 100, gerechnet ab ${M.datumDE(start)} (${jahre >= 1 ? nf1.format(jahre).replace(',0', '') + ' Jahre' : Math.round(jahre * 12) + ' Monate'})${verkuerzt ? `, weil ${esc(U[grund].n)} erst seitdem Kurse hat` : ''}.${ohne.length ? ` Ohne Kursverlauf und darum nicht eingerechnet: ${ohne.map(s => esc(U[s].n)).join(', ')}.` : ''}`;
-  const V = aktiv.map(a => ({ ...a, vt: verteilung(a.w), sg: streuung(a.w), k: kostenVon(a.w.map(x => [x.s, x.w])), summe: a.d.m === 'pct' ? 0 : a.d.pos.reduce((q, x) => q + x.b, 0) }));
+  const V = aktiv.map(a => { const vt = verteilung(a.w); return { ...a, vt, sg: streuung(vt), k: kostenVon(a.w.map(x => [x.s, x.w])), summe: a.d.m === 'pct' ? 0 : a.d.pos.reduce((q, x) => q + x.b, 0) } });
   $('#dp-legende').innerHTML = V.map(a => { const st = stats[a.i]; return `<span><i class="farbe" style="background:${FARB[a.i]}"></i>${esc(a.d.name)}${st ? ` <b class="${kl(st.ges)}">${pc(st.ges)}</b>` : ''}</span>` }).join('');
   // Vor- und Nachteile
   const K = V.find(a => a.i === 0), P = V.find(a => a.i === 1), vn = $('#dp-vn');
@@ -473,9 +480,15 @@ async function auswerten() {
     ${zeile('Laufende Kosten pro Jahr', a => a.k.ter, 'tief', v => nf2.format(v) + ' %')}
     ${zeile('Aktienanteil', a => a.vt.aktien, null, proz)}
     ${zeile('Positionen', a => a.w.length, null, v => nf0.format(v))}
+    <tr><td class="l">Größte Firma <small>(durchgerechnet)</small></td>${V.map(a => `<td class="n">${a.vt.groesste ? `${esc(a.vt.groesste.n)} ${proz(a.vt.groesste.w)}` : '–'}</td>`).join('')}</tr>
+    ${zeile('10 größte Firmen zusammen', a => a.vt.top10, 'tief', proz)}
     <tr><td class="l">Streuung</td>${V.map(a => `<td class="n"><span class="dp-marke ${a.sg[0]}">${a.sg[1].replace(' gestreut', '')}</span></td>`).join('')}</tr></tbody>`;
-  $('#dp-auft').innerHTML = vergleichsBalken(V, 'Anlageklassen', ['Aktien', 'Mischfonds', 'Anleihen', 'Geldmarkt', 'Gold', 'Krypto'], a => a.vt.kl)
-    + vergleichsBalken(V.filter(a => a.vt.aktien > 0), 'Aktienanteil nach Region <small>(ETFs geschätzt)</small>', ['USA', 'Deutschland', 'Europa', 'Schwellenländer', 'Asien-Pazifik', 'Sonstige'], a => a.vt.reg);
+  const firmenNamen = [...new Map(V.flatMap(a => a.vt.firmen.slice(0, 6)).sort((p, q) => q.w - p.w).map(f => [f.n, f])).keys()].slice(0, 8);
+  const fehlt = [...new Set(V.flatMap(a => a.vt.fehlt))];
+  $('#dp-auft').innerHTML = vergleichsBalken(V, 'Anlageklassen', KLASSEN, a => a.vt.kl)
+    + vergleichsBalken(V.filter(a => a.vt.aktien > 0), 'Aktienanteil nach Branchen', [...new Set(V.flatMap(a => Object.keys(a.vt.br)))].sort((p, q) => Math.max(...V.map(a => a.vt.br[q] || 0)) - Math.max(...V.map(a => a.vt.br[p] || 0))), a => a.vt.br)
+    + vergleichsBalken(V, 'Größte Firmen im Depot <small>(direkt und über Fonds)</small>', firmenNamen, a => Object.fromEntries(a.vt.firmen.map(f => [f.n, f.w])))
+    + `<p class="dp-auft-fuss">Zusammensetzung der ETFs und Fonds laut Yahoo Finance${FD?.stand ? `, Stand ${M.datumDE(FD.stand)}` : ''}. Von Fonds sind nur die 10 größten Positionen bekannt, die Werte zu den Firmen sind darum Untergrenzen. Länder liefert die Quelle nicht.${fehlt.length ? ` Ohne Daten zur Zusammensetzung: ${fehlt.map(esc).join(', ')}.` : ''}</p>`;
 }
 
 Object.assign(M, { depots, _sparPlan: sparPlan, _vorNach: vorNach });
