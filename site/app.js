@@ -150,12 +150,50 @@ function gruppenFuellen() {
   const g = [...new Set(LISTE.map(u => u.g))].sort((a, b) => a.localeCompare(b, 'de'));
   $('#gruppe').innerHTML = '<option value="">Alle Gruppen</option>' + g.map(x => `<option>${esc(x)}</option>`).join('');
 }
+/* Watchlist-Gliederung: erst Art (Aktien, ETFs, Fonds), dann Region.
+   Aktien nach ihrem Markt; ETFs und Fonds nach der echten Länderverteilung (daten/fonds.json):
+   eine Region ab 75 % Anteil, sonst „Weltweit“. Ohne Länderdaten zählt die Gruppe. */
+const WL_ART = [['Aktien', u => u.t === 'aktie'], ['ETFs', u => u.t === 'etf' || u.g === 'Aktiv-ETF'], ['Fonds', u => u.t === 'fonds' && u.g !== 'Aktiv-ETF']];
+const WL_REGION = ['USA', 'Europa', 'Asien', 'Schwellenländer', 'Weltweit', 'Übrige Länder', 'Gold & Rohstoffe', 'Krypto'];
+const WL_ANTEIL = 0.75;
+const LAND_EUROPA = new Set(['Europa', 'Euroland', 'Deutschland', 'Frankreich', 'Großbritannien', 'Niederlande', 'Schweiz', 'Irland', 'Italien', 'Spanien', 'Polen', 'Schweden', 'Dänemark', 'Finnland', 'Luxemburg', 'Belgien', 'Norwegen', 'Österreich', 'Portugal', 'Griechenland', 'Jersey', 'Guernsey', 'Ungarn', 'Rumänien', 'Slowakei', 'Tschechien', 'Zypern', 'Slowenien', 'Litauen', 'Lettland', 'Estland', 'Bulgarien', 'Kroatien', 'Island', 'Malta', 'San Marino']);
+const LAND_ASIEN = new Set(['Japan', 'Hongkong', 'Singapur', 'Australien', 'Neuseeland', 'Macao']); // entwickelte Märkte
+const LAND_ASIEN_SL = new Set(['China', 'Taiwan', 'Südkorea', 'Indien', 'Indonesien', 'Thailand', 'Malaysia', 'Philippinen', 'Vietnam', 'Pakistan', 'Bangladesch']);
+const LAND_SL = new Set([...LAND_ASIEN_SL, 'Brasilien', 'Mexiko', 'Chile', 'Peru', 'Kolumbien', 'Argentinien', 'Uruguay', 'Südafrika', 'Saudi-Arabien', 'Ver. Arab. Emirate', 'Katar', 'Kuwait', 'Türkei', 'Ägypten', 'Kasachstan', 'Nigeria', 'Kenia', 'Panama', 'Polen', 'Ungarn', 'Tschechien', 'Griechenland', 'Rumänien', 'Slowenien']); // Osteuropa zählt nur, wenn ein Fonds nicht schon zu Europa gehört
+let fondsLaender = null, fondsLaden = null;
+function wlRegion(u) {
+  if (u.g === 'Krypto') return 'Krypto';
+  if (u.g === 'Rohstoffe') return 'Gold & Rohstoffe';
+  if (u.t === 'aktie') {
+    const la = STB[u.s]?.la;
+    if (u.r === 'USA') return 'USA';
+    if (u.r === 'Deutschland' || u.r === 'Europa') return 'Europa';
+    if (u.r === 'Asien') return !la || LAND_ASIEN.has(la) ? 'Asien' : 'Schwellenländer';
+    return LAND_SL.has(la) ? 'Schwellenländer' : 'Übrige Länder';
+  }
+  const l = fondsLaender?.[u.s]?.l;
+  if (!l) return ['USA', 'Europa', 'Asien', 'Schwellenländer'].includes(u.g) ? u.g : 'Weltweit';
+  const summe = m => Object.entries(l).reduce((a, [k, v]) => a + (m.has(k) ? v : 0), 0);
+  if ((l.USA || 0) >= WL_ANTEIL) return 'USA';
+  if (summe(LAND_EUROPA) >= WL_ANTEIL) return 'Europa';
+  if (summe(LAND_SL) >= WL_ANTEIL) return 'Schwellenländer';
+  if (summe(LAND_ASIEN) + summe(LAND_ASIEN_SL) >= WL_ANTEIL) return 'Asien';
+  return 'Weltweit';
+}
 function tabWatch() {
   const l = watch.liste.filter(e => UNI[e.s]);
   $('#wl-zahl').textContent = l.length || '';
   $('#wl-leer').hidden = !!l.length;
-  $('#tab-wl').innerHTML = l.length ? kopf(false).replace('</tr></thead>', '<th>Alarm ab ±</th></tr></thead>') + '<tbody>' +
-    l.map(e => zeile(UNI[e.s], `<td class="n"><input class="grenze" type="number" min="0.5" max="50" step="0.5" value="${esc(e.g)}" data-g="${esc(e.s)}" aria-label="Alarm-Grenze in Prozent"> %</td>`)).join('') + '</tbody>' : '';
+  if (!fondsLaden && l.some(e => UNI[e.s].t !== 'aktie')) fondsLaden = json('daten/fonds.json').then(d => { fondsLaender = d.w; tabWatch() }).catch(() => { });
+  const zl = e => zeile(UNI[e.s], `<td class="n"><input class="grenze" type="number" min="0.5" max="50" step="0.5" value="${esc(e.g)}" data-g="${esc(e.s)}" aria-label="Alarm-Grenze in Prozent"> %</td>`);
+  const nachName = (a, b) => UNI[a.s].n.localeCompare(UNI[b.s].n, 'de');
+  $('#tab-wl').innerHTML = l.length ? kopf(false).replace('</tr></thead>', '<th>Alarm ab ±</th></tr></thead>') + WL_ART.map(([art, passt]) => {
+    const a = l.filter(e => passt(UNI[e.s])); if (!a.length) return '';
+    return `<tbody class="wl-art"><tr><th colspan="10" scope="rowgroup"><span>${art}<small>${a.length}</small></span></th></tr></tbody>` + WL_REGION.map(r => {
+      const x = a.filter(e => wlRegion(UNI[e.s]) === r).sort(nachName);
+      return x.length ? `<tbody class="wl-region"><tr><th colspan="10" scope="rowgroup"><span>${esc(r)}<small>${x.length}</small></span></th></tr>${x.map(zl).join('')}</tbody>` : '';
+    }).join('');
+  }).join('') : '';
   window.MK.termine?.();
   $('#kanal').value = kanal;
   $('#kanal-status').textContent = kanal ? `Abgleich aktiv${watch.stand ? ', zuletzt ' + new Date(watch.stand).toLocaleString('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr' : ''}.` : 'Noch kein Kanal: Alarme kommen nur, solange die Seite offen ist.';
@@ -399,7 +437,7 @@ $('#browser-alarm').onclick = async () => {
   try { const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Browser-Benachrichtigungen sind an, solange die Seite offen ist.' : 'Benachrichtigungen wurden nicht erlaubt.') }
   catch { toast('Dieser Browser unterstützt keine Benachrichtigungen.') }
 };
-window.MK = { $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, LISTE: () => LISTE, VERL: () => VERL, verlaufLaden, histLaden, frisch, istWatch, watchListe: () => watch.liste, TYP, CUR, detail, json, datumDE, heuteISO, alles, toast };
+window.MK = { wlRegion, $, $$, esc, nf, pc, kl, preis, W, UNI: () => UNI, STB: () => STB, LISTE: () => LISTE, VERL: () => VERL, verlaufLaden, histLaden, frisch, istWatch, watchListe: () => watch.liste, TYP, CUR, detail, json, datumDE, heuteISO, alles, toast };
 window.addEventListener('hashchange', ansicht);
 ansicht();
 window.MK.bereit = laden(true).then(() => { if (location.hash.startsWith('#wert-')) ansicht() });
