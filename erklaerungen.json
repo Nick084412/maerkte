@@ -1,5 +1,180 @@
 [
  {
+  "s": "CDNS",
+  "n": "Cadence Design Systems",
+  "d": -13.9,
+  "titel": "Cadence bricht ein: Chip-Exportgesetz und KI-Sorgen",
+  "text": "Cadence liefert Software, mit der Chips am Computer entworfen werden. Die Aktie fiel am Dienstag um fast 14 %, der größte Tagesverlust seit mindestens zehn Jahren. Zwei Dinge kamen zusammen: Der US-Kongress schickte ein Gesetz zu strengeren Chip-Ausfuhrregeln an Präsident Trump, was die ganze Chipbranche belastete. Dazu kam die Sorge, dass neue KI-Modelle (Anthropic stellte am Montag neue Claude-Versionen vor, die besser bei Simulationen und 3D-Modellen sind) Teile dieses Geschäfts angreifen könnten. Die Analysten von StoneX sehen das laut Bericht eher übertrieben, weil KI-Helfer die Entwurfs-Software oft sogar mehr nutzen lassen. Für Langfristanleger: Ein Tag mit starkem Doppel-Schock sagt noch wenig über die Geschäftszahlen der nächsten Jahre.",
+  "quellen": [
+   {
+    "t": "Synopsys, Cadence Design Stocks Plunge: Anthropic's New Claude Model's 3D Modeling And Simulation Gains Add To Pressure",
+    "u": "https://stocktwits.com/news-articles/markets/equity/synopsys-cadence-design-stocks-plunge-anthropic-s-new-claude-model-s-3-d-modeling-and-simulation-gains-add-to-pressure/cNdKJCFRaIF",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "SNPS",
+  "n": "Synopsys",
+  "d": -10.68,
+  "titel": "Synopsys fällt mit Cadence: Exportgesetz, KI-Sorgen",
+  "text": "Synopsys, wie Cadence ein Anbieter von Entwurfs-Software für Chips, verlor am Dienstag knapp 11 % und schon am Montag 1,6 %. Gründe laut Bericht sind dieselben wie bei Cadence: das vom Kongress verabschiedete Gesetz gegen Chip-Exporte nach China und die Angst, dass neue KI-Modelle Teile des Geschäfts ersetzen könnten. Beides sind Befürchtungen, keine neuen Firmenzahlen. Einordnend: Beide Firmen sind in ihrem Markt sehr dominant; ob die Sorgen berechtigt sind, zeigt sich erst in den kommenden Quartalen.",
+  "quellen": [
+   {
+    "t": "Synopsys, Cadence Design Stocks Plunge: Anthropic's New Claude Model's 3D Modeling And Simulation Gains Add To Pressure",
+    "u": "https://stocktwits.com/news-articles/markets/equity/synopsys-cadence-design-stocks-plunge-anthropic-s-new-claude-model-s-3-d-modeling-and-simulation-gains-add-to-pressure/cNdKJCFRaIF",
+    "q": "Stocktwits"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "COHR",
+  "n": "Coherent Corp.",
+  "d": -12.61,
+  "titel": "Coherent: Mitgerissen vom Chip-Exportgesetz",
+  "text": "Coherent stellt Laser und Bauteile für die Datenübertragung in KI-Rechenzentren her. Die Aktie fiel um rund 13 %, nachdem das US-Repräsentantenhaus einstimmig (331:0) ein Gesetz zu schärferen Exportregeln für Chips und Chip-Maschinen nach China beschlossen hatte. TIKR nennt das 'Mitleidsverkäufe': Das Gesetz betrifft Coherents Produkte gar nicht direkt, aber die ganze KI-Zulieferkette geriet unter Druck. Für Anleger heißt das: Der Kurs reagierte auf Stimmung, nicht auf eine Veränderung bei Coherent selbst.",
+  "quellen": [
+   {
+    "t": "Coherent Sinks 13%, Astera Labs Down 7% as House Unanimously Passes Chip Export Curbs",
+    "u": "https://www.tikr.com/blog/coherent-sinks-13-astera-labs-down-7-as-house-unanimously-passes-chip-export-curbs?ref=yahoofinance&tlnk=yf-261222-chwf6vcw",
+    "q": "TIKR"
+   },
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "TER",
+  "n": "Teradyne",
+  "d": -8.34,
+  "titel": "Teradyne: Chipwerte geben nach Exportgesetz nach",
+  "text": "Teradyne baut Testgeräte für Chips und verlor am Dienstag gut 8 %. Ein firmenspezifischer Grund war in den gefundenen Quellen nicht zu finden. Der Rückgang passt zum Ausverkauf der gesamten Chipbranche: Der Kongress hatte strengere Ausfuhrregeln für KI-Chips und Chip-Maschinen nach China beschlossen, ein wichtiger Chipindex fiel etwa 4,6 %. Das ist eine Einordnung des Marktumfelds, kein bestätigter Auslöser für Teradyne selbst. Langfristig hängt der Wert vom Chip-Investitionszyklus ab, nicht von einem einzelnen Tag.",
+  "quellen": [
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "VVSM.DE",
+  "n": "VanEck Semiconductor",
+  "d": -3.85,
+  "titel": "Chip-ETF fällt: Exportgesetz, Nvidia-Rating, Konsumflaute",
+  "text": "Dieser ETF bündelt weltweit Chip-Aktien und fiel um 3,85 %. Ein wichtiger Chipindex verlor am Dienstag rund 4,6 %. Gründe laut HNGN: das vom Kongress verabschiedete Gesetz zu Chip-Exporten nach China, die Herabstufung der Kreditwürdigkeit von Nvidia durch S&P (Nvidia -4,6 %) und ein überraschend schwaches US-Verbrauchervertrauen. Ein ETF streut das Risiko, aber in einem Themen-ETF wie diesem hängen viele Werte am gleichen Trend. Für Langfristanleger: Solche Schwankungen sind bei Chipwerten häufig.",
+  "quellen": [
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   },
+   {
+    "t": "Coherent Sinks 13%, Astera Labs Down 7% as House Unanimously Passes Chip Export Curbs",
+    "u": "https://www.tikr.com/blog/coherent-sinks-13-astera-labs-down-7-as-house-unanimously-passes-chip-export-curbs?ref=yahoofinance&tlnk=yf-261222-chwf6vcw",
+    "q": "TIKR"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "MSTR",
+  "n": "Strategy (MicroStrategy)",
+  "d": 6.08,
+  "titel": "Strategy steigt mit Bitcoin-Sprung",
+  "text": "Strategy hält sehr viele Bitcoin, daher folgt die Aktie dem Bitcoin-Kurs eng. Bitcoin sprang am Dienstag um fast 9 % auf über 49.000 US-Dollar, nachdem Anthropic Forschung dazu veröffentlicht hatte, wie Bitcoin-Wallets gegen künftige Quantencomputer geschützt werden könnten. Das nahm etwas Druck aus der Sorge, Quantencomputer könnten Bitcoin knacken, die den Kurs im Dezember zeitweise unter 41.000 US-Dollar gedrückt hatte. Auch Coinbase, Robinhood und Mara legten zu. Einordnend: Die Aktie schwankt stark mit Bitcoin; solche Tagesausschläge sind dort normal.",
+  "quellen": [
+   {
+    "t": "Crypto stocks rally as Bitcoin jumps on Anthropic quantum research",
+    "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-rally-bitcoin-jumps-230422562.html",
+    "q": "Investing.com"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "EXE",
+  "n": "Expand Energy",
+  "d": 4.97,
+  "titel": "Gasproduzenten steigen mit hohem Ölpreis",
+  "text": "Expand Energy ist ein großer US-Erdgasförderer. Die Aktie stieg am Dienstag um rund 5 %, ähnlich wie EQT und Range Resources (4,4 bis 5 %). Laut HNGN stieg der Energiesektor insgesamt um etwa 1,5 %, weil der US-Ölpreis um 3,5 % auf rund 84,5 US-Dollar sprang, wegen Spannungen am Persischen Golf. Warum gerade Gasfirmen so stark zulegten, erklärt die Quelle nicht; ein Gaspreis-Anstieg an dem Tag ließ sich nicht belegen. Für Langfristanleger: Energiewerte reagieren stark auf politische Krisen und können schnell wieder drehen.",
+  "quellen": [
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "EQT",
+  "n": "EQT Corporation",
+  "d": 4.42,
+  "titel": "EQT steigt mit Energiesektor, Ölpreis springt",
+  "text": "EQT, ein großer US-Erdgasförderer, gewann am Dienstag gut 4 %, ähnlich wie Expand Energy (siehe dort). Hintergrund laut HNGN: Der Ölpreis stieg um 3,5 % auf rund 84,5 US-Dollar wegen verschärfter Spannungen am Golf (u. a. Berichte über einen Raketenangriff in Kuwait), und der Energiesektor legte um etwa 1,5 % zu. Ein firmeneigener Auslöser war in den Nachrichten nicht zu finden. Einordnung: Gasfirmen werden bei Energie-Rallyes oft mitgezogen, auch wenn der Gaspreis selbst nicht gleich stark steigt.",
+  "quellen": [
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "0P0000RUO5.F",
+  "n": "Schroder ISF Global Energy A Dis",
+  "d": 5.34,
+  "titel": "Energiefonds profitiert vom Ölpreis-Sprung",
+  "text": "Dieser Aktienfonds investiert weltweit in Energieunternehmen. Er stieg um 5,3 %. Am Dienstag legte der US-Ölpreis laut HNGN um 3,5 % auf rund 84,5 US-Dollar zu (Spannungen am Golf), der US-Energiesektor stieg etwa 1,5 %, Gasproduzenten wie EQT und Expand Energy gewannen 4,4 bis 5 %. Das passt zur Fondsbewegung, doch die Fondspositionen konnte ich nicht einsehen; der Zusammenhang ist daher naheliegend, aber nicht belegt. Für Langfristanleger gilt: Branchenfonds schwanken stärker als breit gestreute Fonds.",
+  "quellen": [
+   {
+    "t": "Chip Stocks Sink on Export Bill, Nvidia Credit Rating Cut",
+    "u": "https://hngn.com/articles/274213/20261222/chip-stocks-sink-export-bill-nvidia-credit-rating-cut.htm",
+    "q": "HNGN"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
+  "s": "EVT.DE",
+  "n": "Evotec",
+  "d": 4.08,
+  "titel": "Evotec steigt ohne konkrete Meldung",
+  "text": "Evotec (Wirkstoff-Forschung für Pharmafirmen) stieg am Dienstag um etwa 4 % auf rund 3 Euro und war damit stärkster Wert im TecDAX. Ein konkreter Auslöser war in den Nachrichten nicht zu finden: Aktiencheck.de fand keine Unternehmensmeldung. Wallstreet-online verweist auf Spekulationen über einen möglichen Börsengang der Tochter Just – Evotec Biologics, betont aber, dass nichts beschlossen ist. Die Aktie liegt 2026 noch rund 45 % im Minus, daher sind kräftige Ausschläge bei niedrigem Kurs nicht ungewöhnlich.",
+  "quellen": [
+   {
+    "t": "Evotec Aktie: Zwei Zehntelcent fehlen bis zur 3-Euro-Marke",
+    "u": "https://aktiencheck.de/artikel/warum-steigt-evotec-aktie-heute-22-dezember-2026",
+    "q": "aktiencheck.de"
+   }
+  ],
+  "datum": "2026-12-22",
+  "zeit": "07:15"
+ },
+ {
   "s": "CSGP",
   "n": "CoStar Group",
   "datum": "2026-12-21",
@@ -1521,166 +1696,6 @@
     "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
     "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
     "q": "Yahoo Finance"
-   }
-  ]
- },
- {
-  "s": "CHTR",
-  "n": "Charter Communications",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": 11.48,
-  "titel": "Charter springt: AT&T-Chef spricht von möglichen Mega-Deals",
-  "text": "Die Aktie des Kabelanbieters stieg am 8. Dezember um gut 11 %. Auslöser war AT&T-Chef John Stankey: Er sagte auf einer Investorenkonferenz, in der Branche könnten „ein bis zwei große Transaktionen“ (Übernahmen oder Fusionen) bevorstehen. Das befeuerte Fantasie, dass auch Charter Teil eines Deals werden könnte; Comcast stieg am selben Tag ebenfalls. Konkrete Verhandlungen sind damit nicht belegt. Für langfristige Anleger gilt: Reine Übernahmehoffnung kann schnell wieder verfliegen, entscheidend bleibt das Geschäft, und das war zuletzt gemischt (Verlust im Quartal, Umsatz +9 %).",
-  "quellen": [
-   {
-    "t": "Charter Communications (CHTR) Joins Telco Rally as Merger Buzz Heats Up",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/charter-communications-chtr-joins-telco-051414109.html",
-    "q": "Insider Monkey"
-   }
-  ]
- },
- {
-  "s": "APP",
-  "n": "AppLovin",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": 11.4,
-  "titel": "AppLovin: Analysten-Lob und optimistischer Chef treiben Aktie",
-  "text": "AppLovin (Werbetechnik für Handy-Apps) stieg um rund 11 %. Die Bank Stifel stufte die Aktie als Top-Pick mit Kursziel 550 $ ein, und Firmenchef Adam Foroughi sagte, nach jedem Technik-Update gebe es eine „neue Phase des Wohlstands“; das nächste ist für 2027 geplant. Gleichzeitig wirft der Leerverkäufer Culper Research dem Unternehmen vor, Wachstum käme von unseriösen Online-Shops, bewiesen ist das nicht. Die Aktie schwankt also stark und ist trotz des Sprungs über ein Jahr deutlich im Minus; für Langfristanleger ein Wert mit hohem Risiko.",
-  "quellen": [
-   {
-    "t": "AppLovin Soars 10% on Stifel Top-Pick Call as CEO Touts Model Update",
-    "u": "https://www.tikr.com/blog/applovin-soars-10-on-stifel-top-pick-call-as-ceo-touts-model-update-a-new-period-of-prosperity",
-    "q": "TIKR"
-   }
-  ]
- },
- {
-  "s": "FTNT",
-  "n": "Fortinet",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": 9.6,
-  "titel": "Fortinet steigt mit der ganzen Cybersicherheits-Branche",
-  "text": "Fortinet legte um 9,6 % auf 184,56 $ zu. Anleger kauften Cybersicherheits-Aktien, weil sie wegen KI-bedingter Bedrohungen mit mehr Nachfrage rechnen; Konkurrenten wie Palo Alto, CrowdStrike und SentinelOne stiegen ebenfalls. Manche Anleger setzen zudem schon vor Fortinets Firmen-Update nächste Woche (Webcast am 14. Dezember). Analysten sind uneins: Wedbush nennt die Branche einen „sicheren Hafen“, Mizuho sieht den Kurs trotz höheren Ziels (140 $) deutlich zu hoch. Nach dem starken Lauf der letzten Wochen (rund +55 % in einem Monat) sind Rückschläge möglich.",
-  "quellen": [
-   {
-    "t": "Fortinet (FTNT) Jumps 10% Ahead of Business Updates Next Week",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/fortinet-ftnt-jumps-10-ahead-052241877.html",
-    "q": "Insider Monkey"
-   }
-  ]
- },
- {
-  "s": "CMCSA",
-  "n": "Comcast",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": 8.55,
-  "titel": "Comcast: Hochstufung durch Wolfe und Kabel-Rally",
-  "text": "Comcast stieg um 8,5 % auf 27,31 $. Die Analysten von Wolfe Research stuften die Aktie auf „Outperform“ (Übergewichten) hoch, vor allem wegen der geplanten Abspaltung von NBCUniversal, die Aktionären mehr Wert bringen soll. Dazu kamen positive Aussagen des Finanzchefs zum Mobilfunk-Wachstum und geringeren Kundenverlusten im Internetgeschäft. Der ganze Kabel-Sektor profitierte (Charter +11 %). Eine Analystenmeinung ist keine Garantie; die Aktie lag zuletzt aber rund 12 % über dem Stand vor einem Monat.",
-  "quellen": [
-   {
-    "t": "Stock Market Today, Dec. 8: Comcast Jumps on Wolfe Research Upgrade to Outperform",
-    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-comcast-jumps-on-wolfe-research-upgrade-to-outperform/",
-    "q": "Motley Fool"
-   }
-  ]
- },
- {
-  "s": "TKA.DE",
-  "n": "Thyssenkrupp",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -12.26,
-  "titel": "Thyssenkrupp bricht ein: Umbaukosten und schwacher Ausblick",
-  "text": "Die Aktie fiel in Frankfurt um rund 12 %. Der Konzern erwartet für das Geschäftsjahr 2026/27 Umbaukosten von etwa 400 Mio. € (vor allem Stahl und Autozulieferung) und einen bereinigten operativen Gewinn von nur 600 Mio. bis 1 Mrd. €, weniger als Anleger erhofft hatten. Das abgelaufene Jahr war dagegen besser als gedacht: Der Verlust lag bei nur 26 Mio. € statt der erwarteten 353 Mio. €. Für Langfristanleger zeigt der Kurssturz, dass der Markt bei Thyssenkrupp vor allem auf die Zukunft schaut, und die Sanierung des Stahlgeschäfts bleibt teuer.",
-  "quellen": [
-   {
-    "t": "German steel giant Thyssenkrupp shares plunge on overhaul costs",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/german-steel-giant-thyssenkrupp-shares-120513316.html",
-    "q": "AFP"
-   }
-  ]
- },
- {
-  "s": "AZO",
-  "n": "AutoZone",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -6.74,
-  "titel": "AutoZone fällt nach Quartalszahlen: Marge unter Druck",
-  "text": "AutoZone (Autoteile-Händler) verlor 6,7 %. Im ersten Quartal stieg der Umsatz um 7,2 % auf 5 Mrd. $, doch das Management bremste die Stimmung: Das schnell wachsende Geschäft mit Werkstätten bringt weniger Gewinn je Dollar Umsatz und drückt die Marge, die Kosten für neue Filialen steigen, und künftig gibt es keinen jährlichen Ausblick mehr. Der Artikel nennt keinen ausdrücklichen Kursgrund; das sind aber die naheliegenden Punkte. Das Unternehmen ist weiter sehr profitabel (Kapitalrendite 36 %), langfristig zählt die Entwicklung der Marge.",
-  "quellen": [
-   {
-    "t": "AutoZone: 3 Key Takeaways for Long-Term Investors",
-    "u": "https://www.fool.com/earnings/takeaways/2026/12/08/autozone-3-key-takeaways-for-long-term-investors/",
-    "q": "Motley Fool"
-   }
-  ]
- },
- {
-  "s": "JKHY",
-  "n": "Jack Henry & Associates",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -6.47,
-  "titel": "Jack Henry fällt ohne klare Firmennachricht",
-  "text": "Die Aktie des Bankensoftware-Anbieters verlor rund 6,5 %. Ein konkreter Auslöser war in den Nachrichten nicht zu finden: GuruFocus meldet keine Firmennews, nur schwache Regionalbanken und Fiserv, einen Konkurrenten, am selben Morgen. Einige Berichte verweisen auf Äußerungen des Chefs, wonach Kosten für Quantencomputer-Schutz bis 2027/28 anfallen könnten, belegt ist das als Auslöser nicht. Schon am 3. Dezember fiel die Aktie um etwa 4,5 %, ebenfalls ohne Nachricht. Nach einem starken Quartal (Rekordumsatz) wirkt das eher wie Gewinnmitnahmen.",
-  "quellen": [
-   {
-    "t": "Jack Henry (JKHY) Stock Is Down 4.6% Today Without Company News",
-    "u": "https://www.gurufocus.com/news/9245098/jack-henry-jkhy-stock-is-down-46-today-without-company-news",
-    "q": "GuruFocus"
-   }
-  ]
- },
- {
-  "s": "ALB",
-  "n": "Albemarle",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -5.58,
-  "titel": "Albemarle: Milliarden-Abschreibung auf Lithiumwerk",
-  "text": "Der Lithium-Produzent verlor 5,6 %. Am Abend des 7. Dezember kündigte er an, sein Werk Kemerton in Westaustralien nicht wieder anzufahren, was im vierten Quartal Kosten von 2,3 bis 2,6 Mrd. $ bringt, größtenteils eine reine Buchwert-Abschreibung ohne Geldabfluss. Das entspricht rund einem Viertel des Börsenwerts. Nachbörslich hatte sich der Kurs kaum bewegt, der Abschlag kam also erst im regulären Handel; ob das der alleinige Grund war, ist nicht belegt. Die Aktie liegt über ein Jahr etwa 44 % im Minus, der Lithium-Markt bleibt schwach.",
-  "quellen": [
-   {
-    "t": "Albemarle Stock Is Already Down 62% From Its High. Now Comes a $2.6 Billion Lithium Hit",
-    "u": "https://247wallst.com/investing/2026/12/08/albemarle-stock-is-already-down-62-from-its-high-now-comes-a-2-6-billion-lithium-hit/",
-    "q": "24/7 Wall St."
-   }
-  ]
- },
- {
-  "s": "ZETH.DE",
-  "n": "Bitwise Physical Ethereum ETC",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -2.84,
-  "titel": "Ethereum-Fonds fällt weiter: Krypto unter Druck durch Quanten-Sorgen",
-  "text": "Der Ethereum-Fonds verlor 2,8 % und liegt im Monat rund 35 % im Minus. Auslöser der Krypto-Schwäche ist laut Berichten eine Erklärung vom 2. Dezember (mit NSA-Unterstützung) zu quantencomputer-sicherer Verschlüsselung, die Sorgen weckt, heutige Kryptografie könne irgendwann geknackt werden. Dazu kamen erzwungene Verkäufe bei Krediten auf Kursspekulation. Ether notiert nahe 1.450 $ und gilt technisch als überverkauft, was aber keine Erholung garantiert. Für Langfristanleger: Krypto schwankt extrem stark.",
-  "quellen": [
-   {
-    "t": "Why Is ETH Down Today? Quantum Fears Hit Crypto, but Bitmine Still Buys $12.5M",
-    "u": "https://cryptodaily.co.uk/2026/12/why-is-eth-down-today-quantum-fears-hit-crypto-but-bitmine-still-buys-12-5m",
-    "q": "CryptoDaily"
-   }
-  ]
- },
- {
-  "s": "VBTC.DE",
-  "n": "VanEck Bitcoin",
-  "datum": "2026-12-08",
-  "zeit": "07:20",
-  "d": -2.3,
-  "titel": "Bitcoin-Fonds gibt nach: Quanten-Sorgen belasten Krypto",
-  "text": "Der Bitcoin-Fonds sank um 2,3 % und ist in vier Wochen rund 37 % gefallen (ebenso BTCE.DE: -2,1 %). Grund ist dieselbe Krypto-Schwäche wie bei Ethereum: Die Sorge, Quantencomputer könnten Verschlüsselung knacken, nach einer Erklärung vom 2. Dezember. Bitcoin fiel erstmals seit 2024 unter 50.000 $. Zahlen zum genauen Tag schwanken je nach Quelle; für Langfristanleger bleibt das Risiko hoch.",
-  "quellen": [
-   {
-    "t": "Why Is ETH Down Today? Quantum Fears Hit Crypto, but Bitmine Still Buys $12.5M",
-    "u": "https://cryptodaily.co.uk/2026/12/why-is-eth-down-today-quantum-fears-hit-crypto-but-bitmine-still-buys-12-5m",
-    "q": "CryptoDaily"
    }
   ]
  }
