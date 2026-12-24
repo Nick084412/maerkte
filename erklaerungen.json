@@ -1,5 +1,169 @@
 [
  {
+  "s": "SMCI",
+  "n": "Supermicro",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 5.47,
+  "titel": "Supermicro: Trump bremst Chip-Exportgesetz, Aktie springt",
+  "text": "Der Kongress hat ein Gesetz beschlossen, das die Ausfuhr von KI-Chips nach China strenger regelt. Präsident Trump warnte am 23.12., es könne einen Handelskrieg auslösen, und zeigte sich zögerlich bei der Unterschrift. Das nahm Druck von Chipwerten. Supermicro profitierte besonders, weil härtere Strafen für Exportverstöße die Firma am stärksten träfen. Für Langfristanleger bleibt es ein Wert mit hohen Schwankungen: Die Entscheidung über das Gesetz steht noch aus, und ein Prozess gegen einen Mitgründer ist für März angesetzt.",
+  "quellen": [
+   {
+    "t": "Super Micro Rises 4% as Trump Warns Chip Export Bill Risks “A Serious Trade War”",
+    "u": "https://www.tikr.com/blog/super-micro-rises-4-as-trump-warns-chip-export-bill-risks-a-serious-trade-war?ref=yahoofinance&tlnk=yf-261223-888qrpcm",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "NVDA",
+  "n": "Nvidia",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 4.36,
+  "titel": "Nvidia: Berichte über Riesenauftrag von SpaceX",
+  "text": "Nvidia stieg um gut 4 %, nachdem berichtet wurde, SpaceX wolle 2027 KI-Chips für rund 250 Milliarden Dollar kaufen. Dazu kam, dass Trump Bedenken gegen das neue Chip-Exportgesetz äußerte; die Sorge vor Ausfuhrverboten nach China ließ nach. Am Vortag war die Aktie noch gefallen, es ist also auch eine Erholung. Der SpaceX-Auftrag stützt sich auf Medienberichte; bestätigt ist er laut Quelle nicht. Anleger sollten Einzelschlagzeilen daher mit Vorsicht sehen.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+    "q": "Motley Fool"
+   },
+   {
+    "t": "Super Micro Rises 4% as Trump Warns Chip Export Bill Risks “A Serious Trade War”",
+    "u": "https://www.tikr.com/blog/super-micro-rises-4-as-trump-warns-chip-export-bill-risks-a-serious-trade-war?ref=yahoofinance&tlnk=yf-261223-888qrpcm",
+    "q": "TIKR"
+   }
+  ]
+ },
+ {
+  "s": "COHR",
+  "n": "Coherent Corp.",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 5.27,
+  "titel": "Coherent erholt sich nach heftigem Absturz vom Vortag",
+  "text": "Coherent baut Bauteile für schnelle optische Datenverbindungen in KI-Rechenzentren. Die Aktie war am 22.12. um 12,6 % eingebrochen, im Sog eines breiten Chip-Ausverkaufs. Am 23.12. holte sie gut 5 % auf, als die Sorgen um das Chip-Exportgesetz nach Trumps Kritik nachließen und Chipwerte allgemein stiegen. Ein Analysehaus warnte, Coherent sei von möglichen chinesischen Lieferbremsen bei einem wichtigen Rohstoff (Indiumphosphid) besonders betroffen. Ein eigener Auslöser nur für Coherent war nicht zu finden; die Bewegung folgt dem Sektor.",
+  "quellen": [
+   {
+    "t": "Cadence Stock Just Had Its Worst Day Since December 2008",
+    "u": "https://247wallst.com/investing/2026/12/23/cadence-stock-just-had-its-worst-day-since-december-2008/",
+    "q": "24/7 Wall St."
+   },
+   {
+    "t": "China Risk Hangs Over MRVL-LITE Deal, Says Rosenblatt",
+    "u": "https://stocktwits.com/news-articles/markets/equity/china-risk-hangs-over-mrvl-lite-deal-says-rosenblatt-flags-cohr-as-most-exposed-to-optical-supply-curbs/cNdKocERaeN",
+    "q": "Stocktwits"
+   },
+   {
+    "t": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "BE",
+  "n": "Bloom Energy",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 5.03,
+  "titel": "Bloom Energy: KI-Strom-Fantasie hält Aktie in Schwung",
+  "text": "Bloom baut Brennstoffzellen, die Rechenzentren mit Strom versorgen. Die Aktie ist stark gelaufen, seit gemeldet wurde, SpaceX plane für ein Rechenzentrum in Texas Bloom-Technik (etwa 4,3 Gigawatt laut Genehmigungsantrag). Ein fester Auftrag ist bisher nicht verkündet. Am 23.12. kam laut Quellen keine neue Firmenmeldung hinzu; die Aktie profitierte vom freundlichen KI- und Technologiemarkt. Die Bewertung ist hoch und hängt davon ab, ob aus dem Antrag echte Bestellungen werden.",
+  "quellen": [
+   {
+    "t": "SpaceX’s $50 Billion Arizona Supercomputer… Is Bloom Energy Shut Out?",
+    "u": "https://www.tikr.com/blog/spacexs-50-billion-arizona-supercomputer-will-use-no-temporary-turbines-or-on-site-power-plants-is-bloom-energy-shut-out",
+    "q": "TIKR"
+   },
+   {
+    "t": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "LULU",
+  "n": "Lululemon Athletica",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 4.1,
+  "titel": "Lululemon: Index-Aufnahme und Erholung vom Tief",
+  "text": "Lululemon stieg um gut 4 %. Als Anlass nennt eine Quelle die Aufnahme in zwei Russell-Indizes, was Fonds zum Kauf zwingen kann. Ein neues Geschäftsergebnis gab es nicht. Die Aktie liegt dieses Jahr gut 56 % im Minus (schwache Umsätze in Nordamerika, Rückzug aus dem Schuhgeschäft), der Sprung ist daher eher eine Erholung als eine Trendwende. Für Langfristanleger zählt die operative Entwicklung, nicht ein Tagesplus.",
+  "quellen": [
+   {
+    "t": "Why lululemon athletica (LULU) Is Getting Fresh Attention Today",
+    "u": "https://finance.yahoo.com/markets/stocks/articles/why-lululemon-athletica-lulu-getting-221047259.html",
+    "q": "Simply Wall St."
+   }
+  ]
+ },
+ {
+  "s": "VBTC.DE",
+  "n": "VanEck Bitcoin",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 3.17,
+  "titel": "Bitcoin-ETN steigt: Bitcoin erholt sich Richtung 50.000 $",
+  "text": "Der Bitcoin-Fonds folgt dem Bitcoin-Preis, der am 23.12. kräftig stieg und kurz vor 50.000 Dollar kam, bevor er auf rund 47.300 Dollar zurückfiel. Ein Bericht nennt als Auslöser Forschung von Anthropic zum Schutz von Kryptowährungen gegen Angriffe durch Quantencomputer; ob das wirklich der Grund war, ist unbestätigt. Die Stimmung bleibt sehr ängstlich (Angst-und-Gier-Index 10 von 100). Krypto schwankt stark; für Langfristanleger gilt: nur Geld einsetzen, dessen Schwankung man aushält.",
+  "quellen": [
+   {
+    "t": "December 23 Crypto Market Report",
+    "u": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-23-2026",
+    "q": "KuCoin"
+   }
+  ]
+ },
+ {
+  "s": "ZETH.DE",
+  "n": "Bitwise Physical Ethereum ETC",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 2.19,
+  "titel": "Ethereum-ETC steigt mit dem Kryptomarkt",
+  "text": "Dieses Wertpapier bildet den Ethereum-Preis nach, der am 23.12. um rund 4 % stieg. Ein Treiber ist wie bei Bitcoin die Erholung am gesamten Kryptomarkt; im Bericht werden zudem Fortschritte beim Schutz von Ethereum gegen künftige Quantencomputer genannt. Ein einzelner belegter Auslöser ist nicht erkennbar. Ethereum liegt weiterhin rund die Hälfte unter dem Vorjahr, das Plus ist also eine Erholung in einem schwachen Jahr. Siehe auch VanEck Bitcoin.",
+  "quellen": [
+   {
+    "t": "December 23 Crypto Market Report",
+    "u": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-23-2026",
+    "q": "KuCoin"
+   }
+  ]
+ },
+ {
+  "s": "ASWC.DE",
+  "n": "HANetf Future of Defence",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": 1.69,
+  "titel": "Rüstungs-ETF: Ein konkreter Auslöser war nicht zu finden",
+  "text": "Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Am Markt allgemein ging es am 23.12. aufwärts: S&P 500 plus 0,8 %, Nasdaq plus 1,1 %, nach Erholung bei Techwerten. Rüstungsaktien wie Rheinmetall legten laut Kursdaten ebenfalls zu (Rheinmetall gut 3 %). Wegen der dünnen Feiertagsumsätze schlagen Kurse derzeit oft stärker aus. Für Langfristanleger ist ein solcher Tagesausschlag wenig aussagekräftig.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
+  "s": "0P0000Z4TZ.F",
+  "n": "Mirae Asset Asia Great Consumer Equity A",
+  "datum": "2026-12-23",
+  "zeit": "07:09",
+  "d": -2.17,
+  "titel": "Asien-Konsumfonds: Ein konkreter Auslöser war nicht zu finden",
+  "text": "Ein konkreter Auslöser war in den Nachrichten nicht zu finden. Der Fonds investiert in Konsumunternehmen in Asien und verlor am 23.12. gut 2 %, während US-Börsen stiegen. Der Nikkei in Japan legte laut Kursdaten um 0,8 % zu, die Schwäche ist also kein allgemeiner Asien-Trend. Die Fondsdaten können außerdem zeitversetzt sein. Für Langfristanleger ist ein einzelner Tagesverlust wenig aussagekräftig.",
+  "quellen": [
+   {
+    "t": "Stock Market Today, Dec. 23 (US-Marktüberblick)",
+    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+    "q": "Motley Fool"
+   }
+  ]
+ },
+ {
   "s": "CDNS",
   "n": "Cadence Design Systems",
   "d": -13.9,
@@ -1533,170 +1697,5 @@
   ],
   "datum": "2026-12-10",
   "zeit": "07:15"
- },
- {
-  "s": "MU",
-  "n": "Micron Technology",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 11.11,
-  "titel": "Micron springt: Aktienrückkäufe wieder erlaubt",
-  "text": "Die Aktie des Speicherchip-Herstellers stieg am 9. Dezember um rund 11 % auf etwa 739 $. Laut Motley Fool lief eine zweijährige Sperre aus, die an staatliche Förderung (CHIPS Act) geknüpft war und Rückkäufe eigener Aktien verbot. Nun kann Micron sein im Oktober auf über 35 Mrd. $ erweitertes Rückkaufprogramm nutzen. Rückkäufe stützen den Kurs, weil weniger Aktien im Umlauf sind. Zudem gelten die KI-Speicherchips (HBM) für 2027 als fast ausverkauft; am 17. Dezember kommen neue Quartalszahlen. Nach so einem Sprung kann der Kurs schwanken, Analysten sind uneinig (Sorge vor zu viel Angebot).",
-  "quellen": [
-   {
-    "t": "Stock Market Today, Dec. 9: Micron Jumps as CHIPS Act Buyback Restriction Expires",
-    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-micron-jumps-as-chips-act-buyback-restriction-expires/",
-    "q": "Motley Fool"
-   }
-  ]
- },
- {
-  "s": "TUI1.DE",
-  "n": "TUI",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 9.25,
-  "titel": "TUI steigt: Gewinnprognose und 80 % mehr Dividende",
-  "text": "Der Reisekonzern gab am 9. Dezember seinen Ausblick fürs Geschäftsjahr 2027 bekannt: Der bereinigte Gewinn vor Zinsen und Steuern (EBIT) soll bei 1,3 bis 1,5 Mrd. € liegen, also wieder wachsen. Die Dividende soll von 0,10 auf 0,18 € je Aktie steigen, und das Sparprogramm wurde auf über 300 Mio. € erhöht. Das abgelaufene Jahr war dagegen schwächer (1,28 Mrd. € nach 1,41 Mrd. €), vor allem wegen Treibstoffkosten und Preisdruck im Reisegeschäft. Für Anleger zählt: Die Erwartung einer Erholung ist nun ausgesprochen, muss sich aber noch beweisen.",
-  "quellen": [
-   {
-    "t": "TUI shares hit one-month high as FY27 outlook and 80% dividend hike drive rally",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/tui-forecasts-higher-2027-profit-073223442.html",
-    "q": "Investing.com"
-   }
-  ]
- },
- {
-  "s": "SNPS",
-  "n": "Synopsys",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 8.94,
-  "titel": "Synopsys steigt nach Rekordquartal und vollem Auftragsbuch",
-  "text": "Der Anbieter von Software für den Chip-Entwurf meldete am 9. Dezember einen Rekordumsatz von 2,61 Mrd. $ im Quartal und einen Gewinn je Aktie über den Erwartungen (4,42 statt 4,12 $). Der Auftragsbestand (Backlog, also bereits verkaufte, noch nicht abgerechnete Leistungen) stieg auf rund 14 Mrd. $. Für 2027 peilt die Firma 11,1 bis 11,2 Mrd. $ Umsatz an. Zu beachten: Das Wachstum soll mit etwa 14 % langsamer sein als zuletzt, und das Unternehmen hat rund 10 Mrd. $ Schulden.",
-  "quellen": [
-   {
-    "t": "Synopsys Stocks Jump 5.4% After Record $2.61 Billion Quarter and $14 Billion Backlog",
-    "u": "https://finance.yahoo.com/markets/stocks/articles/synopsys-stocks-jump-5-4-181206950.html",
-    "q": "GuruFocus"
-   }
-  ]
- },
- {
-  "s": "MSTR",
-  "n": "Strategy (MicroStrategy)",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 8.85,
-  "titel": "Strategy springt mit Bitcoin-Erholung",
-  "text": "Strategy hält sehr viele Bitcoin, daher folgt die Aktie dem Bitcoin-Preis meist verstärkt. Bitcoin war in der Vorwoche wegen Sorgen über Quantencomputer (die Verschlüsselung knacken könnten) unter 41.000 $ gefallen und stieg am 9. Dezember wieder über 50.000 $. Auch Coinbase und Robinhood legten kräftig zu. Laut Yahoo Finance nutzte Strategy die Schwäche nicht für große Bitcoin-Käufe. Am Nachmittag fiel Bitcoin nach der Fed-Zinsentscheidung wieder knapp unter 50.000 $. Die Schwankungen bei diesen Werten sind extrem hoch.",
-  "quellen": [
-   {
-    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
-    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
-    "q": "Yahoo Finance"
-   }
-  ]
- },
- {
-  "s": "OKTA",
-  "n": "Okta, Inc.",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": -6.67,
-  "titel": "Okta fällt: Sorgen um Cybersecurity-Aktien nach Burry-Bericht",
-  "text": "Die Aktie des Sicherheitssoftware-Anbieters gab am 9. Dezember deutlich nach, nachdem sie am Vortag stark gestiegen war. Laut einem Bericht (Finexus) soll der Investor Michael Burry gegen Cybersecurity-Aktien wie Palo Alto und CrowdStrike wetten; die ganze Branche fiel. Der Bericht verweist selbst auf nötige Überprüfung der Angaben. Hinzu kommt: Okta hatte am 1. Dezember zwar die Erwartungen übertroffen, der Ausblick fürs Schlussquartal lag aber leicht darunter, und die Aktie war seit Jahresbeginn um rund 158 % gestiegen. Nach so einem Lauf reichen oft kleine Anlässe für Gewinnmitnahmen.",
-  "quellen": [
-   {
-    "t": "Okta Slumps as Michael Burry’s Cybersecurity Short Sparks Sector-Wide Retreat",
-    "u": "https://api.finexus.net/api/news/earnings/135514/html",
-    "q": "Finexus"
-   }
-  ]
- },
- {
-  "s": "RDC.DE",
-  "n": "Redcare Pharmacy",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": -6.66,
-  "titel": "Redcare fällt nach dm-Urteil zu Online-Arzneimitteln",
-  "text": "Die Online-Apotheke verlor am 9. Dezember über 5 % (Xetra-Schluss 62,70 €, laut aktiencheck.de). Anlass war ein Urteil des Landgerichts Karlsruhe: dm darf weiter rezeptfreie Medikamente aus Tschechien nach Deutschland verschicken; Redcare war am Verfahren nicht beteiligt. Anleger fürchten offenbar mehr Konkurrenz im Geschäft mit rezeptfreien Mitteln (zuletzt 489 Mio. € Umsatz im Quartal). Das Urteil ist nicht rechtskräftig, das E-Rezept-Geschäft ist nicht betroffen. Eine ausdrückliche Begründung des Kursrutschs nennt die Quelle nicht.",
-  "quellen": [
-   {
-    "t": "Redcare Pharmacy Aktie nach dem dm-Urteil: Die Online-Apotheke rutscht über 5 Prozent ab",
-    "u": "https://aktiencheck.de/artikel/redcare-pharmacy-aktie-sdax-verlierer-des-tages-2026-12-09",
-    "q": "aktiencheck.de"
-   }
-  ]
- },
- {
-  "s": "NTRS",
-  "n": "Northern Trust",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": -6.49,
-  "titel": "Northern Trust sinkt: Umsatzprognose gesenkt",
-  "text": "Die US-Bank, die auf Vermögensverwaltung und Verwahrung spezialisiert ist, senkte laut Finexus am 9. Dezember auf einer Goldman-Sachs-Konferenz ihre Umsatzprognose für 2026 auf 5 bis 6 % Wachstum (vorher 6 bis 7 %). Als Gründe nannte das Management schwächere Aktienmärkte und ungünstige Wechselkurse, die Gebühren drücken. Beim Zinsüberschuss rechnet sie eher mit dem unteren Ende der Spanne. Eine gesenkte Prognose löst oft schnelle Kursrutsche aus, sagt aber wenig über die langfristige Stärke aus. Eine andere Quelle fand keine Unternehmensnachricht, die Quellenlage ist also nicht ganz einheitlich.",
-  "quellen": [
-   {
-    "t": "Northern Trust Shares Tumble as Management Trims 2026 Revenue Outlook at Goldman Sachs Conference",
-    "u": "https://api.finexus.net/api/news/earnings/135585/html",
-    "q": "Finexus"
-   }
-  ]
- },
- {
-  "s": "ADBE",
-  "n": "Adobe Inc.",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": -5.66,
-  "titel": "Adobe fällt: Umsatzprognose für 2027 enttäuscht",
-  "text": "Adobe legte nach Börsenschluss am 9. Dezember Zahlen vor: Das Quartal übertraf die Erwartungen (6,87 Mrd. $ Umsatz), doch die Prognose für 2027 (27,9 bis 28,1 Mrd. $) liegt klar unter den erwarteten rund 29 Mrd. $. Die Finanzchefin räumte ein, dass die Gewinnung neuer Privatkunden hinter dem Ziel blieb. Die Aktie ist dieses Jahr schon fast 40 % gefallen, weil Anleger fürchten, dass KI klassische Software verdrängt. Der Kursverlust in unseren Daten passt zur Reaktion nach Börsenschluss.",
-  "quellen": [
-   {
-    "t": "Adobe forecast disappoints despite strong Q4 results",
-    "u": "https://www.proactiveinvestors.com/companies/news/1103275/adobe-forecast-disappoints-despite-strong-q4-results-1103275.html",
-    "q": "Proactive Investors"
-   },
-   {
-    "t": "Adobe stock sinks as 2027 revenue forecast disappoints",
-    "u": "https://finance.yahoo.com/markets/stocks/article/adobe-to-report-quarterly-results-as-software-stock-lags-amid-ai-disruption-worries-211236418.html",
-    "q": "Yahoo Finance"
-   }
-  ]
- },
- {
-  "s": "VBTC.DE",
-  "n": "VanEck Bitcoin",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 9.44,
-  "titel": "Bitcoin-ETN springt mit Bitcoin-Erholung",
-  "text": "Dieser Fonds (ein Wertpapier, das den Bitcoin-Preis abbildet) stieg am 9. Dezember um gut 9 %, weil Bitcoin nach dem Absturz unter 41.000 $ in der Vorwoche (Sorgen über Quantencomputer) wieder über 50.000 $ sprang. Die Aktienkurse von Strategy, Coinbase und Robinhood zogen ebenfalls an. Am Nachmittag gab Bitcoin nach der Fed-Zinsentscheidung wieder etwas nach. Solche Fonds schwanken so stark wie Bitcoin selbst.",
-  "quellen": [
-   {
-    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
-    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
-    "q": "Yahoo Finance"
-   }
-  ]
- },
- {
-  "s": "BTCE.DE",
-  "n": "Bitwise Physical Bitcoin ETC",
-  "datum": "2026-12-09",
-  "zeit": "07:05",
-  "d": 9.32,
-  "titel": "Bitcoin-ETC steigt wie VanEck Bitcoin",
-  "text": "Auch dieses Bitcoin-Wertpapier legte am 9. Dezember um gut 9 % zu, aus demselben Grund wie VBTC: Bitcoin erholte sich über 50.000 $ nach dem Einbruch der Vorwoche. Details siehe Eintrag VanEck Bitcoin.",
-  "quellen": [
-   {
-    "t": "Bitcoin races back above $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
-    "u": "https://finance.yahoo.com/markets/article/bitcoin-races-back-above-50000-with-strategy-coinbase-and-robinhood-leading-the-stock-market-170744417.html",
-    "q": "Yahoo Finance"
-   }
-  ]
  }
 ]
